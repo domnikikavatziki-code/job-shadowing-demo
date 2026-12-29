@@ -194,6 +194,48 @@ button.day:disabled{background:var(--blue-10);color:var(--muted);cursor:not-allo
 .sect{margin:40px 0 16px}
 .sect:first-child{margin-top:0}
 
+/* admin */
+.filters.adm{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:0}
+.goal{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);margin-bottom:32px}
+.goal .huge{font:600 104px/1 var(--head);letter-spacing:-.04em;margin:10px 0 4px}
+.goal h2{font-size:26px;margin:0 0 12px}
+.goal h3{margin-bottom:4px}
+.goal h3+p{margin-bottom:12px}
+.hb>div{padding:9px 0}
+.hb dt{font-size:15px;margin-bottom:5px}
+.hb dd{display:flex;align-items:center;gap:10px}
+.hb .bar{flex:1}
+.bar{display:flex;align-items:center;gap:10px}
+.bar>span{flex:1;height:14px}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:0 4px 4px 0}
+.bar b{min-width:26px;font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.pct{min-width:44px;text-align:right;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.on-blue .bar i{background:var(--sky)}
+.on-blue .pct{color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:44px}
+.kpis div{padding:20px 20px 20px 0;display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.kpis div+div{border-left:1px solid var(--line);padding-left:20px}
+.kpis dd{font:600 40px/1.1 var(--head);letter-spacing:-.02em}
+.kpis dt{color:var(--muted);font-size:15px;margin-top:4px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:40px 56px;margin-bottom:48px}
+.duo h2+p,.sechead p{margin-top:4px}
+.duo .hb,.duo .row:first-of-type{margin-top:14px}
+.cols{display:flex;gap:10px;align-items:flex-end;margin-top:24px;border-bottom:1px solid #a7a9af;padding-bottom:0;margin-bottom:28px}
+.cols li{flex:1;display:flex;flex-direction:column;align-items:center;position:relative}
+.cols i{display:block;width:min(100%,36px);background:var(--blue);border-radius:4px 4px 0 0}
+.cols b{font-weight:600;margin-bottom:4px}
+.cols span{position:absolute;top:calc(100% + 5px);font-size:14px;color:var(--muted);white-space:nowrap}
+.adsec{margin-bottom:48px}
+.sechead{display:flex;justify-content:space-between;align-items:flex-end;gap:14px 24px;flex-wrap:wrap;margin-bottom:14px}
+.scroll{overflow-x:auto}
+.stat{width:100%;border-collapse:collapse;font-size:15px}
+.stat th,.stat td{text-align:left;padding:11px 16px 11px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+.stat thead th{color:var(--muted);font-size:14px;font-weight:600;vertical-align:bottom;border-color:#a7a9af}
+.stat tbody th{font-weight:600}
+.stat .n{text-align:right;font-variant-numeric:tabular-nums;width:13%}
+.stat .b{width:36%;min-width:150px}
+.stat tr>:last-child{padding-right:0}
+
 /* forms */
 .form{display:grid;gap:26px;max-width:760px}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -227,7 +269,7 @@ dialog .btns{margin-top:22px}
 .toast button{border:0;background:none;color:var(--sky);font-weight:600;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
 
 @media (max-width:1020px){
-  .two,.calpage,.formcols{grid-template-columns:minmax(0,1fr)}
+  .two,.calpage,.formcols,.duo,.goal{grid-template-columns:minmax(0,1fr)}
   .best{grid-template-columns:minmax(0,1fr);padding:32px 28px}
   .best svg{max-width:360px}
   .filters,.filters.five{grid-template-columns:1fr 1fr}
@@ -241,7 +283,7 @@ dialog .btns{margin-top:22px}
   main{padding-top:28px}
   .demo .wrap>*{min-width:0}
   .seg{display:flex;max-width:100%;border-radius:22px}
-  .seg button{padding:6px 7px;font-size:13px;line-height:1.25;white-space:normal}
+  .seg button{padding:6px 5px;font-size:12px;line-height:1.25;white-space:normal}
   .demo .right{margin-left:0;width:100%;justify-content:space-between}
   nav a{padding:9px 11px;font-size:15px}
   .filters,.filters.five,.faq dl,.pair,.calpage .filters{grid-template-columns:minmax(0,1fr)}
@@ -249,6 +291,11 @@ dialog .btns{margin-top:22px}
   .big .cal{gap:4px}
   .big .day{min-height:62px;padding:6px;text-align:center;align-items:center}
   .big .day small .w{display:none}
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpis div:nth-child(3){border-left:0;padding-left:0}
+  .kpis div:nth-child(n+3){border-top:1px solid var(--line)}
+  .goal .huge{font-size:80px}
+  .stat{min-width:560px}
   .logo svg{height:30px}
   .logo span{font-size:15px;padding-left:12px}
   .logo{gap:12px}
@@ -334,7 +381,19 @@ const LENS={
 const LEADERS=[
   {id:'l1',name:{en:'Nikos Papadakis',el:'Νίκος Παπαδάκης'},role:{en:'Head of Marketing',el:'Επικεφαλής Marketing'},email:'n.papadakis@alpha.example'},
   {id:'l2',name:{en:'Maria Stathopoulou',el:'Μαρία Σταθοπούλου'},role:{en:'Head of People Development',el:'Επικεφαλής Ανάπτυξης Ανθρώπων'},email:'m.stathopoulou@alpha.example'},
-  {id:'l3',name:{en:'Alexis Fotiou',el:'Αλέξης Φωτίου'},role:{en:'Head of Financial Planning',el:'Επικεφαλής Οικονομικού Σχεδιασμού'},email:'a.fotiou@alpha.example'}
+  {id:'l3',name:{en:'Alexis Fotiou',el:'Αλέξης Φωτίου'},role:{en:'Head of Financial Planning',el:'Επικεφαλής Οικονομικού Σχεδιασμού'},email:'a.fotiou@alpha.example'},
+  {id:'l4',bg:true,name:{en:'Irini Kanellou',el:'Ειρήνη Κανέλλου'},role:{en:'Head of Central Services',el:'Επικεφαλής Κεντρικών Υπηρεσιών'},email:'i.kanellou@alpha.example'}
+];
+/* Invented colleagues who appear only in the statistics: name en, name el, department, how they feel, job title en, job title el */
+const CROWD=[
+  ['Sofia Ralli','Σοφία Ράλλη','ops','watch','Operations Officer','Στέλεχος Λειτουργιών'],['Panos Drakos','Πάνος Δράκος','finance','join','Accountant','Λογιστής'],
+  ['Christina Venieri','Χριστίνα Βενιέρη','hr','join','Recruiter','Στέλεχος Προσλήψεων'],['Lefteris Zois','Λευτέρης Ζώης','risk','watch','Risk Analyst','Αναλυτής Κινδύνων'],
+  ['Danae Kourti','Δανάη Κουρτή','marketing','join','Content Editor','Συντάκτρια Περιεχομένου'],['Michalis Petrou','Μιχάλης Πέτρου','finance','hands','Budget Analyst','Αναλυτής Προϋπολογισμού'],
+  ['Vicky Samara','Βίκυ Σαμαρά','hr','hands','Training Officer','Στέλεχος Εκπαίδευσης'],['Aris Melas','Άρης Μελάς','it','watch','Systems Engineer','Μηχανικός Συστημάτων'],
+  ['Natalia Rizou','Ναταλία Ρίζου','ops','join','Payments Officer','Στέλεχος Πληρωμών'],['Kostas Verras','Κώστας Βέρρας','ops','hands','Back Office Officer','Στέλεχος Back Office'],
+  ['Ismini Tzoka','Ισμήνη Τζόκα','finance','watch','Reporting Analyst','Αναλύτρια Αναφορών'],['Fotis Karras','Φώτης Καρράς','audit','watch','Internal Auditor','Εσωτερικός Ελεγκτής'],
+  ['Myrto Danou','Μυρτώ Δανού','hr','watch','Payroll Officer','Στέλεχος Μισθοδοσίας'],['Orestis Vamvas','Ορέστης Βάμβας','marketing','hands','Digital Marketer','Στέλεχος Digital Marketing'],
+  ['Zoe Liapi','Ζωή Λιάπη','finance','join','Treasury Officer','Στέλεχος Διαχείρισης Διαθεσίμων']
 ];
 const EMPLOYEES=[
   {id:'e1',name:{en:'Eleni Markou',el:'Ελένη Μάρκου'},role:{en:'Marketing Specialist',el:'Στέλεχος Marketing'},div:'marketing',leader:'l1',goals:['digital','seniors','service','newcust'],regions:['attica'],len:'half',feel:'join',
@@ -461,7 +520,7 @@ const TX={
  m_ec_s:['Confirmed: {b}, {d}','Επιβεβαίωση: {b}, {d}'],m_ec_h:['Your job shadowing visit is confirmed','Η επίσκεψη job shadowing επιβεβαιώθηκε'],m_ec_b:['Your Team Leader/Manager and the branch have both said yes. You do not need to prepare anything. Your host will meet you and stay with you.','Υπάρχει έγκριση από Team Leader/Manager και κατάστημα. Δεν χρειάζεται καμία προετοιμασία. Θα σας υποδεχθούν και θα είναι συνεχώς δίπλα σας.'],
  m_ed_s:['Not going ahead: {b}, {d}','Δεν θα πραγματοποιηθεί: {b}, {d}'],m_ed_h:['This visit is not going ahead','Η επίσκεψη δεν θα πραγματοποιηθεί'],m_ed_l:['Your Team Leader/Manager could not approve this request.','Το αίτημα δεν εγκρίθηκε από τον/την Team Leader/Manager.'],m_ed_b:['The branch cannot host you on this date.','Το κατάστημα δεν μπορεί να σας υποδεχθεί αυτή την ημερομηνία.'],another:['Find another slot','Βρείτε άλλη θέση'],
  m_xx_s:['Cancelled: {e}, {d}','Ακύρωση: {e}, {d}'],m_xx_h:['This visit has been cancelled','Η επίσκεψη ακυρώθηκε'],m_xx_b:['The employee cancelled the visit. You do not need to do anything.','Η επίσκεψη ακυρώθηκε από τον/την εργαζόμενο/η. Δεν χρειάζεται κάποια ενέργεια.'],
- level:['How involved?','Πόση συμμετοχή;'],feel:['How do you feel about working with customers?','Πώς νιώθετε για τη δουλειά με πελάτες;'],feelh:['We use this to suggest visits that suit you. Only you and the branch that hosts you see it.','Μας βοηθά να προτείνουμε επισκέψεις που σας ταιριάζουν. Το βλέπετε μόνο εσείς και το κατάστημα που σας υποδέχεται.'],feels:['How they feel about working with customers','Πώς νιώθει για τη δουλειά με πελάτες'],
+ level:['How involved?','Πόση συμμετοχή;'],feel:['How do you feel about working with customers?','Πώς νιώθετε για τη δουλειά με πελάτες;'],feelh:['We use this to suggest visits that suit you. Only you and the branch that hosts you see your answer. HR sees totals only.','Μας βοηθά να προτείνουμε επισκέψεις που σας ταιριάζουν. Την απάντησή σας βλέπετε μόνο εσείς και το κατάστημα που σας υποδέχεται. Το HR βλέπει μόνο σύνολα.'],feels:['How they feel about working with customers','Πώς νιώθει για τη δουλειά με πελάτες'],
  rLevel:['Suits how you feel about working with customers: {l}','Ταιριάζει με το πώς νιώθετε για τη δουλειά με πελάτες: {l}'],fLevel:['How involved is the visitor?','Πόσο συμμετέχει ο επισκέπτης;'],
  bring:['What you already bring','Τι φέρνετε ήδη μαζί σας'],rolesT:['Client-facing roles you will see','Ρόλοι με επαφή πελατών που θα δείτε'],rolesB:['If one of them interests you, you can tell HR after your visit.','Αν κάποιος σας ενδιαφέρει, μπορείτε να το πείτε στο HR μετά την επίσκεψη.'],
  qT:['Not sure yet? That is normal.','Διστάζετε; Είναι φυσιολογικό.'],
@@ -473,6 +532,20 @@ const TX={
  afTalk:['I would like to talk about client-facing roles','Θα ήθελα να συζητήσω για ρόλους με πελάτες'],afAgain:['I would like another visit','Θα ήθελα άλλη μία επίσκεψη'],afNo:['Interesting, but not for me','Ενδιαφέρον, αλλά δεν είναι για μένα'],
  okTalk:['HR will contact you to talk about client-facing roles. This is a conversation, not an application.','Το HR θα επικοινωνήσει μαζί σας για μια συζήτηση σχετικά με ρόλους με επαφή πελατών. Δεν είναι αίτηση.'],okAgain:['Good. You could try a different branch, or get a little more involved this time.','Ωραία. Μπορείτε να δοκιμάσετε άλλο κατάστημα ή να συμμετέχετε λίγο περισσότερο αυτή τη φορά.'],okNot:['Thank you. That is useful to know, and you have seen the customer’s side.','Ευχαριστούμε. Είναι χρήσιμο να το ξέρετε, και είδατε την πλευρά του πελάτη.'],afEdit:['Change my answer','Αλλαγή απάντησης'],
  m_tk_s:['Your conversation with HR about client-facing roles','Η συζήτησή σας με το HR για ρόλους με επαφή πελατών'],m_tk_h:['Thank you for telling us','Ευχαριστούμε που μας το είπατε'],m_tk_b:['Someone from Internal Mobility in HR will contact you to arrange a conversation. Nothing changes in your current role, and your Team Leader/Manager has not been told.','Κάποιος από την ομάδα Εσωτερικής Κινητικότητας του HR θα επικοινωνήσει μαζί σας για να ορίσετε συζήτηση. Τίποτα δεν αλλάζει στον σημερινό σας ρόλο και ο/η Team Leader/Manager δεν έχει ενημερωθεί.'],
+ admin:['Admin','Admin'],stats:['Statistics','Στατιστικά'],allvisits:['All visits','Όλες οι επισκέψεις'],leader1:['Team Leader/Manager','Team Leader/Manager'],branch1:['Branch','Κατάστημα'],
+ stT:['Programme statistics','Στατιστικά προγράμματος'],stS:['For the HR team that runs the programme. How people feel is shown as totals only.','Για την ομάδα του HR που διαχειρίζεται το πρόγραμμα. Το πώς νιώθουν οι εργαζόμενοι εμφανίζεται μόνο ως σύνολο.'],
+ stNone:['Nothing matches these filters','Κανένα αποτέλεσμα με αυτά τα φίλτρα'],period:['Requested in','Περίοδος αιτήματος'],cBrReg:['Branch region','Περιοχή καταστήματος'],
+ goalT:['Internal mobility','Εσωτερική κινητικότητα'],goalN:['colleagues want to talk about client-facing roles','συνάδελφοι θέλουν να συζητήσουν για ρόλους με πελάτες'],goal1:['colleague wants to talk about client-facing roles','συνάδελφος θέλει να συζητήσει για ρόλους με πελάτες'],goalP:['That is {p}% of the {n} people who told us how their visit went.','Είναι το {p}% των {n} ατόμων που μας είπαν πώς πήγε η επίσκεψή τους.'],goal0:['No one has answered after a visit yet.','Κανείς δεν έχει απαντήσει ακόμη μετά από επίσκεψη.'],
+ funT:['From request to conversation','Από το αίτημα στη συζήτηση'],funS:['These bars count visits. One person can have more than one.','Οι μπάρες μετρούν επισκέψεις. Ένα άτομο μπορεί να έχει περισσότερες από μία.'],fTalk:['Asked to talk to HR','Ζήτησαν συζήτηση με το HR'],
+ kReq:['Requests','Αιτήματα'],kDone:['Completed visits','Ολοκληρωμένες επισκέψεις'],kPeople:['People who visited','Άτομα που επισκέφθηκαν'],kTalk:['Want to talk to HR','Θέλουν συζήτηση με το HR'],kDays:['Average days to confirm','Μέσος χρόνος επιβεβαίωσης σε ημέρες'],
+ hMonth:['Requests by month','Αιτήματα ανά μήνα'],hMonthS:['The current month is not over yet.','Ο τρέχων μήνας δεν έχει ολοκληρωθεί.'],
+ hWait:['Waiting for a decision','Σε αναμονή απόφασης'],hWaitS:['Red means three days or more.','Κόκκινο: τρεις ημέρες ή περισσότερες.'],waitFor:['Waiting for','Αναμονή από'],waitNone:['No requests are waiting.','Κανένα αίτημα δεν εκκρεμεί.'],today:['Today','Σήμερα'],day1:['1 day','1 ημέρα'],dayN:['{n} days','{n} ημέρες'],
+ hDept:['By division','Ανά διεύθυνση'],hDeptS:['Where people come from. Low numbers show where to promote the programme.','Από πού έρχονται οι εργαζόμενοι. Οι χαμηλοί αριθμοί δείχνουν πού χρειάζεται προβολή.'],
+ hBranch:['By branch','Ανά κατάστημα'],hBranchS:['Compare demand with the free dates each branch still offers.','Συγκρίνετε τη ζήτηση με τις ελεύθερες ημερομηνίες κάθε καταστήματος.'],cDecl:['Declined by branch','Απορρίψεις καταστήματος'],cAhead:['Free dates ahead','Ελεύθερες ημερομηνίες'],
+ hAns:['What people said after the visit','Τι είπαν μετά την επίσκεψη'],hAnsS:['{n} answers','{n} απαντήσεις'],hFeel:['How visitors felt about working with customers','Πώς ένιωθαν οι επισκέπτες για τη δουλειά με πελάτες'],hFeelS:['From their profiles. One answer per person.','Από τα προφίλ τους. Μία απάντηση ανά άτομο.'],hiddenG:['Hidden because fewer than {n} people match. This protects their privacy.','Δεν εμφανίζεται, γιατί αφορά λιγότερα από {n} άτομα. Έτσι προστατεύεται η ιδιωτικότητά τους.'],
+ hTalk:['People to contact','Άτομα για επικοινωνία'],hTalkS:['They asked HR for a conversation. Do not share this list with their Team Leaders/Managers.','Ζήτησαν συζήτηση με το HR. Μην κοινοποιείτε τη λίστα στους Team Leaders/Managers τους.'],talkNone:['No one has asked for a conversation in this selection.','Κανείς δεν έχει ζητήσει συζήτηση σε αυτή την επιλογή.'],
+ csv:['Download CSV','Λήψη CSV'],csvOk:['CSV file downloaded: {n} rows.','Το αρχείο CSV κατέβηκε: {n} γραμμές.'],avS:['Every request and its status. The CSV file has more columns than the table.','Κάθε αίτημα και η κατάστασή του. Το αρχείο CSV έχει περισσότερες στήλες από τον πίνακα.'],avN:['{n} requests','{n} αιτήματα'],showall:['Show all {n}','Εμφάνιση και των {n}'],
+ cId:['ID','Κωδικός'],cEmail:['Email','Email'],cVisited:['Branch visited','Κατάστημα επίσκεψης'],cRole:['Role they saw','Ρόλος που είδαν'],cDate:['Visit date','Ημερομηνία επίσκεψης'],cTopic:['Topic','Θέμα'],cTime:['Time','Ώρα'],cStatus:['Status','Κατάσταση'],cReq:['Requested on','Ημερομηνία αιτήματος'],cLead:['Approved on','Ημερομηνία έγκρισης'],cAcc:['Accepted by branch on','Ημερομηνία αποδοχής'],cBy:['Declined by','Απόρριψη από'],
  resetq:['Reset the demo?','Επαναφορά του demo;'],resetb:['All new profiles, positions and bookings are removed and the original dummy data returns.','Όλα τα νέα προφίλ, οι θέσεις και οι κρατήσεις διαγράφονται και επιστρέφουν τα αρχικά δεδομένα.']
 };
 
@@ -504,7 +577,7 @@ const MINDATE=add(TODAY,3);      /* earliest day that can be booked */
 const HORIZON=add(TODAY,84);     /* how far ahead branches can open dates */
 
 /* ---------- State ---------- */
-const KEY='customers-shoes-demo-v2';
+const KEY='customers-shoes-demo-v3';
 let S=null;
 let ui={};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -576,24 +649,24 @@ function mailText(m){
 
 /* ---------- Workflow: employee -> leader -> branch -> confirmed ---------- */
 function createBooking(empId,posId,len,date,s,e,note){
-  const b={id:'b'+(++S.seq),emp:empId,pos:posId,len,date,s,e,note:note||'',status:'leader',by:null,reason:'',from:null};
+  const b={id:'b'+(++S.seq),emp:empId,pos:posId,len,date,s,e,note:note||'',status:'leader',by:null,reason:'',from:null,log:{r:TODAY}};
   S.bookings.push(b);
   sendMail('lead:'+emp(empId).leader,'leader_request',b.id);
   return b;
 }
-function leaderApprove(b){b.status='branch';sendMail('branch:'+pos(b.pos).branch,'branch_request',b.id);sendMail('emp:'+b.emp,'emp_progress',b.id)}
-function branchAccept(b){b.status='confirmed';sendMail('emp:'+b.emp,'emp_confirmed',b.id)}
-function declineBooking(b,by,reason){b.from=b.status;b.status='declined';b.by=by;b.reason=reason;sendMail('emp:'+b.emp,'emp_declined',b.id)}
+function leaderApprove(b){b.status='branch';b.log.l=TODAY;sendMail('branch:'+pos(b.pos).branch,'branch_request',b.id);sendMail('emp:'+b.emp,'emp_progress',b.id)}
+function branchAccept(b){b.status='confirmed';b.log.b=TODAY;sendMail('emp:'+b.emp,'emp_confirmed',b.id)}
+function declineBooking(b,by,reason){b.from=b.status;b.status='declined';b.log.x=TODAY;b.by=by;b.reason=reason;sendMail('emp:'+b.emp,'emp_declined',b.id)}
 function cancelBooking(b){
-  const was=b.status;b.from=was;b.status='cancelled';
+  const was=b.status;b.from=was;b.status='cancelled';b.log.x=TODAY;
   sendMail('lead:'+emp(b.emp).leader,'cancelled',b.id);
   if(was!=='leader')sendMail('branch:'+pos(b.pos).branch,'cancelled',b.id);
 }
 
 /* ---------- Demo starting point ---------- */
 function seed(lang){
-  S={v:1,seeded:TODAY,lang:lang||'en',role:'employee',who:{employee:'e1',leader:'l1',branch:'kifisia'},seq:100,mails:[],bookings:[],
-    employees:EMPLOYEES.map(e=>({...e,email:e.name.en.toLowerCase().replace(/^(\w)\w* /,'$1.')+'@alpha.example'})),
+  S={v:1,seeded:TODAY,lang:lang||'en',role:'employee',who:{employee:'e1',leader:'l1',branch:'kifisia',admin:'a1'},seq:100,mails:[],bookings:[],
+    employees:[...EMPLOYEES,...CROWD.map((c,i)=>({id:'c'+(i+1),bg:true,name:{en:c[0],el:c[1]},div:c[2],feel:c[3],role:{en:c[4],el:c[5]},leader:'l4',goals:[],regions:[],len:'half',bio:''}))].map(e=>({...e,email:e.name.en.toLowerCase().replace(/^(\w)\w* /,'$1.')+'@alpha.example'})),
     positions:POSITIONS.map((p,i)=>{
       const dates=[];
       for(let d=MINDATE,n=0;d<=HORIZON;d=add(d,1),n++)if(isWork(d)&&p.days.includes(pd(d).getDay())&&(Math.floor(n/7)+i)%4!==3)dates.push(d);
@@ -604,19 +677,39 @@ function seed(lang){
     const d=ok[Math.min(skip,ok.length-1)];if(!d)return;
     const[s,en]=timesFor(len,d)[ti];const b=createBooking(e,p,len,d,s,en,note);
     if(upto!=='leader'){leaderApprove(b);if(upto!=='branch')branchAccept(b)}
+    const r=add(TODAY,-Math.floor(ago/24));b.log={r,...(b.log.l&&{l:r}),...(b.log.b&&{b:add(r,Math.min(1,Math.floor(ago/24)))})};
     S.mails.filter(m=>m.b===b.id).reverse().forEach((m,i)=>{m.at=Date.now()-ago*H+i*5*H;if(b.status!=='leader'&&m.to.startsWith('lead')||b.status==='confirmed')m.read=true});
     return b;
   };
   mk('e1','p3','half',4,0,{en:'I would like to hear the questions customers really ask.',el:'Θα ήθελα να ακούσω τι ρωτούν πραγματικά οι πελάτες.'},'ok',70);
-  mk('e2','p9','2d',1,0,{en:'I am thinking about an adviser role and want to see a normal day first.',el:'Σκέφτομαι έναν ρόλο συμβούλου και θέλω πρώτα να δω μια κανονική μέρα.'},'leader',20);
+  mk('e2','p9','2d',1,0,{en:'I am thinking about an adviser role and want to see a normal day first.',el:'Σκέφτομαι έναν ρόλο συμβούλου και θέλω πρώτα να δω μια κανονική μέρα.'},'leader',120);
   mk('e4','p6','2h',2,0,{en:'This is my first time in a branch. I would prefer to watch.',el:'Είναι η πρώτη μου φορά σε κατάστημα. Θα προτιμούσα να παρακολουθήσω.'},'leader',4);
   mk('e3','p1','half',2,0,{en:'I support branch teams and want to understand their day.',el:'Υποστηρίζω ομάδες καταστημάτων και θέλω να καταλάβω την ημέρα τους.'},'branch',28);
   mk('e4','p1','1d',5,0,'','ok',90);
   /* one finished visit */
   let d=add(TODAY,-20);while(!isWork(d))d=add(d,-1);
-  S.bookings.push({id:'b1',emp:'e1',pos:'p6',len:'2h',date:d,s:540,e:660,note:'',status:'confirmed',by:null,reason:'',from:null});
+  S.bookings.push({id:'b1',emp:'e1',pos:'p6',len:'2h',date:d,s:540,e:660,note:'',status:'confirmed',by:null,reason:'',from:null,log:{r:add(d,-12),l:add(d,-11),b:add(d,-9)}});
+  history();
   S.mails.sort((a,b)=>b.at-a.at);
   save();
+}
+
+/* Invented past visits, always the same, so the statistics have something to show */
+function history(){
+  let q=20261;const rnd=()=>{q=(q*1103515245+12345)%2147483648;return q/2147483648},pick=a=>a[Math.floor(rnd()*a.length)];
+  const wish=['p1','p1','p3','p3','p3','p4','p5','p6','p6','p7','p8','p8','p9','p10','p10','p11','p12'];
+  for(let i=0,k=0;k<64&&i<600;i++){
+    const back=2+Math.floor(165*Math.pow(rnd(),1.5)),date=add(TODAY,-back),w=pick(wish),P=POSITIONS.find(p=>p.id===w);
+    const e=pick(S.employees.filter(e=>e.bg)),len=pick(P.lens),ds=daysOf(len,date);
+    if(!isWork(date)||!ds.every(d=>d<TODAY&&P.days.includes(pd(d).getDay())&&isWork(d))||S.bookings.some(b=>b.emp===e.id&&Math.abs(daysBetween(b.date,date))<7))continue;
+    const[s,en]=pick(timesFor(len,date)),r=add(date,-(9+Math.floor(rnd()*10))),l=add(r,Math.floor(rnd()*4)),a=add(l,Math.floor(rnd()*4)),z=rnd();
+    const b={id:'h'+(++k),emp:e.id,pos:P.id,len,date,s,e:en,note:'',by:null,reason:'',from:null};
+    if(z<.08)Object.assign(b,{status:'declined',by:'leader',from:'leader',log:{r,x:l}});
+    else if(z<.15)Object.assign(b,{status:'declined',by:'branch',from:'branch',log:{r,l,x:a}});
+    else if(z<.24)Object.assign(b,{status:'cancelled',from:'confirmed',log:{r,l,b:a,x:add(a,1)}});
+    else{Object.assign(b,{status:'confirmed',log:{r,l,b:a}});if(rnd()<.74){const y=rnd(),w={watch:.12,join:.28,hands:.62}[e.feel];b.said=y<w?'talk':y<w+(1-w)*.68?'again':'no'}}
+    S.bookings.push(b);
+  }
 }
 
 /* ---------- Drawing pieces ---------- */
@@ -798,7 +891,7 @@ PAGES.profile=arg=>{
   <div class="pair"><label class="field"><span>${esc(t('name'))}</span><input type="text" name="name" maxlength="60" autocomplete="off" value="${esc(L(e.name))}"></label>
   <label class="field"><span>${esc(t('role'))}</span><input type="text" name="role" maxlength="60" autocomplete="off" value="${esc(L(e.role))}"></label></div>
   <div class="pair"><label class="field"><span>${esc(t('div'))}</span><select name="div">${opts(DIVS,e.div)}</select></label>
-  <label class="field"><span>${esc(t('yourl'))}</span><select name="leader">${LEADERS.map(l=>`<option value="${l.id}" ${l.id===e.leader?'selected':''}>${esc(L(l.name))}, ${esc(L(l.role))}</option>`).join('')}</select><small style="margin:6px 0 0">${esc(t('yourlh'))}</small></label></div>
+  <label class="field"><span>${esc(t('yourl'))}</span><select name="leader">${LEADERS.filter(l=>!l.bg).map(l=>`<option value="${l.id}" ${l.id===e.leader?'selected':''}>${esc(L(l.name))}, ${esc(L(l.role))}</option>`).join('')}</select><small style="margin:6px 0 0">${esc(t('yourlh'))}</small></label></div>
   <label class="field"><span>${esc(t('bio'))}</span><textarea name="bio" maxlength="300" placeholder="${esc(t('bioph'))}">${esc(L(e.bio))}</textarea></label>
   <fieldset><legend>${esc(t('feel'))}</legend><small>${esc(t('feelh'))}</small>${goalChips('feel',FEEL,[e.feel],'radio')}</fieldset>
   <fieldset><legend>${esc(t('goals'))}</legend><small>${esc(t('goalsh'))}</small>${goalChips('goals',GOALS,e.goals)}</fieldset>
@@ -873,24 +966,106 @@ PAGES.inbox=()=>{
   return head('mTitle','mSub')+`<div class="mail"><div class="mail-list">${ms.map(m=>`<button class="${m.read?'':'unread'}" data-act="mail" data-v="${m.id}" aria-pressed="${m===cur}"><strong>${esc(mailText(m).subject)}</strong><span class="small muted">${esc(when(m.at))}</span></button>`).join('')}</div>${letter}</div>`;
 };
 
+/* ---------- Admin: statistics and CSV ---------- */
+const MINGROUP=5; /* smaller groups are hidden where the answer is personal */
+const daysBetween=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const isDone=b=>statusOf(b)[1]==='sDone';
+const PER={all:{en:'Since the start',el:'Από την αρχή'},'90':{en:'Last 3 months',el:'Τελευταίοι 3 μήνες'},'30':{en:'Last 30 days',el:'Τελευταίες 30 ημέρες'}};
+const STAT={leader:'sLeader',branch:'sBranch',confirmed:'sOk',done:'sDone',declined:'sNo',cancelled:'sOff'};
+const statKey=b=>isDone(b)?'done':b.status;
+function inScope(){
+  const f=ui.adm,from=f.per&&f.per!=='all'?add(TODAY,-f.per):'';
+  return S.bookings.filter(b=>b.log.r>=from&&(!f.div||emp(b.emp).div===f.div)&&(!f.region||br(pos(b.pos).branch).region===f.region));
+}
+const uniq=a=>[...new Set(a)];
+/* One row per person: the latest visit after which they asked for a conversation */
+function talkers(list){const m={};for(const b of list.filter(b=>b.said==='talk').sort(byDate))m[b.emp]=b;return Object.values(m).sort(byDate).reverse()}
+/* Every table on the page and every CSV file comes from here, so the numbers always agree */
+function table(kind,list){
+  const h=(...k)=>k.map(x=>t(x));
+  if(kind==='dept')return{head:h('div','kReq','kDone','kPeople','kTalk'),rows:Object.keys(DIVS).map(d=>{const x=list.filter(b=>emp(b.emp).div===d),c=x.filter(isDone);return[L(DIVS[d]),x.length,c.length,uniq(c.map(b=>b.emp)).length,talkers(x).length]}).sort((a,b)=>b[2]-a[2]||b[1]-a[1])};
+  if(kind==='branch')return{head:h('fBranch','region','kReq','kDone','cDecl','cAhead'),rows:BRANCHES.filter(b=>!ui.adm.region||b.region===ui.adm.region).map(b=>{const x=list.filter(k=>pos(k.pos).branch===b.id);return[L(b.name),L(REGIONS[b.region]),x.length,x.filter(isDone).length,x.filter(k=>k.status==='declined'&&k.by==='branch').length,uniq(branchPos(b.id).flatMap(p=>p.dates.filter(d=>anyFree(p,d)))).length]}).sort((a,b)=>b[3]-a[3]||b[2]-a[2])};
+  if(kind==='talk')return{head:h('name','cEmail','role','div','cVisited','fPos','cRole','cDate'),rows:talkers(list).map(b=>{const e=emp(b.emp),p=pos(b.pos);return[L(e.name),e.email,L(e.role),L(DIVS[e.div]),L(br(p.branch).name),L(p.title),L(ROLES[p.tag]),b.date]})};
+  return{head:h('cId','name','role','div','fBranch','region','fPos','cTopic','level','fLen','cDate','cTime','cStatus','cReq','cLead','cAcc','cBy','reason'),rows:list.map(b=>{const e=emp(b.emp),p=pos(b.pos),B=br(p.branch);
+    return[b.id,L(e.name),L(e.role),L(DIVS[e.div]),L(B.name),L(REGIONS[B.region]),L(p.title),L(GOALS[p.tag]),L(LEVELS[p.level]),L(LENS[b.len]),b.date,hoursText(b),t(STAT[statKey(b)]),b.log.r,b.log.l||'',b.log.b||'',b.by?t(b.by==='leader'?'leader1':'branch1'):'',b.reason]})};
+}
+/* Greek Excel expects semicolons, English Excel expects commas. The BOM keeps Greek letters readable. */
+function csvText(tb){
+  const sep=S.lang==='el'?';':',';
+  const cell=v=>{let x=String(v??'');if(typeof v!=='number'&&/^[=+\-@\t\r]/.test(x))x="'"+x;return/["\n\r;,]/.test(x)?`"${x.replace(/"/g,'""')}"`:x};
+  return'\ufeff'+[tb.head,...tb.rows].map(r=>r.map(cell).join(sep)).join('\r\n')+'\r\n';
+}
+function visitList(){const s=ui.adm.st;return inScope().filter(b=>!s||statKey(b)===s).sort((a,b)=>b.log.r.localeCompare(a.log.r)||b.date.localeCompare(a.date))}
+function downloadCsv(kind){
+  const tb=table(kind,kind==='visits'?visitList():inScope()),a=document.createElement('a'),url=URL.createObjectURL(new Blob([csvText(tb)],{type:'text/csv;charset=utf-8'}));
+  a.href=url;a.download=`customers-shoes-${kind}-${TODAY}.csv`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+  toast(t('csvOk',{n:tb.rows.length}));
+}
+const csvBtn=k=>`<button class="btn ghost" data-act="csv" data-v="${k}" aria-label="${esc(t('csv')+': '+t({dept:'hDept',branch:'hBranch',talk:'hTalk',visits:'allvisits'}[k]))}">${esc(t('csv'))}</button>`;
+const admFilters=(extra='')=>{const f=ui.adm;return`<div class="filters adm">
+  <label class="field"><span>${esc(t('period'))}</span><select data-chg="adm:per">${opts(PER,f.per||'all')}</select></label>
+  <label class="field"><span>${esc(t('div'))}</span><select data-chg="adm:div">${opts(DIVS,f.div,1)}</select></label>
+  <label class="field"><span>${esc(t('cBrReg'))}</span><select data-chg="adm:region">${opts(REGIONS,f.region,1)}</select></label>${extra}</div>`};
+const bar=(n,max)=>`<div class="bar"><span><i style="width:${max?n/max*100:0}%"></i></span><b>${n}</b></div>`;
+const hbars=(rows,of)=>{const max=Math.max(...rows.map(r=>r[1]),1);return`<dl class="hb">${rows.map(([k,n])=>`<div><dt>${esc(k)}</dt><dd>${bar(n,max)}${of?`<span class="pct">${Math.round(n/of*100)}%</span>`:''}</dd></div>`).join('')}</dl>`};
+/* table with one bar column; cols = indexes to show, barCol = which one is drawn */
+function statTable(tb,cols,barCol){
+  const max=Math.max(...tb.rows.map(r=>r[barCol]),1);
+  return`<div class="scroll" tabindex="0" role="region" aria-label="${esc(tb.head[0])}"><table class="stat"><thead><tr>${cols.map(c=>`<th scope="col" class="${c===0?'':c===barCol?'b':'n'}">${esc(tb.head[c])}</th>`).join('')}</tr></thead><tbody>${tb.rows.map(r=>`<tr>${cols.map(c=>c===0?`<th scope="row">${esc(r[c])}</th>`:c===barCol?`<td class="b">${bar(r[c],max)}</td>`:`<td class="n">${esc(r[c])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+PAGES.stats=()=>{
+  const x=inScope(),done=x.filter(isDone),said=done.filter(b=>b.said),T=talkers(x),conf=x.filter(b=>b.log.b);
+  const top=head('stT','stS');
+  if(!x.length)return top+admFilters()+empty('stNone','noresb',`<button class="btn ghost" data-act="admclear">${esc(t('clear'))}</button>`);
+  const visitors=uniq(done.map(b=>b.emp)),answered=uniq(said.map(b=>b.emp)).length;
+  const avg=conf.length?conf.reduce((s,b)=>s+daysBetween(b.log.r,b.log.b),0)/conf.length:null;
+  const num=n=>new Intl.NumberFormat(loc(),{maximumFractionDigits:1}).format(n);
+  const kpi=[[x.length,'kReq'],[done.length,'kDone'],[visitors.length,'kPeople'],[avg==null?'–':num(avg),'kDays']];
+  /* requests by month, including months with none */
+  const ms=[];for(let m=x.reduce((a,b)=>b.log.r<a?b.log.r:a,TODAY).slice(0,7);m<=TODAY.slice(0,7);m=shift(m,1))ms.push([m,x.filter(b=>b.log.r.startsWith(m)).length]);
+  const mm=Math.max(...ms.map(m=>m[1]),1),mName=(m,o)=>new Intl.DateTimeFormat(loc(),o).format(pd(m+'-01'));
+  const feel=Object.keys(FEEL).map(k=>[L(FEEL[k]),visitors.filter(e=>(emp(e).feel)===k).length]);
+  const ans=[['talk','afTalk'],['again','afAgain'],['no','afNo']].map(([k,l])=>[t(l),said.filter(b=>b.said===k).length]);
+  const wait=x.filter(b=>b.status==='leader'||b.status==='branch').map(b=>({b,d:daysBetween(b.status==='leader'?b.log.r:b.log.l,TODAY)})).sort((a,b)=>b.d-a.d);
+  const tb=table('talk',x),hidden=`<p class="muted">${esc(t('hiddenG',{n:MINGROUP}))}</p>`;
+  return top+admFilters()+
+  `<section class="best on-blue goal"><div><p class="eyebrow">${esc(t('goalT'))}</p><p class="huge">${T.length}</p><h2>${esc(t(T.length===1?'goal1':'goalN'))}</h2><p>${esc(answered?t('goalP',{p:Math.round(T.length/answered*100),n:answered}):t('goal0'))}</p></div>
+   <div><h3>${esc(t('funT'))}</h3><p class="small">${esc(t('funS'))}</p>${hbars([[t('t1'),x.length],[t('t2'),x.filter(b=>b.log.l).length],[t('t3'),conf.length],[t('kDone'),done.length],[t('fTalk'),said.filter(b=>b.said==='talk').length]],x.length)}</div></section>
+  <dl class="kpis">${kpi.map(([n,k])=>`<div><dt>${esc(t(k))}</dt><dd>${esc(n)}</dd></div>`).join('')}</dl>
+  <div class="duo"><section><h2>${esc(t('hMonth'))}</h2><p class="muted small">${esc(t('hMonthS'))}</p><ol class="cols">${ms.map(([m,n])=>`<li title="${esc(mName(m,{month:'long',year:'numeric'})+': '+n)}"><b>${n}</b><i style="height:${n/mm*150}px"></i><span>${esc(mName(m,{month:'short'}))}</span></li>`).join('')}</ol></section>
+  <section><h2>${esc(t('hWait'))}</h2><p class="muted small">${esc(t('hWaitS'))}</p>${wait.length?wait.map(({b,d})=>`<div class="row"><div class="line"><div><strong>${esc(L(emp(b.emp).name))}</strong><br><span class="muted small">${esc(t('waitFor'))}: ${esc(L(b.status==='leader'?lead(emp(b.emp).leader).name:br(pos(b.pos).branch).name))}<br>${esc(t('cDate'))}: ${esc(fmt(b.date))}</span></div><span class="st ${d>=3?'no':'wait'}">${esc(d<1?t('today'):d===1?t('day1'):t('dayN',{n:d}))}</span></div></div>`).join(''):`<p class="muted">${esc(t('waitNone'))}</p>`}</section></div>
+  <section class="adsec"><div class="sechead"><div><h2>${esc(t('hDept'))}</h2><p class="muted small">${esc(t('hDeptS'))}</p></div>${csvBtn('dept')}</div>${statTable(table('dept',x),[0,2,1,3,4],2)}</section>
+  <section class="adsec"><div class="sechead"><div><h2>${esc(t('hBranch'))}</h2><p class="muted small">${esc(t('hBranchS'))}</p></div>${csvBtn('branch')}</div>${statTable(table('branch',x),[0,3,2,4,5],3)}</section>
+  <div class="duo"><section><h2>${esc(t('hAns'))}</h2><p class="muted small">${esc(t('hAnsS',{n:said.length}))}</p>${answered>=MINGROUP?hbars(ans,said.length):hidden}</section>
+  <section><h2>${esc(t('hFeel'))}</h2><p class="muted small">${esc(t('hFeelS'))}</p>${visitors.length>=MINGROUP?hbars(feel,visitors.length):hidden}</section></div>
+  <section class="adsec"><div class="sechead"><div><h2>${esc(t('hTalk'))}</h2><p class="muted small">${esc(t('hTalkS'))}</p></div>${tb.rows.length?csvBtn('talk'):''}</div>${tb.rows.length?`<div class="scroll" tabindex="0" role="region" aria-label="${esc(t('hTalk'))}"><table class="stat">${tableHtml(tb,[0,3,4,6,7])}</table></div>`:`<p class="muted">${esc(t('talkNone'))}</p>`}</section>`;
+};
+const tableHtml=(tb,cols,n=1e9)=>`<thead><tr>${cols.map(c=>`<th scope="col">${esc(tb.head[c])}</th>`).join('')}</tr></thead><tbody>${tb.rows.slice(0,n).map(r=>`<tr>${cols.map((c,i)=>i?`<td>${esc(/^\d{4}-\d\d-\d\d$/.test(r[c])?fmt(r[c],{day:'numeric',month:'short',year:'numeric'}):r[c])}</td>`:`<th scope="row">${esc(r[c])}</th>`).join('')}</tr>`).join('')}</tbody>`;
+PAGES.allvisits=()=>{
+  const list=visitList(),tb=table('visits',list),n=ui.adm.all?1e9:20;
+  return head('allvisits','avS',list.length?csvBtn('visits'):'')+admFilters(`<label class="field"><span>${esc(t('cStatus'))}</span><select data-chg="adm:st">${opts(Object.fromEntries(Object.entries(STAT).map(([k,v])=>[k,t(v)])),ui.adm.st,1)}</select></label>`)+
+  (list.length?`<p class="muted small" style="margin-bottom:10px">${esc(t('avN',{n:list.length}))}</p><div class="scroll" tabindex="0" role="region" aria-label="${esc(t('allvisits'))}"><table class="stat">${tableHtml(tb,[1,3,4,6,10,9,12],n)}</table></div>${list.length>n?`<p style="margin-top:18px"><button class="btn ghost" data-act="admall">${esc(t('showall',{n:list.length}))}</button></p>`:''}`:empty('stNone','noresb',`<button class="btn ghost" data-act="admclear">${esc(t('clear'))}</button>`));
+};
+
 /* ---------- Shell ---------- */
-const NAV={employee:['discover','calendar','visits','profile'],leader:['approvals'],branch:['requests','positions','schedule']};
+const NAV={employee:['discover','calendar','visits','profile'],leader:['approvals'],branch:['requests','positions','schedule'],admin:['stats','allvisits']};
+const tabs=()=>[...NAV[S.role],...(S.role==='admin'?[]:['inbox'])];
 const SUB={branch:'discover',position:'positions'};
-const HOME={employee:'discover',leader:'approvals',branch:'requests'};
+const HOME={employee:'discover',leader:'approvals',branch:'requests',admin:'stats'};
 const route=()=>{const[p,a]=location.hash.slice(1).split('-');return[p,a]};
-const people=()=>({employee:S.employees,leader:LEADERS,branch:BRANCHES}[S.role]);
+const people=()=>({employee:S.employees,leader:LEADERS,branch:BRANCHES,admin:[]}[S.role]).filter(x=>!x.bg);
 function render(keep){
   let[p,a]=route();
-  const allowed=[...NAV[S.role],...Object.keys(SUB).filter(k=>NAV[S.role].includes(SUB[k])),'inbox'];
+  const allowed=[...NAV[S.role],...Object.keys(SUB).filter(k=>NAV[S.role].includes(SUB[k])),...tabs()];
   if(!allowed.includes(p)||!PAGES[p]){p=HOME[S.role];a=undefined;try{history.replaceState(null,'','#'+p)}catch(e){}}
   document.documentElement.lang=S.lang;document.title=`${L(APP)} | Job shadowing`;
   const act=document.activeElement,fk=act?.dataset?.act?`[data-act="${act.dataset.act}"][data-v="${CSS.escape(act.dataset.v||'')}"]`:act?.dataset?.chg?`[data-chg="${act.dataset.chg}"]${act.type==='radio'?`[value="${CSS.escape(act.value)}"]`:''}`:null;
   const cnt={approvals:S.bookings.filter(b=>b.status==='leader'&&emp(b.emp).leader===S.who.leader).length,requests:ofBranch().filter(b=>b.status==='branch').length,inbox:myMail().filter(m=>!m.read).length};
-  $('#demo').innerHTML=`<div class="wrap"><span class="demo-label">${esc(t('demo'))}</span><div class="seg" role="group" aria-label="${esc(t('demo'))}">${['employee','leader','branch'].map(r=>`<button data-act="role" data-v="${r}" aria-pressed="${r===S.role}">${esc(t(r))}</button>`).join('')}</div>
-  <label><span class="vh">${esc(t('viewas'))}</span><select data-chg="who">${people().map(x=>`<option value="${x.id}" ${x.id===S.who[S.role]?'selected':''}>${esc(L(x.name))}</option>`).join('')}${S.role==='employee'?`<option value="+">${esc(t('newprofile'))}</option>`:''}</select></label>
+  $('#demo').innerHTML=`<div class="wrap"><span class="demo-label">${esc(t('demo'))}</span><div class="seg" role="group" aria-label="${esc(t('demo'))}">${['employee','leader','branch','admin'].map(r=>`<button data-act="role" data-v="${r}" aria-pressed="${r===S.role}">${esc(t(r))}</button>`).join('')}</div>
+  <label ${S.role==='admin'?'hidden':''}><span class="vh">${esc(t('viewas'))}</span><select data-chg="who">${people().map(x=>`<option value="${x.id}" ${x.id===S.who[S.role]?'selected':''}>${esc(L(x.name))}</option>`).join('')}${S.role==='employee'?`<option value="+">${esc(t('newprofile'))}</option>`:''}</select></label>
   <div class="right"><button class="linkbtn" data-act="askreset">${esc(t('reset'))}</button><div class="lang" role="group" aria-label="Language / Γλώσσα"><button data-act="lang" data-v="el" lang="el" aria-label="Ελληνικά" aria-pressed="${S.lang==='el'}">GR</button><button data-act="lang" data-v="en" lang="en" aria-label="English" aria-pressed="${S.lang==='en'}">EN</button></div></div></div>`;
   const on=SUB[p]||p;
-  $('#top').innerHTML=`<div class="wrap"><a class="logo" href="#${HOME[S.role]}">${LOGO}<span lang="en">${esc(L(APP))}</span></a><nav aria-label="Menu">${[...NAV[S.role],'inbox'].map(n=>`<a href="#${n}" ${n===on?'aria-current="page"':''}>${esc(t(n))}${cnt[n]?`<span class="count">${cnt[n]}</span>`:''}</a>`).join('')}</nav></div>`;
+  $('#top').innerHTML=`<div class="wrap"><a class="logo" href="#${HOME[S.role]}">${LOGO}<span lang="en">${esc(L(APP))}</span></a><nav aria-label="Menu">${tabs().map(n=>`<a href="#${n}" ${n===on?'aria-current="page"':''}>${esc(t(n))}${cnt[n]?`<span class="count">${cnt[n]}</span>`:''}</a>`).join('')}</nav></div>`;
   $('#main').innerHTML=PAGES[p](a);
   $('#foot').textContent=t('foot');
   if(keep&&fk)document.querySelector(fk)?.focus({preventScroll:true});
@@ -946,7 +1121,10 @@ const ACT={
   toggle(v){const p=pos(v);p.open=!p.open;save();render(true)},
   said(v){const[id,k]=v.split(':'),b=bk(id);b.said=k||null;if(k==='talk')sendMail('emp:'+b.emp,'emp_talk',b.id);save();render(true)},
   mail(v){ui.mail=v;S.mails.find(m=>m.id===v).read=true;save();render(true)},
-  ics(v){ics(bk(v))}
+  ics(v){ics(bk(v))},
+  csv(v){downloadCsv(v)},
+  admclear(){ui.adm={};render()},
+  admall(){ui.adm.all=1;render(true)}
 };
 function openMail(type,b){const m=S.mails.find(x=>x.type===type&&x.b===b);if(m){ui.mail=m.id;m.read=true;save();render()}}
 const CHG={
@@ -955,7 +1133,7 @@ const CHG={
   blen(v){const k=ui.book;k.len=v;const p=pos(k.pos);if(k.date&&hasFree(p,v,k.date))autoTime();else{k.date=null;k.ti=null;k.ym=(nextFree([p],v)||TODAY).slice(0,7)}render(true)},
   btime(v){ui.book.ti=+v;render(true)}
 };
-function fresh(){ui={f:{},cal:{},book:null,draft:null,mail:null}}
+function fresh(){ui={f:{},cal:{},adm:{},book:null,draft:null,mail:null}}
 
 document.addEventListener('click',e=>{const x=e.target.closest('[data-act]');if(x&&!x.disabled)ACT[x.dataset.act](x.dataset.v)});
 document.addEventListener('change',e=>{
