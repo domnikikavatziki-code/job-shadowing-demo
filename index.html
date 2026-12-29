@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Side by Side | Job shadowing</title>
+<title>Walk in the Customer’s Shoes | Job shadowing</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTIiIGhlaWdodD0iNTIiIHZpZXdCb3g9IjAgMCA1MiA1MiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTI2LjY3NzcgMS45MzM0N0gyNS4zMjZDMTEuNjczOSAxLjkzMzQ3IDEuMjAzMTIgMTEuNzk2MiAxLjIwMzEyIDI2LjAyMkMxLjIwMzEyIDQwLjIzODYgMTEuNjczOSA1MC4wNjY2IDI1LjMyNiA1MC4wNjY2SDI2LjY3NzdDNDAuMzMwMiA1MC4wNjY2IDUwLjgwMSA0MC4yMzg2IDUwLjgwMSAyNi4wMTc0QzUwLjgwMSAxMS43OTYzIDQwLjMzMDIgMS45MzM0NyAyNi42Nzc3IDEuOTMzNDdaTTI2LjAwMTkgNDYuNzk4MkMxMy43NjYxIDQ2Ljc5ODIgNi42NTYzOSAzNy4wMzAzIDYuNjU2MzkgMjYuMDAwNUM2LjY1NjM5IDE0Ljk3MDYgMTMuNzY2MSA1LjIwMTkyIDI2LjAwMTkgNS4yMDE5MkMzOC4yMzc2IDUuMjAxOTIgNDUuMzQ3NCAxNC45NzA4IDQ1LjM0NzQgMjYuMDAwNUM0NS4zNDc0IDM3LjAzMDIgMzguMjM4IDQ2Ljc5ODIgMjYuMDAxOSA0Ni43OTgyWiIgZmlsbD0iIzEwMDM4QyIvPgo8cGF0aCBkPSJNMjMuMjMyOCAxMS43MTc3SDE4LjA0NThWMTguMTQ2M0gxMS42MTcyVjIzLjEzNEgxOC4wNDU4VjQwLjMwNjVIMjMuMjMyOFYyNi44NjE0TDM1LjQ0OTcgMzkuMDc4M0wzOC45NzY1IDM1LjU1MTVMMjYuNTU5IDIzLjEzNEg0MC40MTc2VjE4LjE0NjNIMjMuMjMyOFYxMS43MTc3WiIgZmlsbD0iIzEwMDM4QyIvPgo8L3N2Zz4K">
 <style>
 :root{
@@ -54,7 +54,7 @@ a{color:var(--blue)}
 .top .wrap{display:flex;align-items:center;gap:12px 28px;min-height:84px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:18px;text-decoration:none;color:var(--blue)}
 .logo svg{height:36px;width:auto;display:block}
-.logo span{border-left:1px solid var(--line);padding-left:18px;font:600 17px/1.2 var(--head)}
+.logo span{max-width:270px;border-left:1px solid var(--line);padding-left:18px;font:600 17px/1.2 var(--head)}
 nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
 nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:10px 14px;border-radius:99px;white-space:nowrap}
 nav a:hover{background:var(--sky-20)}
@@ -104,6 +104,13 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 .best li:last-child{border-bottom:1px solid rgba(255,255,255,.25)}
 .best svg{width:100%;height:auto;display:block}
 .filters{display:grid;grid-template-columns:2fr 1fr 1.3fr 1fr;gap:14px;margin:18px 0 24px}
+.filters.five{grid-template-columns:1.5fr 1fr 1.3fr 1fr 1.2fr}
+.faq{margin-bottom:48px}
+.faq dl{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:16px}
+.faq dl>div{border-top:1px solid var(--line);padding:18px 0}
+.faq dt{font:600 18px/1.3 var(--head);color:var(--blue);margin-bottom:6px}
+.after{background:var(--sky-20);border-radius:14px;padding:20px}
+.after .btns{margin-top:14px;align-items:center}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
 .card{border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px;background:#fff}
 .card svg.venn{height:92px;width:auto;align-self:flex-start}
@@ -223,7 +230,7 @@ dialog .btns{margin-top:22px}
   .two,.calpage,.formcols{grid-template-columns:minmax(0,1fr)}
   .best{grid-template-columns:minmax(0,1fr);padding:32px 28px}
   .best svg{max-width:360px}
-  .filters{grid-template-columns:1fr 1fr}
+  .filters,.filters.five{grid-template-columns:1fr 1fr}
   .top .wrap{padding-top:16px;padding-bottom:12px}
   nav{margin-left:-14px;width:100%}
   .mail{grid-template-columns:minmax(0,1fr)}
@@ -235,7 +242,7 @@ dialog .btns{margin-top:22px}
   .seg button{padding:6px 10px;font-size:13px}
   .demo .right{margin-left:0;width:100%;justify-content:space-between}
   nav a{padding:9px 11px;font-size:15px}
-  .filters,.pair,.calpage .filters{grid-template-columns:minmax(0,1fr)}
+  .filters,.filters.five,.faq dl,.pair,.calpage .filters{grid-template-columns:minmax(0,1fr)}
   .book{padding:20px 16px;margin:0 -8px}
   .big .cal{gap:4px}
   .big .day{min-height:62px;padding:6px;text-align:center;align-items:center}
@@ -282,28 +289,60 @@ const REGIONS={
   central:{en:'Central and Western Greece',el:'Κεντρική και Δυτική Ελλάδα'},islands:{en:'Crete and islands',el:'Κρήτη και νησιά'}
 };
 const DIVS={
-  digital:{en:'Digital Banking',el:'Ψηφιακή Τραπεζική'},risk:{en:'Risk Management',el:'Διαχείριση Κινδύνων'},
-  hr:{en:'Human Resources',el:'Ανθρώπινο Δυναμικό'},it:{en:'Technology',el:'Τεχνολογία'},
+  hr:{en:'Human Resources',el:'Ανθρώπινο Δυναμικό'},finance:{en:'Finance',el:'Οικονομικές Υπηρεσίες'},
   marketing:{en:'Marketing',el:'Marketing'},ops:{en:'Operations',el:'Λειτουργίες'},
-  finance:{en:'Finance',el:'Οικονομικές Υπηρεσίες'},products:{en:'Retail Products',el:'Προϊόντα Ιδιωτών'}
+  risk:{en:'Risk Management',el:'Διαχείριση Κινδύνων'},it:{en:'Technology',el:'Τεχνολογία'},
+  legal:{en:'Legal',el:'Νομικές Υπηρεσίες'},audit:{en:'Internal Audit',el:'Εσωτερικός Έλεγχος'}
+};
+/* What each back-office team already brings to a branch */
+const BRING={
+  hr:{en:'You are used to listening and to handling sensitive conversations. Branch teams do that every day.',el:'Έχετε μάθει να ακούτε και να χειρίζεστε ευαίσθητες συζητήσεις. Οι ομάδες των καταστημάτων το κάνουν κάθε μέρα.'},
+  finance:{en:'You can explain numbers. That is what customers need when they decide on a loan or savings.',el:'Μπορείτε να εξηγείτε αριθμούς. Αυτό χρειάζονται οι πελάτες όταν αποφασίζουν για ένα δάνειο ή μια αποταμίευση.'},
+  marketing:{en:'You think about what customers need. Here you can hear it from them directly.',el:'Σκέφτεστε τι χρειάζονται οι πελάτες. Εδώ μπορείτε να το ακούσετε από τους ίδιους.'},
+  ops:{en:'You know what happens to a request after it is sent. Customers often ask exactly that.',el:'Ξέρετε τι γίνεται με ένα αίτημα αφού σταλεί. Οι πελάτες συχνά ρωτούν ακριβώς αυτό.'},
+  risk:{en:'You notice when something does not add up. That protects customers at the desk too.',el:'Παρατηρείτε όταν κάτι δεν ταιριάζει. Αυτό προστατεύει τους πελάτες και στο κατάστημα.'},
+  it:{en:'You solve problems step by step. Many customers need that when they set up the app.',el:'Λύνετε προβλήματα βήμα βήμα. Πολλοί πελάτες το χρειάζονται όταν ενεργοποιούν την εφαρμογή.'},
+  legal:{en:'You make complicated terms clear. Customers often ask what they are signing.',el:'Κάνετε κατανοητούς τους περίπλοκους όρους. Οι πελάτες συχνά ρωτούν τι υπογράφουν.'},
+  audit:{en:'You ask good questions and check the details. Both help when a customer opens an account.',el:'Κάνετε τις σωστές ερωτήσεις και ελέγχετε τις λεπτομέρειες. Και τα δύο βοηθούν όταν ένας πελάτης ανοίγει λογαριασμό.'}
+};
+/* How involved a visitor is, from gentlest to most active */
+const LEVELS={
+  watch:{en:'Watch only',el:'Μόνο παρατήρηση'},
+  join:{en:'Join in a little',el:'Μικρή συμμετοχή'},
+  hands:{en:'Hands-on, with support',el:'Ενεργά, με υποστήριξη'}
+};
+const FEEL={
+  watch:{en:'Curious, but a bit nervous',el:'Με περιέργεια, αλλά και λίγο άγχος'},
+  join:{en:'Open to trying it',el:'Θα ήθελα να το δοκιμάσω'},
+  hands:{en:'Ready to explore a move',el:'Σκέφτομαι μια αλλαγή ρόλου'}
+};
+/* Client-facing role a visitor sees, by position topic */
+const ROLES={
+  service:{en:'Customer service officer',el:'Εξυπηρέτηση πελατών'},newcust:{en:'Customer service officer',el:'Εξυπηρέτηση πελατών'},
+  teller:{en:'Teller',el:'Ταμείο'},digital:{en:'Digital support officer',el:'Ψηφιακή υποστήριξη πελατών'},
+  advice:{en:'Personal banking adviser',el:'Συμβουλευτική ιδιωτών'},loans:{en:'Loans adviser',el:'Συμβουλευτική δανείων'},
+  gold:{en:'Gold adviser',el:'Συμβουλευτική Gold'},seniors:{en:'Customer service officer',el:'Εξυπηρέτηση πελατών'},
+  issues:{en:'Customer care officer',el:'Διαχείριση παραπόνων'},smallbiz:{en:'Small business adviser',el:'Συμβουλευτική μικρών επιχειρήσεων'},
+  tourism:{en:'Business adviser',el:'Συμβουλευτική επιχειρήσεων'},farming:{en:'Farming business adviser',el:'Συμβουλευτική αγροτικών επιχειρήσεων'}
 };
 const LENS={
   '2h':{en:'2 hours',el:'2 ώρες'},half:{en:'Half day',el:'Μισή ημέρα'},
   '1d':{en:'1 day',el:'1 ημέρα'},'2d':{en:'2 days',el:'2 ημέρες'}
 };
 const LEADERS=[
-  {id:'l1',name:{en:'Nikos Papadakis',el:'Νίκος Παπαδάκης'},role:{en:'Head of Digital Products',el:'Επικεφαλής Ψηφιακών Προϊόντων'},email:'n.papadakis@alpha.example'},
-  {id:'l2',name:{en:'Maria Stathopoulou',el:'Μαρία Σταθοπούλου'},role:{en:'Head of People Development',el:'Επικεφαλής Ανάπτυξης Ανθρώπων'},email:'m.stathopoulou@alpha.example'}
+  {id:'l1',name:{en:'Nikos Papadakis',el:'Νίκος Παπαδάκης'},role:{en:'Head of Marketing',el:'Επικεφαλής Marketing'},email:'n.papadakis@alpha.example'},
+  {id:'l2',name:{en:'Maria Stathopoulou',el:'Μαρία Σταθοπούλου'},role:{en:'Head of People Development',el:'Επικεφαλής Ανάπτυξης Ανθρώπων'},email:'m.stathopoulou@alpha.example'},
+  {id:'l3',name:{en:'Alexis Fotiou',el:'Αλέξης Φωτίου'},role:{en:'Head of Financial Planning',el:'Επικεφαλής Οικονομικού Σχεδιασμού'},email:'a.fotiou@alpha.example'}
 ];
 const EMPLOYEES=[
-  {id:'e1',name:{en:'Eleni Markou',el:'Ελένη Μάρκου'},role:{en:'Digital Product Owner',el:'Υπεύθυνη Ψηφιακού Προϊόντος'},div:'digital',leader:'l1',goals:['digital','seniors','service','newcust'],regions:['attica'],len:'1d',
-   bio:{en:'I work on the mobile app and want to see where customers get stuck before they ever call us.',el:'Δουλεύω στην εφαρμογή για κινητά και θέλω να δω πού δυσκολεύονται οι πελάτες πριν μας καλέσουν.'}},
-  {id:'e2',name:{en:'Giorgos Dimou',el:'Γιώργος Δήμου'},role:{en:'Credit Analyst',el:'Αναλυτής Πιστώσεων'},div:'risk',leader:'l1',goals:['smallbiz','loans','farming'],regions:['central','north'],len:'2d',
-   bio:{en:'I read loan files every day and rarely meet the people behind them.',el:'Διαβάζω φακέλους δανείων κάθε μέρα και σπάνια γνωρίζω τους ανθρώπους πίσω από αυτούς.'}},
-  {id:'e3',name:{en:'Katerina Vlachou',el:'Κατερίνα Βλάχου'},role:{en:'HR Business Partner',el:'HR Business Partner'},div:'hr',leader:'l2',goals:['service','issues','teller'],regions:['attica','islands'],len:'half',
-   bio:{en:'I support branch teams and want to understand their day first-hand.',el:'Υποστηρίζω ομάδες καταστημάτων και θέλω να ζήσω από κοντά την ημέρα τους.'}},
-  {id:'e4',name:{en:'Andreas Lymperis',el:'Ανδρέας Λυμπέρης'},role:{en:'Software Engineer',el:'Μηχανικός Λογισμικού'},div:'it',leader:'l1',goals:['digital','teller','issues'],regions:['attica'],len:'2h',
-   bio:{en:'I build the tools the cash desk uses. Time to watch them in action.',el:'Φτιάχνω τα εργαλεία που χρησιμοποιεί το ταμείο. Ώρα να τα δω στην πράξη.'}}
+  {id:'e1',name:{en:'Eleni Markou',el:'Ελένη Μάρκου'},role:{en:'Marketing Specialist',el:'Στέλεχος Marketing'},div:'marketing',leader:'l1',goals:['digital','seniors','service','newcust'],regions:['attica'],len:'half',feel:'join',
+   bio:{en:'I write campaigns for customers I have never met. I am curious, but I worry about getting a question I cannot answer.',el:'Γράφω καμπάνιες για πελάτες που δεν έχω γνωρίσει ποτέ. Έχω περιέργεια, αλλά φοβάμαι μήπως με ρωτήσουν κάτι που δεν ξέρω.'}},
+  {id:'e2',name:{en:'Giorgos Dimou',el:'Γιώργος Δήμου'},role:{en:'Financial Analyst',el:'Οικονομικός Αναλυτής'},div:'finance',leader:'l3',goals:['smallbiz','loans','farming'],regions:['central','north'],len:'2d',feel:'hands',
+   bio:{en:'After eight years with spreadsheets I am thinking about a role with people. I want to see it before I decide.',el:'Μετά από οκτώ χρόνια με υπολογιστικά φύλλα, σκέφτομαι έναν ρόλο με ανθρώπους. Θέλω να τον δω πριν αποφασίσω.'}},
+  {id:'e3',name:{en:'Katerina Vlachou',el:'Κατερίνα Βλάχου'},role:{en:'HR Business Partner',el:'HR Business Partner'},div:'hr',leader:'l2',goals:['service','issues','teller'],regions:['attica','islands'],len:'half',feel:'join',
+   bio:{en:'I talk to branch teams every week, but I have never spent a day in a branch.',el:'Μιλάω με ομάδες καταστημάτων κάθε εβδομάδα, αλλά δεν έχω περάσει ποτέ μια μέρα σε κατάστημα.'}},
+  {id:'e4',name:{en:'Andreas Lymperis',el:'Ανδρέας Λυμπέρης'},role:{en:'Campaign Analyst',el:'Αναλυτής Καμπανιών'},div:'marketing',leader:'l1',goals:['digital','teller','issues'],regions:['attica'],len:'2h',feel:'watch',
+   bio:{en:'I am more comfortable with data than with strangers. Two hours of watching sounds like a good start.',el:'Νιώθω πιο άνετα με τα δεδομένα παρά με αγνώστους. Δύο ώρες παρατήρησης είναι μια καλή αρχή.'}}
 ];
 const BRANCHES=[
   {id:'kifisia',name:{en:'Kifisia branch',el:'Κατάστημα Κηφισιάς'},city:{en:'Kifisia, Athens',el:'Κηφισιά, Αθήνα'},region:'attica',color:'#80e5ff',team:14,
@@ -345,31 +384,31 @@ const BRANCHES=[
 ];
 /* days: weekdays offered (1 = Monday) */
 const POSITIONS=[
-  {id:'p1',branch:'kifisia',tag:'digital',lens:['half','1d'],spaces:2,days:[2,3,4],title:{en:'First steps in mobile banking',el:'Πρώτα βήματα στο mobile banking'},desc:{en:'Stand beside the digital assistant and help customers set up the app.',el:'Σταθείτε δίπλα στον ψηφιακό βοηθό και βοηθήστε πελάτες να ενεργοποιήσουν την εφαρμογή.'}},
-  {id:'p2',branch:'kifisia',tag:'gold',lens:['2h'],spaces:1,days:[1,5],title:{en:'A morning with a Gold adviser',el:'Ένα πρωί με σύμβουλο Gold'},desc:{en:'Join review meetings with customers who have agreed to a guest.',el:'Παρακολουθήστε ραντεβού με πελάτες που έχουν συμφωνήσει.'}},
-  {id:'p3',branch:'syntagma',tag:'service',lens:['2h','half','1d'],spaces:3,days:[1,2,3,4,5],title:{en:'Front of branch, start to finish',el:'Στην υποδοχή, από την αρχή ως το τέλος'},desc:{en:'Greet customers, find out what they need and follow them to the right desk.',el:'Υποδεχθείτε πελάτες, μάθετε τι χρειάζονται και συνοδεύστε τους στο σωστό γραφείο.'}},
-  {id:'p4',branch:'syntagma',tag:'issues',lens:['half'],spaces:1,days:[2,4],title:{en:'When something goes wrong',el:'Όταν κάτι πάει στραβά'},desc:{en:'See how the team handles a complaint from first contact to answer.',el:'Δείτε πώς η ομάδα χειρίζεται ένα παράπονο, από την πρώτη επαφή ως την απάντηση.'}},
-  {id:'p5',branch:'piraeus',tag:'smallbiz',lens:['1d','2d'],spaces:1,days:[1,2,3],title:{en:'Small business banking',el:'Τραπεζική για μικρές επιχειρήσεις'},desc:{en:'Shadow the business adviser through accounts, terminals and credit requests.',el:'Ακολουθήστε τον σύμβουλο επιχειρήσεων σε λογαριασμούς, τερματικά και αιτήματα χρηματοδότησης.'}},
-  {id:'p6',branch:'piraeus',tag:'teller',lens:['2h','half'],spaces:2,days:[2,4,5],title:{en:'Behind the cash desk',el:'Πίσω από το ταμείο'},desc:{en:'Watch how transactions, queues and checks work at the busiest hours.',el:'Δείτε πώς λειτουργούν συναλλαγές, ουρές και έλεγχοι στις ώρες αιχμής.'}},
-  {id:'p7',branch:'glyfada',tag:'loans',lens:['half','1d'],spaces:1,days:[1,3,4],title:{en:'A first home, step by step',el:'Η πρώτη κατοικία, βήμα βήμα'},desc:{en:'Follow a mortgage from the first question to the application.',el:'Παρακολουθήστε ένα στεγαστικό από την πρώτη ερώτηση ως την αίτηση.'}},
-  {id:'p8',branch:'thessaloniki',tag:'newcust',lens:['1d','2d'],spaces:2,days:[2,3,4],title:{en:'Opening day-one accounts',el:'Οι πρώτοι λογαριασμοί'},desc:{en:'Welcome new customers and see every step of opening an account.',el:'Υποδεχθείτε νέους πελάτες και δείτε κάθε βήμα για το άνοιγμα λογαριασμού.'}},
-  {id:'p9',branch:'larissa',tag:'farming',lens:['1d','2d'],spaces:1,days:[2,3,4],title:{en:'Banking for the farming season',el:'Τραπεζική για την αγροτική χρονιά'},desc:{en:'Meet farming customers in the branch and, on two-day visits, at their business.',el:'Γνωρίστε αγρότες πελάτες στο κατάστημα και, στις διήμερες επισκέψεις, στην επιχείρησή τους.'}},
-  {id:'p10',branch:'patra',tag:'newcust',lens:['half','1d'],spaces:2,days:[1,2,5],title:{en:'Students and new customers',el:'Φοιτητές και νέοι πελάτες'},desc:{en:'Help new customers choose an account and set up their card and app.',el:'Βοηθήστε νέους πελάτες να επιλέξουν λογαριασμό και να ενεργοποιήσουν κάρτα και εφαρμογή.'}},
-  {id:'p11',branch:'heraklion',tag:'tourism',lens:['1d','2d'],spaces:1,days:[3,4],title:{en:'Before the tourist season',el:'Πριν από την τουριστική σεζόν'},desc:{en:'Join planning meetings with hotels, restaurants and tour operators.',el:'Συμμετέχετε σε συναντήσεις με ξενοδοχεία, εστιατόρια και τουριστικά γραφεία.'}},
-  {id:'p12',branch:'rhodes',tag:'service',lens:['half','1d'],spaces:1,days:[1,4,5],title:{en:'A branch that knows every name',el:'Ένα κατάστημα που ξέρει κάθε όνομα'},desc:{en:'Spend the day across every desk in a small island team.',el:'Περάστε τη μέρα σε κάθε πόστο μιας μικρής νησιωτικής ομάδας.'}}
+  {id:'p1',branch:'kifisia',tag:'digital',level:'join',lens:['half','1d'],spaces:2,days:[2,3,4],title:{en:'First steps in mobile banking',el:'Πρώτα βήματα στο mobile banking'},desc:{en:'Stand beside a digital support colleague and help customers set up the app.',el:'Μείνετε δίπλα σε συνάδελφο ψηφιακής υποστήριξης και βοηθήστε πελάτες να ενεργοποιήσουν την εφαρμογή.'}},
+  {id:'p2',branch:'kifisia',tag:'gold',level:'watch',lens:['2h'],spaces:1,days:[1,5],title:{en:'A morning with a Gold adviser',el:'Ένα πρωί με σύμβουλο Gold'},desc:{en:'Join review meetings with customers who have agreed to a guest.',el:'Παρακολουθήστε ραντεβού με πελάτες που έχουν συμφωνήσει.'}},
+  {id:'p3',branch:'syntagma',tag:'service',level:'join',lens:['2h','half','1d'],spaces:3,days:[1,2,3,4,5],title:{en:'Front of branch, start to finish',el:'Στην υποδοχή, από την αρχή ως το τέλος'},desc:{en:'Greet customers, find out what they need and follow them to the right desk.',el:'Υποδεχθείτε πελάτες, μάθετε τι χρειάζονται και συνοδεύστε τους στο σωστό γραφείο.'}},
+  {id:'p4',branch:'syntagma',tag:'issues',level:'watch',lens:['half'],spaces:1,days:[2,4],title:{en:'When something goes wrong',el:'Όταν κάτι πάει στραβά'},desc:{en:'See how the team handles a complaint from first contact to answer.',el:'Δείτε πώς η ομάδα χειρίζεται ένα παράπονο, από την πρώτη επαφή ως την απάντηση.'}},
+  {id:'p5',branch:'piraeus',tag:'smallbiz',level:'watch',lens:['1d','2d'],spaces:1,days:[1,2,3],title:{en:'Small business banking',el:'Τραπεζική για μικρές επιχειρήσεις'},desc:{en:'Shadow the business adviser through accounts, terminals and credit requests.',el:'Ακολουθήστε τον σύμβουλο επιχειρήσεων σε λογαριασμούς, τερματικά και αιτήματα χρηματοδότησης.'}},
+  {id:'p6',branch:'piraeus',tag:'teller',level:'watch',lens:['2h','half'],spaces:2,days:[2,4,5],title:{en:'Behind the cash desk',el:'Πίσω από το ταμείο'},desc:{en:'Watch how transactions, queues and checks work at the busiest hours.',el:'Δείτε πώς λειτουργούν συναλλαγές, ουρές και έλεγχοι στις ώρες αιχμής.'}},
+  {id:'p7',branch:'glyfada',tag:'loans',level:'watch',lens:['half','1d'],spaces:1,days:[1,3,4],title:{en:'A first home, step by step',el:'Η πρώτη κατοικία, βήμα βήμα'},desc:{en:'Follow a mortgage from the first question to the application.',el:'Παρακολουθήστε ένα στεγαστικό από την πρώτη ερώτηση ως την αίτηση.'}},
+  {id:'p8',branch:'thessaloniki',tag:'newcust',level:'join',lens:['1d','2d'],spaces:2,days:[2,3,4],title:{en:'Opening day-one accounts',el:'Οι πρώτοι λογαριασμοί'},desc:{en:'Welcome new customers and see every step of opening an account.',el:'Υποδεχθείτε νέους πελάτες και δείτε κάθε βήμα για το άνοιγμα λογαριασμού.'}},
+  {id:'p9',branch:'larissa',tag:'farming',level:'hands',lens:['1d','2d'],spaces:1,days:[2,3,4],title:{en:'Banking for the farming season',el:'Τραπεζική για την αγροτική χρονιά'},desc:{en:'Meet farming customers in the branch and, on two-day visits, at their business.',el:'Γνωρίστε αγρότες πελάτες στο κατάστημα και, στις διήμερες επισκέψεις, στην επιχείρησή τους.'}},
+  {id:'p10',branch:'patra',tag:'newcust',level:'join',lens:['half','1d'],spaces:2,days:[1,2,5],title:{en:'Students and new customers',el:'Φοιτητές και νέοι πελάτες'},desc:{en:'Help new customers choose an account and set up their card and app.',el:'Βοηθήστε νέους πελάτες να επιλέξουν λογαριασμό και να ενεργοποιήσουν κάρτα και εφαρμογή.'}},
+  {id:'p11',branch:'heraklion',tag:'tourism',level:'watch',lens:['1d','2d'],spaces:1,days:[3,4],title:{en:'Before the tourist season',el:'Πριν από την τουριστική σεζόν'},desc:{en:'Join planning meetings with hotels, restaurants and tour operators.',el:'Συμμετέχετε σε συναντήσεις με ξενοδοχεία, εστιατόρια και τουριστικά γραφεία.'}},
+  {id:'p12',branch:'rhodes',tag:'service',level:'hands',lens:['half','1d'],spaces:1,days:[1,4,5],title:{en:'A branch that knows every name',el:'Ένα κατάστημα που ξέρει κάθε όνομα'},desc:{en:'Spend the day across every desk in a small island team.',el:'Περάστε τη μέρα σε κάθε πόστο μιας μικρής νησιωτικής ομάδας.'}}
 ];
 
 /* ---------- Interface text ---------- */
-const APP={en:'Side by Side',el:'Δίπλα δίπλα'};
+const APP={en:'Walk in the Customer’s Shoes',el:'Στα παπούτσια του πελάτη'};
 const TX={
  demo:['Demo view','Προβολή demo'],employee:['Employee','Εργαζόμενοι'],leader:['Leader','Προϊστάμενοι'],branch:['Branch','Καταστήματα'],
  viewas:['Show as','Προβολή ως'],newprofile:['+ New profile','+ Νέο προφίλ'],reset:['Reset demo','Επαναφορά demo'],
  discover:['Discover','Ανακαλύψτε'],calendar:['Calendar','Ημερολόγιο'],visits:['My visits','Οι επισκέψεις μου'],profile:['My profile','Το προφίλ μου'],
  inbox:['Emails','Emails'],approvals:['Approvals','Εγκρίσεις'],requests:['Requests','Αιτήματα'],positions:['Positions','Θέσεις'],schedule:['Schedule','Πρόγραμμα'],
  foot:['Demo with dummy data. People, branch details and emails are invented, and no real emails are sent.','Demo με εικονικά δεδομένα. Τα πρόσωπα, τα στοιχεία των καταστημάτων και τα emails είναι φανταστικά και δεν αποστέλλονται πραγματικά emails.'],
- dTitle:['Spend a day where the customers are','Περάστε μια μέρα εκεί που βρίσκονται οι πελάτες'],
- dSub:['Branches are matched to what you said you want to learn in your profile.','Τα καταστήματα ταιριάζουν με όσα δηλώσατε στο προφίλ σας ότι θέλετε να μάθετε.'],
- best:['Your closest match','Το καλύτερο ταίριασμα'],seedates:['See dates','Δείτε ημερομηνίες'],allb:['All branches','Όλα τα καταστήματα'],
+ dTitle:['What is it like to work with customers? Come and see for a few hours.','Πώς είναι η δουλειά με πελάτες; Δείτε το από κοντά για λίγες ώρες.'],
+ dSub:['You do not need any experience. Someone from the branch is with you the whole time, and you choose how involved you want to be.','Δεν χρειάζεται εμπειρία. Κάποιος από το κατάστημα είναι συνεχώς δίπλα σας και εσείς επιλέγετε πόσο θα συμμετέχετε.'],
+ best:['A good place to start','Ένα καλό σημείο για αρχή'],seedates:['See dates','Δείτε ημερομηνίες'],allb:['All branches','Όλα τα καταστήματα'],
  search:['Search','Αναζήτηση'],searchph:['Branch, city or topic','Κατάστημα, πόλη ή θέμα'],region:['Region','Περιοχή'],topic:['I want to learn about','Θέλω να μάθω για'],length:['Length','Διάρκεια'],any:['Any','Όλα'],
  next:['Next: {d}','Επόμενη: {d}'],noslots:['No free dates','Χωρίς ελεύθερες ημερομηνίες'],match:['{n}% match','{n}% ταίριασμα'],
  nores:['No branches fit these filters','Κανένα κατάστημα δεν ταιριάζει με τα φίλτρα'],noresb:['Try a different topic or clear the filters.','Δοκιμάστε άλλο θέμα ή καθαρίστε τα φίλτρα.'],clear:['Clear filters','Καθαρισμός φίλτρων'],
@@ -379,7 +418,7 @@ const TX={
  team:['Team','Ομάδα'],teamn:['{n} people','{n} άτομα'],peak:['Busiest time','Ώρες αιχμής'],tip:['Tip','Συμβουλή'],topics:['What you can learn here','Τι μπορείτε να μάθετε εδώ'],
  bookh:['Book a visit','Κλείστε επίσκεψη'],pos:['Position','Θέση'],howlong:['How long?','Πόση διάρκεια;'],maxnote:['Visits last up to 2 days.','Οι επισκέψεις διαρκούν έως 2 ημέρες.'],
  pickd:['Pick a date','Επιλέξτε ημερομηνία'],pick2:['Pick the first of two days in a row.','Επιλέξτε την πρώτη από δύο συνεχόμενες ημέρες.'],pickt:['Pick a time','Επιλέξτε ώρα'],left:['{n} left','{n} διαθέσιμες'],left1:['1 left','1 διαθέσιμη'],clash:['You already have a visit then','Έχετε ήδη επίσκεψη τότε'],full:['Full','Πλήρες'],
- noteq:['Note for your leader and the branch (optional)','Μήνυμα για προϊστάμενο/η και κατάστημα (προαιρετικό)'],noteph:['What do you hope to see or learn?','Τι θα θέλατε να δείτε ή να μάθετε;'],
+ noteq:['Note for your leader and the branch (optional)','Μήνυμα για προϊστάμενο/η και κατάστημα (προαιρετικό)'],noteph:['What would you like to see? Is there anything that worries you?','Τι θα θέλατε να δείτε; Υπάρχει κάτι που σας προβληματίζει;'],
  send:['Send request','Αποστολή αιτήματος'],sendhint:['Choose a date and time to continue.','Επιλέξτε ημερομηνία και ώρα για να συνεχίσετε.'],goesto:['Goes first to {l} for approval, then to the branch.','Πρώτη έγκριση: {l}. Μετά αποφασίζει το κατάστημα.'],
  noposs:['This branch has no open positions right now.','Το κατάστημα δεν έχει ανοιχτές θέσεις αυτή τη στιγμή.'],nomonth:['No free dates this month.','Δεν υπάρχουν ελεύθερες ημερομηνίες αυτόν τον μήνα.'],
  prev:['Previous month','Προηγούμενος μήνας'],nextm:['Next month','Επόμενος μήνας'],
@@ -389,20 +428,20 @@ const TX={
  cTitle:['Calendar','Ημερολόγιο'],cSub:['See every free slot across the network, then pick the day that suits you.','Δείτε όλες τις ελεύθερες θέσεις στο δίκτυο και επιλέξτε τη μέρα που σας βολεύει.'],
  cN:['branches','καταστήματα'],c1:['branch','κατάστημα'],few:['Some free slots','Λίγες ελεύθερες θέσεις'],lots:['Many free slots (4 or more branches)','Πολλές ελεύθερες θέσεις (4 ή περισσότερα καταστήματα)'],none:['Nothing free','Καμία ελεύθερη θέση'],
  cPick:['Pick a day to see who can host you.','Επιλέξτε ημέρα για να δείτε ποιος μπορεί να σας υποδεχθεί.'],choose:['Choose','Επιλογή'],
- vTitle:['My visits','Οι επισκέψεις μου'],vNone:['No visits yet','Δεν υπάρχουν επισκέψεις ακόμη'],vNoneB:['Find a branch that matches what you want to learn.','Βρείτε ένα κατάστημα που ταιριάζει με όσα θέλετε να μάθετε.'],find:['Find a branch','Βρείτε κατάστημα'],
+ vTitle:['My visits','Οι επισκέψεις μου'],vNone:['No visits yet','Δεν υπάρχουν επισκέψεις ακόμη'],vNoneB:['Two hours of watching is a good first step.','Δύο ώρες παρατήρησης είναι ένα καλό πρώτο βήμα.'],find:['Find a branch','Βρείτε κατάστημα'],
  upcoming:['Upcoming','Προσεχώς'],past:['Past and closed','Παλαιότερες και κλειστές'],
  sLeader:['Waiting for leader','Αναμονή προϊσταμένου/ης'],sBranch:['Waiting for branch','Αναμονή καταστήματος'],sOk:['Confirmed','Επιβεβαιωμένη'],sDone:['Completed','Ολοκληρώθηκε'],sNo:['Declined','Απορρίφθηκε'],sOff:['Cancelled','Ακυρώθηκε'],
  t1:['Request sent','Αποστολή αιτήματος'],t2:['Leader approval','Έγκριση προϊσταμένου/ης'],t3:['Branch accepts','Αποδοχή καταστήματος'],t4:['Confirmed','Επιβεβαίωση'],
  cancel:['Cancel visit','Ακύρωση επίσκεψης'],cancelq:['Cancel this visit?','Ακύρωση της επίσκεψης;'],cancelb:['Everyone involved gets an email and the slot becomes free again.','Όσοι συμμετέχουν θα ενημερωθούν με email και η θέση θα ελευθερωθεί.'],keep:['Keep visit','Διατήρηση'],
  ics:['Add to calendar','Προσθήκη στο ημερολόγιο'],reason:['Reason','Αιτιολογία'],
- aTitle:['Approvals','Εγκρίσεις'],aSub:['Requests from your team. After you approve, the branch has the final say.','Αιτήματα από την ομάδα σας. Μετά την έγκρισή σας, το κατάστημα έχει τον τελικό λόγο.'],
+ aTitle:['Approvals','Εγκρίσεις'],aSub:['A visit is a chance to learn, not a transfer request. After you approve, the branch has the final say.','Μια επίσκεψη είναι ευκαιρία για μάθηση, όχι αίτημα μετακίνησης. Μετά την έγκρισή σας, το κατάστημα έχει τον τελικό λόγο.'],
  aNone:['Nothing waiting for you','Δεν υπάρχουν εκκρεμότητες'],aNoneB:['New requests from your team will appear here and in your emails.','Τα νέα αιτήματα της ομάδας σας θα εμφανίζονται εδώ και στα emails σας.'],
  pending:['Waiting for you','Σε αναμονή'],decided:['Already decided','Έχουν αποφασιστεί'],approve:['Approve','Έγκριση'],decline:['Decline','Απόρριψη'],accept:['Accept visit','Αποδοχή επίσκεψης'],
  teamfree:['No one else on your team has a visit on these dates.','Κανείς άλλος από την ομάδα σας δεν έχει επίσκεψη αυτές τις ημερομηνίες.'],teambusy:['Also visiting a branch on these dates: {n}','Επίσκεψη σε κατάστημα τις ίδιες ημερομηνίες: {n}'],
  wants:['Wants to learn about','Θέλει να μάθει για'],noten:['Note','Μήνυμα'],
  decT:['Decline this request?','Απόρριψη του αιτήματος;'],decB:['The employee gets an email with your reason, and the slot becomes free again.','Ο/Η εργαζόμενος/η θα λάβει email με την αιτιολογία και η θέση θα ελευθερωθεί.'],decQ:['Reason (optional)','Αιτιολογία (προαιρετική)'],decPh:['For example: another date would suit the team better','Για παράδειγμα: μια άλλη ημερομηνία εξυπηρετεί καλύτερα την ομάδα'],
  okLeader:['Approved. The branch has been emailed.','Εγκρίθηκε. Στάλθηκε email στο κατάστημα.'],okBranch:['Visit confirmed. The employee has been emailed.','Η επίσκεψη επιβεβαιώθηκε. Στάλθηκε email στον/στην εργαζόμενο/η.'],okNo:['Declined. The employee has been emailed.','Απορρίφθηκε. Στάλθηκε email στον/στην εργαζόμενο/η.'],okCancel:['Visit cancelled.','Η επίσκεψη ακυρώθηκε.'],
- rTitle:['Requests','Αιτήματα'],rSub:['These visits already have leader approval. Accept to send the confirmation.','Οι επισκέψεις έχουν ήδη έγκριση προϊσταμένου/ης. Με την αποδοχή στέλνεται η επιβεβαίωση.'],rNone:['No requests waiting','Δεν υπάρχουν αιτήματα σε αναμονή'],rNoneB:['You will get an email when a leader approves a visit to your branch.','Θα λάβετε email όταν εγκριθεί μια επίσκεψη στο κατάστημά σας.'],
+ rTitle:['Requests','Αιτήματα'],rSub:['These colleagues come from back-office teams, and some have never worked with customers. Accept to send the confirmation.','Οι συνάδελφοι έρχονται από κεντρικές υπηρεσίες και κάποιοι δεν έχουν δουλέψει ποτέ με πελάτες. Με την αποδοχή στέλνεται η επιβεβαίωση.'],rNone:['No requests waiting','Δεν υπάρχουν αιτήματα σε αναμονή'],rNoneB:['You will get an email when a leader approves a visit to your branch.','Θα λάβετε email όταν εγκριθεί μια επίσκεψη στο κατάστημά σας.'],
  pTitle:['Shadowing positions','Θέσεις job shadowing'],pSub:['Open a position, choose the dates you can host and how many people can join.','Ανοίξτε μια θέση, επιλέξτε ημερομηνίες και πόσα άτομα μπορείτε να υποδεχθείτε.'],openp:['Open a position','Νέα θέση'],edit:['Edit','Επεξεργασία'],closep:['Close position','Κλείσιμο θέσης'],reopen:['Reopen','Εκ νέου άνοιγμα'],
  pOpen:['Open','Ανοιχτή'],pClosed:['Closed','Κλειστή'],pdates:['{n} dates ahead','{n} επόμενες ημερομηνίες'],pspaces:['{n} at a time','{n} άτομα ταυτόχρονα'],pspace1:['1 at a time','1 άτομο κάθε φορά'],pNone:['No positions yet','Δεν υπάρχουν θέσεις ακόμη'],
  fNew:['Open a position','Νέα θέση'],fEdit:['Edit position','Επεξεργασία θέσης'],fTitle:['Title','Τίτλος'],fTitleph:['For example: A morning at the cash desk','Για παράδειγμα: Ένα πρωί στο ταμείο'],fDesc:['What will the visitor see?','Τι θα δει ο επισκέπτης;'],fTag:['Main topic','Κύριο θέμα'],fLens:['Lengths you can host','Διάρκειες που προσφέρετε'],fSpaces:['Visitors at the same time','Επισκέπτες ταυτόχρονα'],fDates:['Dates you can host','Διαθέσιμες ημερομηνίες'],fDatesh:['Click days to add or remove them. Booked days are locked.','Πατήστε στις ημέρες για προσθήκη ή αφαίρεση. Οι κλεισμένες ημέρες είναι κλειδωμένες.'],fN:['{n} dates selected','{n} επιλεγμένες ημερομηνίες'],
@@ -411,15 +450,27 @@ const TX={
  hTitle:['Schedule','Πρόγραμμα'],hSub:['Confirmed visitors at your branch.','Επιβεβαιωμένοι επισκέπτες στο κατάστημά σας.'],hNone:['No confirmed visitors yet','Δεν υπάρχουν επιβεβαιωμένοι επισκέπτες'],hNoneB:['Accepted visits will be listed here by date.','Οι αποδεκτές επισκέψεις θα εμφανίζονται εδώ ανά ημερομηνία.'],
  prT:['My profile','Το προφίλ μου'],prNew:['Create your profile','Δημιουργήστε το προφίλ σας'],prSub:['Your goals and preferences decide which branches we suggest.','Οι στόχοι και οι προτιμήσεις σας καθορίζουν ποια καταστήματα προτείνουμε.'],prAdd:['Create another profile','Δημιουργία άλλου προφίλ'],
  name:['Full name','Ονοματεπώνυμο'],role:['Job title','Θέση εργασίας'],div:['Division','Διεύθυνση'],yourl:['Your leader','Προϊστάμενος/η'],yourlh:['Receives the approval email for your requests.','Λαμβάνει το email έγκρισης για τα αιτήματά σας.'],
- bio:['About you','Λίγα λόγια για εσάς'],bioph:['What do you do, and why do you want to visit a branch?','Τι κάνετε και γιατί θέλετε να επισκεφθείτε ένα κατάστημα;'],goals:['What do you want to learn about?','Τι θέλετε να μάθετε;'],goalsh:['Choose up to five.','Επιλέξτε έως πέντε.'],regs:['Where would you like to go?','Πού θα θέλατε να πάτε;'],plen:['Preferred length','Προτιμώμενη διάρκεια'],prSaved:['Profile saved. Your matches are up to date.','Το προφίλ αποθηκεύτηκε. Τα ταιριάσματα ενημερώθηκαν.'],create:['Create profile','Δημιουργία προφίλ'],
+ bio:['About you','Λίγα λόγια για εσάς'],bioph:['What do you do today? What makes you curious, or hesitant, about working with customers?','Τι κάνετε σήμερα; Τι σας κινεί την περιέργεια ή σας κάνει να διστάζετε στη δουλειά με πελάτες;'],goals:['What do you want to learn about?','Τι θέλετε να μάθετε;'],goalsh:['Choose up to five.','Επιλέξτε έως πέντε.'],regs:['Where would you like to go?','Πού θα θέλατε να πάτε;'],plen:['Preferred length','Προτιμώμενη διάρκεια'],prSaved:['Profile saved. Your matches are up to date.','Το προφίλ αποθηκεύτηκε. Τα ταιριάσματα ενημερώθηκαν.'],create:['Create profile','Δημιουργία προφίλ'],
  mTitle:['Emails','Emails'],mSub:['What this person would receive. In this demo no real emails are sent.','Όσα θα λάμβανε αυτό το πρόσωπο. Στο demo δεν αποστέλλονται πραγματικά emails.'],mNone:['No emails yet','Δεν υπάρχουν emails ακόμη'],mPick:['Choose an email to read it.','Επιλέξτε ένα email για ανάγνωση.'],from:['From','Από'],to:['To','Προς'],
  fEmp:['Employee','Εργαζόμενος/η'],fBranch:['Branch','Κατάστημα'],fPos:['Position','Θέση'],fWhen:['When','Πότε'],fLen:['Length','Διάρκεια'],fHost:['Your host','Υπεύθυνος/η υποδοχής'],
- m_lr_s:['Approval needed: {e}, {d}','Απαιτείται έγκριση: {e}, {d}'],m_lr_h:['A team member wants to visit a branch','Αίτημα επίσκεψης σε κατάστημα από την ομάδα σας'],m_lr_b:['Please approve or decline this job shadowing request. The slot is held until you decide.','Παρακαλούμε εγκρίνετε ή απορρίψτε το αίτημα job shadowing. Η θέση κρατιέται μέχρι να αποφασίσετε.'],review:['Review request','Δείτε το αίτημα'],
+ m_lr_s:['Approval needed: {e}, {d}','Απαιτείται έγκριση: {e}, {d}'],m_lr_h:['A team member wants to visit a branch','Αίτημα επίσκεψης σε κατάστημα από την ομάδα σας'],m_lr_b:['They would like to see what working with customers is like. Please approve or decline. The slot is held until you decide.','Το αίτημα αφορά γνωριμία με τη δουλειά με πελάτες. Παρακαλούμε εγκρίνετε ή απορρίψτε το. Η θέση κρατιέται μέχρι να αποφασίσετε.'],review:['Review request','Δείτε το αίτημα'],
  m_br_s:['Visit request: {e}, {d}','Αίτημα επίσκεψης: {e}, {d}'],m_br_h:['Someone would like to shadow your team','Νέο αίτημα για job shadowing στην ομάδα σας'],m_br_b:['The leader has approved this visit. Accept it to send the confirmation.','Υπάρχει έγκριση προϊσταμένου/ης. Αποδεχθείτε την επίσκεψη για να σταλεί η επιβεβαίωση.'],
  m_ep_s:['Leader approved: {b}, {d}','Έγκριση προϊσταμένου/ης: {b}, {d}'],m_ep_h:['One step to go','Απομένει ένα βήμα'],m_ep_b:['Your leader approved your visit. We are now waiting for the branch to accept it.','Η επίσκεψή σας εγκρίθηκε. Περιμένουμε την αποδοχή του καταστήματος.'],
- m_ec_s:['Confirmed: {b}, {d}','Επιβεβαίωση: {b}, {d}'],m_ec_h:['Your job shadowing visit is confirmed','Η επίσκεψη job shadowing επιβεβαιώθηκε'],m_ec_b:['Your leader and the branch have both said yes. The team is expecting you.','Υπάρχει έγκριση από προϊστάμενο/η και κατάστημα. Η ομάδα σας περιμένει.'],
+ m_ec_s:['Confirmed: {b}, {d}','Επιβεβαίωση: {b}, {d}'],m_ec_h:['Your job shadowing visit is confirmed','Η επίσκεψη job shadowing επιβεβαιώθηκε'],m_ec_b:['Your leader and the branch have both said yes. You do not need to prepare anything. Your host will meet you and stay with you.','Υπάρχει έγκριση από προϊστάμενο/η και κατάστημα. Δεν χρειάζεται καμία προετοιμασία. Θα σας υποδεχθούν και θα είναι συνεχώς δίπλα σας.'],
  m_ed_s:['Not going ahead: {b}, {d}','Δεν θα πραγματοποιηθεί: {b}, {d}'],m_ed_h:['This visit is not going ahead','Η επίσκεψη δεν θα πραγματοποιηθεί'],m_ed_l:['Your leader could not approve this request.','Το αίτημα δεν εγκρίθηκε από τον/την προϊστάμενο/η.'],m_ed_b:['The branch cannot host you on this date.','Το κατάστημα δεν μπορεί να σας υποδεχθεί αυτή την ημερομηνία.'],another:['Find another slot','Βρείτε άλλη θέση'],
  m_xx_s:['Cancelled: {e}, {d}','Ακύρωση: {e}, {d}'],m_xx_h:['This visit has been cancelled','Η επίσκεψη ακυρώθηκε'],m_xx_b:['The employee cancelled the visit. You do not need to do anything.','Η επίσκεψη ακυρώθηκε από τον/την εργαζόμενο/η. Δεν χρειάζεται κάποια ενέργεια.'],
+ level:['How involved?','Πόση συμμετοχή;'],feel:['How do you feel about working with customers?','Πώς νιώθετε για τη δουλειά με πελάτες;'],feelh:['We use this to suggest visits that suit you. Only you and the branch that hosts you see it.','Μας βοηθά να προτείνουμε επισκέψεις που σας ταιριάζουν. Το βλέπετε μόνο εσείς και το κατάστημα που σας υποδέχεται.'],feels:['How they feel about working with customers','Πώς νιώθει για τη δουλειά με πελάτες'],
+ rLevel:['Suits how you feel about working with customers: {l}','Ταιριάζει με το πώς νιώθετε για τη δουλειά με πελάτες: {l}'],fLevel:['How involved is the visitor?','Πόσο συμμετέχει ο επισκέπτης;'],
+ bring:['What you already bring','Τι φέρνετε ήδη μαζί σας'],rolesT:['Client-facing roles you will see','Ρόλοι με επαφή πελατών που θα δείτε'],rolesB:['If one of them interests you, you can tell HR after your visit.','Αν κάποιος σας ενδιαφέρει, μπορείτε να το πείτε στο HR μετά την επίσκεψη.'],
+ qT:['Not sure yet? That is normal.','Διστάζετε; Είναι φυσιολογικό.'],
+ q1:['What if a customer asks me something?','Κι αν με ρωτήσει κάτι ένας πελάτης;'],a1:['You do not have to answer. Your host is beside you and takes over.','Δεν χρειάζεται να απαντήσετε. Ο άνθρωπος του καταστήματος είναι δίπλα σας και αναλαμβάνει.'],
+ q2:['I have only worked in the back office. Is that a problem?','Έχω δουλέψει μόνο σε κεντρικές υπηρεσίες. Πειράζει;'],a2:['No. These visits are made for you. You can start with two hours of watching.','Όχι. Οι επισκέψεις έχουν σχεδιαστεί για εσάς. Μπορείτε να ξεκινήσετε με δύο ώρες παρατήρησης.'],
+ q3:['Am I applying for a new job?','Κάνω αίτηση για νέα θέση;'],a3:['No. You are only having a look. If you like it, HR can talk to you about client-facing roles.','Όχι. Απλώς παίρνετε μια γεύση. Αν σας αρέσει, το HR μπορεί να σας μιλήσει για ρόλους με επαφή πελατών.'],
+ q4:['Who will know what I thought of it?','Ποιος θα μάθει τη γνώμη μου;'],a4:['Your leader approves the visit. What you tell HR afterwards is not shared with your leader.','Ο/Η προϊστάμενος/η εγκρίνει την επίσκεψη. Όσα πείτε μετά στο HR δεν κοινοποιούνται σε εκείνον/η.'],
+ afT:['How was it?','Πώς σας φάνηκε;'],afB:['Your answer goes to HR only. Your leader does not see it.','Η απάντησή σας πηγαίνει μόνο στο HR. Δεν τη βλέπει ο/η προϊστάμενος/η.'],
+ afTalk:['I would like to talk about client-facing roles','Θα ήθελα να συζητήσω για ρόλους με πελάτες'],afAgain:['I would like another visit','Θα ήθελα άλλη μία επίσκεψη'],afNo:['Interesting, but not for me','Ενδιαφέρον, αλλά δεν είναι για μένα'],
+ okTalk:['HR will contact you to talk about client-facing roles. This is a conversation, not an application.','Το HR θα επικοινωνήσει μαζί σας για μια συζήτηση σχετικά με ρόλους με επαφή πελατών. Δεν είναι αίτηση.'],okAgain:['Good. You could try a different branch, or get a little more involved this time.','Ωραία. Μπορείτε να δοκιμάσετε άλλο κατάστημα ή να συμμετέχετε λίγο περισσότερο αυτή τη φορά.'],okNot:['Thank you. That is useful to know, and you have seen the customer’s side.','Ευχαριστούμε. Είναι χρήσιμο να το ξέρετε, και είδατε την πλευρά του πελάτη.'],afEdit:['Change my answer','Αλλαγή απάντησης'],
+ m_tk_s:['Your conversation with HR about client-facing roles','Η συζήτησή σας με το HR για ρόλους με επαφή πελατών'],m_tk_h:['Thank you for telling us','Ευχαριστούμε που μας το είπατε'],m_tk_b:['Someone from Internal Mobility in HR will contact you to arrange a conversation. Nothing changes in your current role, and your leader has not been told.','Κάποιος από την ομάδα Εσωτερικής Κινητικότητας του HR θα επικοινωνήσει μαζί σας για να ορίσετε συζήτηση. Τίποτα δεν αλλάζει στον σημερινό σας ρόλο και ο/η προϊστάμενός/ή σας δεν έχει ενημερωθεί.'],
  resetq:['Reset the demo?','Επαναφορά του demo;'],resetb:['All new profiles, positions and bookings are removed and the original dummy data returns.','Όλα τα νέα προφίλ, οι θέσεις και οι κρατήσεις διαγράφονται και επιστρέφουν τα αρχικά δεδομένα.']
 };
 
@@ -451,7 +502,7 @@ const MINDATE=add(TODAY,3);      /* earliest day that can be booked */
 const HORIZON=add(TODAY,84);     /* how far ahead branches can open dates */
 
 /* ---------- State ---------- */
-const KEY='side-by-side-demo-v1';
+const KEY='customers-shoes-demo-v2';
 let S=null;
 let ui={};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -491,11 +542,13 @@ function match(e,b){
   const tags=[...new Set([...b.tags,...branchPos(b.id).map(p=>p.tag)])];
   const hit=e.goals.filter(g=>tags.includes(g));
   const region=e.regions.includes(b.region),len=branchPos(b.id).some(p=>p.lens.includes(e.len));
-  const n=Math.round(10+65*(e.goals.length?hit.length/e.goals.length:0)+(region?13:0)+(len?10:0));
-  return{n,hit,region,len};
+  const rank=Object.keys(LEVELS),fit=branchPos(b.id).filter(p=>rank.indexOf(p.level)<=rank.indexOf(e.feel)).sort((x,y)=>rank.indexOf(y.level)-rank.indexOf(x.level))[0];
+  const n=Math.round(10+55*(e.goals.length?hit.length/e.goals.length:0)+(region?13:0)+(len?10:0)+(fit?10:0));
+  return{n,hit,region,len,level:fit?.level};
 }
 function reasons(e,m){
   const r=[m.hit.length?t('rGoals',{n:m.hit.length,m:e.goals.length,g:m.hit.map(g=>L(GOALS[g])).join(', ')}):t('rNoGoals')];
+  if(m.level)r.push(t('rLevel',{l:L(LEVELS[m.level])}));
   if(m.region)r.push(t('rRegion'));
   if(m.len)r.push(t('rLen',{l:L(LENS[e.len])}));
   return r;
@@ -513,7 +566,7 @@ const whenText=(b,long)=>{const o=long?{weekday:'long',day:'numeric',month:'long
 const hoursText=b=>{const ds=daysOf(b.len,b.date);if(b.len!=='2d')return`${hm(b.s)}\u2013${hm(b.e)}`;const[a,c]=ds.map(d=>`${hm(480)}\u2013${hm(closing(d))}`);return a===c?a:`${a}, ${c}`};
 function mailText(m){
   const b=bk(m.b),p=pos(b.pos),v={e:L(emp(b.emp).name),b:L(br(p.branch).name),d:fmt(b.date)};
-  const k={leader_request:'lr',branch_request:'br',emp_progress:'ep',emp_confirmed:'ec',emp_declined:'ed',cancelled:'xx'}[m.type];
+  const k={leader_request:'lr',branch_request:'br',emp_progress:'ep',emp_confirmed:'ec',emp_declined:'ed',cancelled:'xx',emp_talk:'tk'}[m.type];
   const body=k==='ed'?t(b.by==='leader'?'m_ed_l':'m_ed_b'):t(`m_${k}_b`);
   const cta={lr:[t('review'),'approvals'],br:[t('review'),'requests'],ep:[t('viewvis'),'visits'],ec:[t('viewvis'),'visits'],ed:[t('another'),'discover']}[k];
   return{subject:t(`m_${k}_s`,v),head:t(`m_${k}_h`),body,cta,k,b,p};
@@ -552,10 +605,10 @@ function seed(lang){
     S.mails.filter(m=>m.b===b.id).reverse().forEach((m,i)=>{m.at=Date.now()-ago*H+i*5*H;if(b.status!=='leader'&&m.to.startsWith('lead')||b.status==='confirmed')m.read=true});
     return b;
   };
-  mk('e1','p3','half',4,0,{en:'I would like to see how customers are guided to the app.',el:'Θα ήθελα να δω πώς καθοδηγούνται οι πελάτες προς την εφαρμογή.'},'ok',70);
-  mk('e2','p9','2d',1,0,{en:'I review farming loans and have never visited a farm customer.',el:'Αξιολογώ αγροτικά δάνεια και δεν έχω επισκεφθεί ποτέ αγρότη πελάτη.'},'leader',20);
-  mk('e4','p6','2h',2,0,{en:'I would like to watch the new cash desk screens in use.',el:'Θα ήθελα να δω τις νέες οθόνες του ταμείου σε χρήση.'},'leader',4);
-  mk('e3','p1','half',2,0,{en:'I am preparing new training for branch teams.',el:'Ετοιμάζω νέα εκπαίδευση για τις ομάδες των καταστημάτων.'},'branch',28);
+  mk('e1','p3','half',4,0,{en:'I would like to hear the questions customers really ask.',el:'Θα ήθελα να ακούσω τι ρωτούν πραγματικά οι πελάτες.'},'ok',70);
+  mk('e2','p9','2d',1,0,{en:'I am thinking about an adviser role and want to see a normal day first.',el:'Σκέφτομαι έναν ρόλο συμβούλου και θέλω πρώτα να δω μια κανονική μέρα.'},'leader',20);
+  mk('e4','p6','2h',2,0,{en:'This is my first time in a branch. I would prefer to watch.',el:'Είναι η πρώτη μου φορά σε κατάστημα. Θα προτιμούσα να παρακολουθήσω.'},'leader',4);
+  mk('e3','p1','half',2,0,{en:'I support branch teams and want to understand their day.',el:'Υποστηρίζω ομάδες καταστημάτων και θέλω να καταλάβω την ημέρα τους.'},'branch',28);
   mk('e4','p1','1d',5,0,'','ok',90);
   /* one finished visit */
   let d=add(TODAY,-20);while(!isWork(d))d=add(d,-1);
@@ -626,6 +679,7 @@ function filtered(){
     if(f.region&&b.region!==f.region)return false;
     if(f.tag&&!b.tags.includes(f.tag)&&!ps.some(p=>p.tag===f.tag))return false;
     if(f.len&&!ps.some(p=>p.lens.includes(f.len)))return false;
+    if(f.level&&!ps.some(p=>p.level===f.level))return false;
     if(q){const strip=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
       const hay=[b.name,b.city,...b.tags.map(g=>GOALS[g]),...ps.map(p=>p.title)].map(x=>typeof x==='string'?x:x.en+' '+x.el).join(' ');
       if(!strip(hay).includes(strip(q)))return false}
@@ -646,11 +700,13 @@ PAGES.discover=()=>{
   const top=BRANCHES.map(b=>({b,m:match(e,b)})).filter(x=>nextFree(branchPos(x.b.id))).sort((a,b)=>b.m.n-a.m.n)[0];
   return head('dTitle','dSub')+(top?`<section class="best on-blue"><div><p class="eyebrow">${esc(t('best'))}</p><h2>${esc(L(top.b.name))}</h2><p>${esc(L(top.b.city))}</p>
     <ul>${reasons(e,top.m).map(r=>`<li>${esc(r)}</li>`).join('')}</ul><a class="btn sky" href="#branch-${top.b.id}">${esc(t('seedates'))}</a></div>${venn(top.m,e,top.b,{dark:1})}</section>`:'')+
-  `<h2>${esc(t('allb'))}</h2><div class="filters">
+  `<section class="faq"><h2>${esc(t('qT'))}</h2><dl>${[1,2,3,4].map(i=>`<div><dt>${esc(t('q'+i))}</dt><dd>${esc(t('a'+i))}</dd></div>`).join('')}</dl></section>
+  <h2>${esc(t('allb'))}</h2><div class="filters five">
    <label class="field"><span>${esc(t('search'))}</span><input type="search" data-inp="q" value="${esc(f.q||'')}" placeholder="${esc(t('searchph'))}"></label>
    <label class="field"><span>${esc(t('region'))}</span><select data-chg="f:region">${opts(REGIONS,f.region,1)}</select></label>
    <label class="field"><span>${esc(t('topic'))}</span><select data-chg="f:tag">${opts(GOALS,f.tag,1)}</select></label>
-   <label class="field"><span>${esc(t('length'))}</span><select data-chg="f:len">${opts(LENS,f.len,1)}</select></label></div>
+   <label class="field"><span>${esc(t('length'))}</span><select data-chg="f:len">${opts(LENS,f.len,1)}</select></label>
+   <label class="field"><span>${esc(t('level'))}</span><select data-chg="f:level">${opts(LEVELS,f.level,1)}</select></label></div>
    <div id="results">${results()}</div>`;
 };
 
@@ -677,7 +733,7 @@ function bookPanel(b){
     return`<button type="button" class="day ${s===second?'in':''}" data-act="bday" data-v="${s}" aria-pressed="${s===k.date}" aria-label="${esc(longDate(s))}">${i}</button>`});
   const sl=k.date?slots(p,k.len,k.date):[];
   return`<section class="book" aria-labelledby="bh"><h2 id="bh">${esc(t('bookh'))}</h2>
-  <fieldset><legend>${esc(t('pos'))}</legend>${ps.map(x=>`<label class="radio"><input type="radio" name="pos" data-chg="bpos" value="${x.id}" ${x.id===p.id?'checked':''}><span><strong>${esc(L(x.title))}</strong><br><span class="small muted">${esc(L(x.desc))}</span></span></label>`).join('')}</fieldset>
+  <fieldset><legend>${esc(t('pos'))}</legend>${ps.map(x=>`<label class="radio"><input type="radio" name="pos" data-chg="bpos" value="${x.id}" ${x.id===p.id?'checked':''}><span><strong>${esc(L(x.title))}</strong><br><span class="small muted">${esc(L(x.desc))}</span><br><span class="tag" style="margin-top:8px">${esc(L(LEVELS[x.level]))}</span></span></label>`).join('')}</fieldset>
   <fieldset><legend>${esc(t('howlong'))}</legend><small>${esc(t('maxnote'))}</small><div class="chips">${p.lens.map(l=>`<label class="chip"><input type="radio" name="len" data-chg="blen" value="${l}" ${l===k.len?'checked':''}><span>${esc(L(LENS[l]))}</span></label>`).join('')}</div></fieldset>
   <fieldset><legend>${esc(t('pickd'))}</legend>${k.len==='2d'?`<small>${esc(t('pick2'))}</small>`:''}${cal}${any?'':`<p class="small muted" style="margin-top:10px">${esc(t('nomonth'))}</p>`}</fieldset>
   ${k.date?`<fieldset><legend>${esc(t('pickt'))}</legend>${sl.map((x,i)=>{const c=clash(e.id,k.len,k.date,x.s,x.e),off=c||x.free<1;
@@ -694,6 +750,8 @@ PAGES.branch=id=>{
   <div class="b-head">${venn(m,e,b)}<div><h1>${esc(L(b.name))}</h1><p>${esc(L(b.city))}</p></div></div>
   <div class="block"><p class="quote">${esc(L(b.quote))}</p><div class="host">${av(b.host)}<div><strong>${esc(L(b.host))}</strong><br><span class="small muted">${esc(t('host'))}</span></div></div></div>
   <div class="block"><h2>${esc(t('whyfit'))}</h2><ul>${reasons(e,m).map(r=>`<li style="padding:3px 0">${esc(r)}</li>`).join('')}</ul></div>
+  <div class="block"><h2>${esc(t('bring'))}</h2><p>${esc(L(BRING[e.div]))}</p></div>
+  ${branchPos(id).length?`<div class="block"><h2>${esc(t('rolesT'))}</h2><div class="tags">${[...new Set(branchPos(id).map(p=>L(ROLES[p.tag])))].map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div><p class="small muted" style="margin-top:10px">${esc(t('rolesB'))}</p></div>`:''}
   <div class="block"><h2>${esc(t('topics'))}</h2><div class="tags">${b.tags.map(g=>`<span class="tag ${m.hit.includes(g)?'hit':''}">${esc(L(GOALS[g]))}</span>`).join('')}</div></div>
   <div class="block"><h2>${esc(t('about'))}</h2><dl class="facts"><dt>${esc(t('team'))}</dt><dd>${esc(t('teamn',{n:b.team}))}</dd><dt>${esc(t('peak'))}</dt><dd>${esc(L(b.peak))}</dd><dt>${esc(t('tip'))}</dt><dd>${esc(L(b.know))}</dd></dl></div>
   </div>${bookPanel(b)}</div>`;
@@ -713,13 +771,18 @@ PAGES.calendar=()=>{
   <label class="field"><span>${esc(t('length'))}</span><select data-chg="cal:len">${opts(LENS,c.len,1)}</select></label></div>${cal}
   <p class="key"><span><i style="background:var(--sky-20)"></i>${esc(t('few'))}</span><span><i style="background:var(--sky)"></i>${esc(t('lots'))}</span><span><i style="background:var(--soft);border:1px solid var(--line)"></i>${esc(t('none'))}</span></p></div>
   <section aria-live="polite">${c.date?`<h2 style="margin-bottom:16px">${esc(longDate(c.date))}</h2>${list.length?list.map(({p,m})=>`<div class="row"><div class="line"><div><strong>${esc(L(p.title))}</strong><br>${esc(L(br(p.branch).name))}</div><span class="tag">${m.n}%</span></div>
-    <div class="line" style="margin-top:10px;align-items:center"><span class="small muted">${esc(p.lens.filter(l=>(!c.len||l===c.len)&&hasFree(p,l,c.date)).map(l=>L(LENS[l])).join(', '))}</span><button class="btn ghost" data-act="pickslot" data-v="${p.id}" aria-label="${esc(t('choose')+': '+L(p.title))}">${esc(t('choose'))}</button></div></div>`).join(''):`<p class="muted">${esc(t('none'))}</p>`}`:`<div class="empty"><p>${esc(t('cPick'))}</p></div>`}</section></div>`;
+    <div class="line" style="margin-top:10px;align-items:center"><span class="small muted">${esc(p.lens.filter(l=>(!c.len||l===c.len)&&hasFree(p,l,c.date)).map(l=>L(LENS[l])).join(', '))}<br>${esc(L(LEVELS[p.level]))}</span><button class="btn ghost" data-act="pickslot" data-v="${p.id}" aria-label="${esc(t('choose')+': '+L(p.title))}">${esc(t('choose'))}</button></div></div>`).join(''):`<p class="muted">${esc(t('none'))}</p>`}`:`<div class="empty"><p>${esc(t('cPick'))}</p></div>`}</section></div>`;
 };
 
+/* After a visit: the step from trying it to talking about internal mobility */
+function after(b){
+  if(!b.said)return`<div class="after"><h3>${esc(t('afT'))}</h3><p class="small muted">${esc(t('afB'))}</p><div class="btns">${[['talk','afTalk'],['again','afAgain'],['no','afNo']].map(([k,x])=>`<button class="btn ${k==='talk'?'':'ghost'}" data-act="said" data-v="${b.id}:${k}">${esc(t(x))}</button>`).join('')}</div></div>`;
+  return`<div class="after" role="status"><p>${esc(t({talk:'okTalk',again:'okAgain',no:'okNot'}[b.said]))}</p><div class="btns">${b.said==='again'?`<a class="btn" href="#discover">${esc(t('find'))}</a>`:''}${b.said!=='talk'?`<button class="linkbtn" data-act="said" data-v="${b.id}:">${esc(t('afEdit'))}</button>`:''}</div></div>`;
+}
 PAGES.visits=()=>{
   const mine=S.bookings.filter(b=>b.emp===S.who.employee).sort((a,b)=>a.date.localeCompare(b.date));
   const up=mine.filter(b=>LIVE.includes(b.status)&&daysOf(b.len,b.date).at(-1)>=TODAY),old=mine.filter(b=>!up.includes(b)).reverse();
-  const row=(b,live)=>{const p=pos(b.pos);return`<article class="visit"><div class="visit-top"><div><h3>${esc(L(p.title))}</h3><p class="muted">${esc(L(br(p.branch).name))}</p></div>${pill(b)}</div>${live?track(b):''}${facts(b,{branch:false,pos:false,host:b.status==='confirmed'})}${reasonBlock(b)}
+  const row=(b,live)=>{const p=pos(b.pos);return`<article class="visit"><div class="visit-top"><div><h3>${esc(L(p.title))}</h3><p class="muted">${esc(L(br(p.branch).name))}</p></div>${pill(b)}</div>${live?track(b):''}${facts(b,{branch:false,pos:false,host:b.status==='confirmed'})}${reasonBlock(b)}${statusOf(b)[1]==='sDone'?after(b):''}
     ${live?`<div class="btns">${b.status==='confirmed'&&!SHARED?`<button class="btn" data-act="ics" data-v="${b.id}">${esc(t('ics'))}</button>`:''}<button class="btn ghost" data-act="askcancel" data-v="${b.id}">${esc(t('cancel'))}</button></div>`:''}</article>`};
   return head('vTitle')+(mine.length?'':empty('vNone','vNoneB',`<a class="btn" href="#discover">${esc(t('find'))}</a>`))+
    (up.length?`<h2 class="sect">${esc(t('upcoming'))}</h2>${up.map(b=>row(b,1)).join('')}`:'')+(old.length?`<h2 class="sect">${esc(t('past'))}</h2>${old.map(b=>row(b,0)).join('')}`:'');
@@ -727,7 +790,7 @@ PAGES.visits=()=>{
 
 const goalChips=(name,obj,sel,type='checkbox')=>`<div class="chips">${Object.entries(obj).map(([k,v])=>`<label class="chip"><input type="${type}" name="${name}" value="${k}" ${sel.includes(k)?'checked':''}><span>${esc(L(v))}</span></label>`).join('')}</div>`;
 PAGES.profile=arg=>{
-  const isNew=arg==='new',e=isNew?{name:'',role:'',bio:'',div:'digital',leader:'l1',goals:[],regions:[],len:'1d'}:emp(S.who.employee);
+  const isNew=arg==='new',e=isNew?{name:'',role:'',bio:'',div:'hr',leader:'l1',goals:[],regions:[],len:'2h',feel:'watch'}:emp(S.who.employee);
   return head(isNew?'prNew':'prT','prSub',isNew?'':`<a class="btn ghost" href="#profile-new">${esc(t('prAdd'))}</a>`)+
   `<form class="form" data-form="profile" data-new="${isNew?1:''}" novalidate>
   <div class="pair"><label class="field"><span>${esc(t('name'))}</span><input type="text" name="name" maxlength="60" autocomplete="off" value="${esc(L(e.name))}"></label>
@@ -735,6 +798,7 @@ PAGES.profile=arg=>{
   <div class="pair"><label class="field"><span>${esc(t('div'))}</span><select name="div">${opts(DIVS,e.div)}</select></label>
   <label class="field"><span>${esc(t('yourl'))}</span><select name="leader">${LEADERS.map(l=>`<option value="${l.id}" ${l.id===e.leader?'selected':''}>${esc(L(l.name))}, ${esc(L(l.role))}</option>`).join('')}</select><small style="margin:6px 0 0">${esc(t('yourlh'))}</small></label></div>
   <label class="field"><span>${esc(t('bio'))}</span><textarea name="bio" maxlength="300" placeholder="${esc(t('bioph'))}">${esc(L(e.bio))}</textarea></label>
+  <fieldset><legend>${esc(t('feel'))}</legend><small>${esc(t('feelh'))}</small>${goalChips('feel',FEEL,[e.feel],'radio')}</fieldset>
   <fieldset><legend>${esc(t('goals'))}</legend><small>${esc(t('goalsh'))}</small>${goalChips('goals',GOALS,e.goals)}</fieldset>
   <fieldset><legend>${esc(t('regs'))}</legend>${goalChips('regions',REGIONS,e.regions)}</fieldset>
   <fieldset><legend>${esc(t('plen'))}</legend>${goalChips('len',LENS,[e.len],'radio')}</fieldset>
@@ -745,7 +809,7 @@ function requestCard(b,role){
   const e=emp(b.emp),ds=daysOf(b.len,b.date);
   const others=S.bookings.filter(x=>x.id!==b.id&&x.emp!==b.emp&&emp(x.emp).leader===e.leader&&LIVE.includes(x.status)&&daysOf(x.len,x.date).some(d=>ds.includes(d)));
   return`<article class="visit"><div class="person">${av(e.name)}<div><h3>${esc(L(e.name))}</h3><p class="muted">${esc(L(e.role))}, ${esc(L(DIVS[e.div]))}</p></div></div>
-  ${facts(b,{branch:role==='leader'})}<p><span class="muted">${esc(t('wants'))}:</span> ${esc(e.goals.map(g=>L(GOALS[g])).join(', '))}</p>${noteBlock(b)}
+  ${facts(b,{branch:role==='leader'})}<p><span class="muted">${esc(t('wants'))}:</span> ${esc(e.goals.map(g=>L(GOALS[g])).join(', '))}</p>${role==='branch'?`<p><span class="muted">${esc(t('feels'))}:</span> ${esc(L(FEEL[e.feel]))}</p>`:''}${noteBlock(b)}
   ${role==='leader'?`<p class="small ${others.length?'':'muted'}">${esc(others.length?t('teambusy',{n:[...new Set(others.map(x=>L(emp(x.emp).name)))].join(', ')}):t('teamfree'))}</p>`:''}
   <div class="btns"><button class="btn" data-act="${role==='leader'?'approve':'accept'}" data-v="${b.id}">${esc(t(role==='leader'?'approve':'accept'))}</button><button class="btn ghost" data-act="askdecline" data-v="${b.id}">${esc(t('decline'))}</button></div></article>`;
 }
@@ -768,7 +832,7 @@ PAGES.positions=()=>{
   const ps=branchPos(S.who.branch,false);
   return head('pTitle','pSub',`<a class="btn" href="#position-new">${esc(t('openp'))}</a>`)+(ps.length?ps.map(p=>{const n=p.dates.filter(d=>d>=MINDATE).length;
     return`<article class="visit"><div class="visit-top"><div><h3>${esc(L(p.title))}</h3><p class="muted">${esc(L(p.desc))}</p></div><span class="st ${p.open?'ok':'off'}">${esc(t(p.open?'pOpen':'pClosed'))}</span></div>
-    <div class="tags"><span class="tag hit">${esc(L(GOALS[p.tag]))}</span>${p.lens.map(l=>`<span class="tag">${esc(L(LENS[l]))}</span>`).join('')}<span class="tag">${esc(p.spaces===1?t('pspace1'):t('pspaces',{n:p.spaces}))}</span><span class="tag">${esc(t('pdates',{n}))}</span></div>
+    <div class="tags"><span class="tag hit">${esc(L(GOALS[p.tag]))}</span><span class="tag">${esc(L(LEVELS[p.level]))}</span>${p.lens.map(l=>`<span class="tag">${esc(L(LENS[l]))}</span>`).join('')}<span class="tag">${esc(p.spaces===1?t('pspace1'):t('pspaces',{n:p.spaces}))}</span><span class="tag">${esc(t('pdates',{n}))}</span></div>
     <div class="btns"><a class="btn ghost" href="#position-${p.id}">${esc(t('edit'))}</a><button class="linkbtn" data-act="toggle" data-v="${p.id}">${esc(t(p.open?'closep':'reopen'))}</button></div></article>`}).join(''):empty('pNone','pSub'));
 };
 function posCal(){
@@ -787,6 +851,7 @@ PAGES.position=arg=>{
   <label class="field"><span>${esc(t('fDesc'))}</span><textarea name="desc" maxlength="300">${esc(p?L(p.desc):'')}</textarea></label>
   <div class="pair"><label class="field"><span>${esc(t('fTag'))}</span><select name="tag">${opts(GOALS,p?.tag||br(S.who.branch).tags[0])}</select></label>
   <label class="field"><span>${esc(t('fSpaces'))}</span><select name="spaces">${[1,2,3,4].map(n=>`<option ${n===(p?.spaces||1)?'selected':''}>${n}</option>`).join('')}</select></label></div>
+  <fieldset><legend>${esc(t('fLevel'))}</legend>${goalChips('level',LEVELS,[p?.level||'watch'],'radio')}</fieldset>
   <fieldset><legend>${esc(t('fLens'))}</legend><small>${esc(t('maxnote'))}</small>${goalChips('lens',LENS,p?.lens||['half'])}</fieldset></div>
   <fieldset class="book" style="display:block"><legend class="vh">${esc(t('fDates'))}</legend><strong>${esc(t('fDates'))}</strong><small style="margin:4px 0 16px">${esc(t('fDatesh'))}</small><div id="poscal">${posCal()}</div></fieldset></div>
   <p class="err" role="alert" data-err style="margin:20px 0 12px"></p><div class="btns"><button class="btn" type="submit">${esc(t(p?'save':'publish'))}</button><a class="btn ghost" href="#positions">${esc(t('back2'))}</a></div></form>`;
@@ -843,8 +908,8 @@ const confirmBox=(h,b,act,v,yes,no,extra='')=>modal(`<h2>${esc(t(h))}</h2><p>${e
 function ics(b){
   const p=pos(b.pos),B=br(p.branch),q=x=>x.replace(/[\\;,]/g,'\\$&').replace(/\n/g,'\\n'),z=s=>s.replace(/-/g,'');
   const stamp=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
-  const ev=daysOf(b.len,b.date).map((d,i)=>{const e=b.len==='2d'?closing(d):b.e;return['BEGIN:VEVENT',`UID:${b.id}-${i}@sidebyside.demo`,`DTSTAMP:${stamp}`,`DTSTART:${z(d)}T${hm(b.s).replace(':','')}00`,`DTEND:${z(d)}T${hm(e).replace(':','')}00`,`SUMMARY:${q('Job shadowing: '+L(B.name))}`,`LOCATION:${q(L(B.name)+', '+L(B.city))}`,`DESCRIPTION:${q(L(p.title))}`,'END:VEVENT'].join('\r\n')});
-  const url=URL.createObjectURL(new Blob([['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Side by Side//Demo//EN',...ev,'END:VCALENDAR'].join('\r\n')+'\r\n'],{type:'text/calendar'}));
+  const ev=daysOf(b.len,b.date).map((d,i)=>{const e=b.len==='2d'?closing(d):b.e;return['BEGIN:VEVENT',`UID:${b.id}-${i}@jobshadowing.demo`,`DTSTAMP:${stamp}`,`DTSTART:${z(d)}T${hm(b.s).replace(':','')}00`,`DTEND:${z(d)}T${hm(e).replace(':','')}00`,`SUMMARY:${q('Job shadowing: '+L(B.name))}`,`LOCATION:${q(L(B.name)+', '+L(B.city))}`,`DESCRIPTION:${q(L(p.title))}`,'END:VEVENT'].join('\r\n')});
+  const url=URL.createObjectURL(new Blob([['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Job Shadowing//Demo//EN',...ev,'END:VCALENDAR'].join('\r\n')+'\r\n'],{type:'text/calendar'}));
   const a=document.createElement('a');a.href=url;a.download='job-shadowing.ics';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
 function shift(ym,n){const[y,m]=ym.split('-').map(Number);return ymd(new Date(y,m-1+n,1,12)).slice(0,7)}
@@ -877,6 +942,7 @@ const ACT={
   askcancel(v){confirmBox('cancelq','cancelb','cancel',v,'cancel','keep')},
   cancel(v){shut();cancelBooking(bk(v));save();render();toast(t('okCancel'))},
   toggle(v){const p=pos(v);p.open=!p.open;save();render(true)},
+  said(v){const[id,k]=v.split(':'),b=bk(id);b.said=k||null;if(k==='talk')sendMail('emp:'+b.emp,'emp_talk',b.id);save();render(true)},
   mail(v){ui.mail=v;S.mails.find(m=>m.id===v).read=true;save();render(true)},
   ics(v){ics(bk(v))}
 };
@@ -908,7 +974,7 @@ document.addEventListener('submit',e=>{
     if(!g('name')||!g('role'))return err('e5');
     if(!goals.length||goals.length>5)return err('e6');
     const isNew=!!f.dataset.new,old=isNew?{id:'e'+(++S.seq),email:'new.colleague@alpha.example'}:emp(S.who.employee);
-    const x={...old,name:txt(old.name,g('name')),role:txt(old.role,g('role')),bio:txt(old.bio,g('bio')),div:g('div'),leader:g('leader'),goals,regions:d.getAll('regions'),len:g('len')||'1d'};
+    const x={...old,name:txt(old.name,g('name')),role:txt(old.role,g('role')),bio:txt(old.bio,g('bio')),div:g('div'),leader:g('leader'),goals,regions:d.getAll('regions'),len:g('len')||'2h',feel:g('feel')||'watch'};
     if(isNew){S.employees.push(x);S.who.employee=x.id}else S.employees[S.employees.indexOf(old)]=x;
     save();fresh();go('discover');toast(t('prSaved'));
   }else{
@@ -916,7 +982,7 @@ document.addEventListener('submit',e=>{
     if(!g('title'))return err('e1');if(!lens.length)return err('e2');if(!dates.some(x=>x>=MINDATE))return err('e3');
     if(lens.includes('2d')&&!dates.some(x=>x>=MINDATE&&dates.includes(add(x,1))))return err('e4');
     const old=pos(ui.draft.id)||{id:'p'+(++S.seq),branch:S.who.branch,open:true};
-    const x={...old,title:txt(old.title,g('title')),desc:txt(old.desc,g('desc')),tag:g('tag'),spaces:+g('spaces'),lens:Object.keys(LENS).filter(l=>lens.includes(l)),dates:[...dates]};
+    const x={...old,title:txt(old.title,g('title')),desc:txt(old.desc,g('desc')),tag:g('tag'),level:g('level')||'watch',spaces:+g('spaces'),lens:Object.keys(LENS).filter(l=>lens.includes(l)),dates:[...dates]};
     const i=S.positions.indexOf(old);i<0?S.positions.push(x):S.positions[i]=x;
     save();ui.draft=null;go('positions');toast(t(i<0?'pSaved':'saved'));
   }
