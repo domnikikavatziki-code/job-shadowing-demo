@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Side by Side | Job shadowing</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTIiIGhlaWdodD0iNTIiIHZpZXdCb3g9IjAgMCA1MiA1MiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTI2LjY3NzcgMS45MzM0N0gyNS4zMjZDMTEuNjczOSAxLjkzMzQ3IDEuMjAzMTIgMTEuNzk2MiAxLjIwMzEyIDI2LjAyMkMxLjIwMzEyIDQwLjIzODYgMTEuNjczOSA1MC4wNjY2IDI1LjMyNiA1MC4wNjY2SDI2LjY3NzdDNDAuMzMwMiA1MC4wNjY2IDUwLjgwMSA0MC4yMzg2IDUwLjgwMSAyNi4wMTc0QzUwLjgwMSAxMS43OTYzIDQwLjMzMDIgMS45MzM0NyAyNi42Nzc3IDEuOTMzNDdaTTI2LjAwMTkgNDYuNzk4MkMxMy43NjYxIDQ2Ljc5ODIgNi42NTYzOSAzNy4wMzAzIDYuNjU2MzkgMjYuMDAwNUM2LjY1NjM5IDE0Ljk3MDYgMTMuNzY2MSA1LjIwMTkyIDI2LjAwMTkgNS4yMDE5MkMzOC4yMzc2IDUuMjAxOTIgNDUuMzQ3NCAxNC45NzA4IDQ1LjM0NzQgMjYuMDAwNUM0NS4zNDc0IDM3LjAzMDIgMzguMjM4IDQ2Ljc5ODIgMjYuMDAxOSA0Ni43OTgyWiIgZmlsbD0iIzEwMDM4QyIvPgo8cGF0aCBkPSJNMjMuMjMyOCAxMS43MTc3SDE4LjA0NThWMTguMTQ2M0gxMS42MTcyVjIzLjEzNEgxOC4wNDU4VjQwLjMwNjVIMjMuMjMyOFYyNi44NjE0TDM1LjQ0OTcgMzkuMDc4M0wzOC45NzY1IDM1LjU1MTVMMjYuNTU5IDIzLjEzNEg0MC40MTc2VjE4LjE0NjNIMjMuMjMyOFYxMS43MTc3WiIgZmlsbD0iIzEwMDM4QyIvPgo8L3N2Zz4K">
+<style>
+:root{
+  --blue:#10038c;--blue-dark:#0b0262;--blue-10:#e7e6f3;--sky:#80e5ff;--sky-40:#ccf5ff;--sky-20:#e6faff;
+  --ink:#1e222d;--muted:#50545e;--line:#d3d4d7;--soft:#f6f6f7;--white:#fff;
+  --ok:#3f6409;--ok-bg:#f1f7e9;--wait:#6b4a00;--wait-bg:#ffefcc;--no:#9c2415;--no-bg:#ffebe6;
+  --head:"Alpha Bank Sans","Alpha Text","Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --body:"Alpha Text","Alpha Bank Sans","Segoe UI","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{color-scheme:light;margin:0;font:400 16px/1.5 var(--body);color:var(--ink);background:var(--white)}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.15;text-wrap:balance;letter-spacing:-.015em}
+h1{font-size:clamp(28px,3.6vw,42px)}
+h2{font-size:24px}
+h3{font-size:18px;letter-spacing:-.005em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid #003eff;outline-offset:2px}
+.on-blue :focus-visible,.demo :focus-visible{outline-color:var(--sky)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* demo strip */
+.demo{background:var(--blue);color:#fff;font-size:14px}
+.demo .wrap{display:flex;align-items:center;gap:10px 20px;min-height:52px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.demo-label{color:var(--sky);font-weight:600}
+.seg{display:inline-flex;border:1px solid rgba(255,255,255,.45);border-radius:99px;padding:3px}
+.seg button{border:0;background:none;color:#fff;border-radius:99px;padding:5px 14px;font-weight:600}
+.seg button{white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--sky);color:var(--blue)}
+.demo select{background:var(--blue-dark);color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:99px;padding:7px 12px;max-width:240px}
+.demo .right{margin-left:auto;display:flex;align-items:center;gap:16px}
+.linkbtn{border:0;background:none;padding:6px 0;text-decoration:underline;text-underline-offset:3px;font-weight:600;color:var(--blue)}
+.demo .linkbtn{color:#fff;font-weight:400}
+.lang{display:flex;gap:4px}
+.lang button{border:0;background:none;color:#fff;padding:6px;font-weight:600;opacity:.65}
+.lang button[aria-pressed=true]{opacity:1;color:var(--sky)}
+
+/* header */
+.top{border-bottom:1px solid var(--line);background:#fff}
+.top .wrap{display:flex;align-items:center;gap:12px 28px;min-height:84px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:18px;text-decoration:none;color:var(--blue)}
+.logo svg{height:36px;width:auto;display:block}
+.logo span{border-left:1px solid var(--line);padding-left:18px;font:600 17px/1.2 var(--head)}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:10px 14px;border-radius:99px;white-space:nowrap}
+nav a:hover{background:var(--sky-20)}
+nav a[aria-current=page]{background:var(--blue-10);color:var(--blue)}
+.count{display:inline-block;min-width:21px;padding:0 6px;margin-left:6px;border-radius:99px;background:var(--blue);color:#fff;font-size:13px;line-height:21px;text-align:center}
+
+main{padding:40px 0 80px;min-height:62vh}
+.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 32px;flex-wrap:wrap;margin-bottom:28px}
+.page-head p{margin-top:8px;color:var(--muted);max-width:62ch}
+footer{background:var(--soft);font-size:14px;color:var(--muted);padding:20px 0}
+
+/* buttons, fields */
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--blue);background:var(--blue);color:#fff;font-weight:600;padding:10px 22px;border-radius:99px;text-decoration:none;min-height:46px}
+.btn:hover{background:var(--blue-dark)}
+.btn.sky{background:var(--sky);border-color:var(--sky);color:var(--blue)}
+.btn.sky:hover{background:var(--sky-40)}
+.btn.ghost{background:none;color:var(--blue)}
+.btn.ghost:hover{background:var(--blue-10)}
+.btn:disabled{background:#e8e9ea;border-color:#e8e9ea;color:#6a6d75;cursor:not-allowed}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.field{display:block}
+.field>span,legend{display:block;font-weight:600;margin-bottom:6px;padding:0}
+.field small,fieldset small{display:block;color:var(--muted);font-size:14px;margin:-2px 0 8px;font-weight:400}
+input[type=text],input[type=search],input[type=number],select,textarea{width:100%;border:1px solid #7c7f86;border-radius:10px;background:#fff;padding:10px 12px;min-height:46px}
+.demo select{width:auto;min-height:0;background:var(--blue-dark) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:36px}
+select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2310038c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:36px;text-overflow:ellipsis}
+textarea{min-height:92px;resize:vertical}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.chip span{display:block;border:1px solid #7c7f86;border-radius:99px;padding:8px 15px;font-size:15px;background:#fff}
+.chip input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip input:disabled+span{color:#6a6d75;background:var(--soft);border-color:var(--line)}
+.chip input:focus-visible+span{outline:3px solid #003eff;outline-offset:2px}
+.tag{display:inline-block;background:var(--sky-20);color:var(--blue);border-radius:99px;padding:3px 11px;font-size:14px}
+.tag.hit{background:var(--blue);color:#fff}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.err{color:var(--no);font-weight:600}
+
+/* discover */
+.best{background:var(--blue);color:#fff;border-radius:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,440px);gap:24px 48px;padding:40px 44px;align-items:center;margin-bottom:48px}
+.best h2{font-size:clamp(28px,3.2vw,38px);margin:6px 0 10px}
+.best .eyebrow{color:var(--sky);font-weight:600}
+.best ul{margin:18px 0 26px}
+.best li{padding:9px 0;border-top:1px solid rgba(255,255,255,.25)}
+.best li:last-child{border-bottom:1px solid rgba(255,255,255,.25)}
+.best svg{width:100%;height:auto;display:block}
+.filters{display:grid;grid-template-columns:2fr 1fr 1.3fr 1fr;gap:14px;margin:18px 0 24px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px;background:#fff}
+.card svg.venn{height:92px;width:auto;align-self:flex-start}
+.card .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.card h3{font-size:20px}
+.empty{border:1px dashed #a7a9af;border-radius:18px;padding:36px 28px;text-align:center;color:var(--muted)}
+.empty h3{color:var(--ink);margin-bottom:6px}
+.empty .btn{margin-top:16px}
+
+/* branch page */
+.back{display:inline-block;margin-bottom:18px;font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:48px;align-items:start}
+.b-head{display:flex;gap:28px;align-items:center;margin-bottom:28px;flex-wrap:wrap}
+.b-head svg{height:132px;width:auto}
+.b-head p{color:var(--muted);margin-top:6px}
+.block{border-top:1px solid var(--line);padding:22px 0}
+.block h2{font-size:20px;margin-bottom:12px}
+.quote{font:400 20px/1.45 var(--head);color:var(--blue)}
+.host{display:flex;align-items:center;gap:12px;margin-top:16px}
+.av{flex:none;width:44px;height:44px;border-radius:50%;background:var(--sky);color:var(--blue);display:grid;place-items:center;font:600 15px var(--head)}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:8px 24px}
+.facts dt{color:var(--muted)}
+.book{background:var(--sky-20);border-radius:22px;padding:26px;display:grid;gap:22px}
+.radio{position:relative;display:block}
+.radio input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.radio>span{display:block;background:#fff;border:1.5px solid transparent;border-radius:12px;padding:12px 14px}
+.radio input:checked+span{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.radio input:focus-visible+span{outline:3px solid #003eff;outline-offset:2px}
+.radio+.radio{margin-top:8px}
+
+/* calendar */
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-head strong{font:600 18px var(--head)}
+.arrow{width:42px;height:42px;border-radius:50%;border:1px solid var(--blue);background:#fff;color:var(--blue);display:grid;place-items:center}
+.arrow:disabled{border-color:var(--line);color:#a7a9af;cursor:not-allowed}
+.cal{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.dow{text-align:center;font-size:13px;color:var(--muted);padding:4px 0}
+.day{border:1.5px solid transparent;border-radius:10px;background:none;min-height:46px;padding:4px;color:#6a6d75;font-variant-numeric:tabular-nums;text-align:center}
+button.day{background:#fff;color:var(--blue);font-weight:600;border-color:var(--sky)}
+button.day:hover{background:var(--sky-40)}
+button.day[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+button.day.in{background:var(--blue-10);border-color:var(--blue)}
+button.day:disabled{background:var(--blue-10);color:var(--muted);cursor:not-allowed;border-color:transparent}
+.big .cal{gap:8px}
+.big .day{min-height:92px;padding:10px 12px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;background:var(--soft)}
+.big button.day{background:var(--sky-20);border-color:transparent}
+.big button.day.lots{background:var(--sky)}
+.big button.day[aria-pressed=true]{background:var(--blue)}
+.big .day b{font:600 18px var(--head)}
+.big .day small{font-weight:400;font-size:14px}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-top:14px}
+.key i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+.calpage{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:40px;align-items:start}
+.calpage .filters{grid-template-columns:1fr 1fr;margin-top:0}
+.row{border-top:1px solid var(--line);padding:16px 0}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row .line{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+
+/* visits + approvals */
+.visit{border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:16px;display:grid;gap:18px}
+.visit-top{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;align-items:flex-start}
+.st{display:inline-block;border-radius:99px;padding:5px 14px;font-weight:600;font-size:14px}
+.st.wait{background:var(--wait-bg);color:var(--wait)}
+.st.ok{background:var(--ok-bg);color:var(--ok)}
+.st.no{background:var(--no-bg);color:var(--no)}
+.st.off{background:#e8e9ea;color:var(--muted)}
+.track{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.track li{position:relative;padding-top:26px;font-size:14px;color:var(--muted);padding-right:10px}
+.track li::before{content:"";position:absolute;top:8px;left:0;right:0;height:3px;background:var(--line)}
+.track li:last-child::before{right:auto;width:0}
+.track li::after{content:"";position:absolute;top:0;left:0;width:19px;height:19px;border-radius:50%;background:#fff;border:3px solid #a7a9af}
+.track li.done{color:var(--ink)}
+.track li.done::before{background:var(--blue)}
+.track li.done::after{background:var(--blue);border-color:var(--blue)}
+.track li.now{color:var(--ink);font-weight:600}
+.track li.now::after{border-color:var(--blue);background:var(--sky)}
+.track li.fail{color:var(--no);font-weight:600}
+.track li.fail::after{border-color:var(--no);background:var(--no-bg)}
+.note{background:var(--soft);border-radius:12px;padding:14px 16px}
+.person{display:flex;gap:14px;align-items:center}
+.sect{margin:40px 0 16px}
+.sect:first-child{margin-top:0}
+
+/* forms */
+.form{display:grid;gap:26px;max-width:760px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.formcols{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:48px;align-items:start}
+
+/* mail */
+.mail{display:grid;grid-template-columns:360px minmax(0,1fr);border:1px solid var(--line);border-radius:18px;overflow:hidden;min-height:480px}
+.mail-list{border-right:1px solid var(--line);max-height:720px;overflow:auto}
+.mail-list button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:#fff;padding:15px 18px}
+.mail-list button:hover{background:var(--soft)}
+.mail-list button[aria-pressed=true]{background:var(--sky-20)}
+.mail-list .unread strong::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--blue);margin-right:8px}
+.mail-list strong{display:block;font-weight:600;overflow-wrap:anywhere}
+.mail-list :not(.unread)>strong{font-weight:400}
+.letter{padding:28px 32px;overflow-wrap:anywhere}
+.meta{font-size:14px;color:var(--muted);padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.meta h2{color:var(--ink);font-size:20px;margin-bottom:10px}
+.letter .body{max-width:560px}
+.letter .body>svg{height:30px;width:auto;margin-bottom:22px}
+.letter .body h2{margin-bottom:12px}
+.letter .facts{margin:22px 0;padding:18px 20px;background:var(--sky-20);border-radius:14px}
+
+/* dialog + toast */
+dialog{border:0;border-radius:22px;padding:32px;max-width:540px;width:calc(100% - 32px);color:var(--ink)}
+dialog::backdrop{background:rgba(11,2,98,.55)}
+dialog h2{margin-bottom:10px}
+dialog .track{margin:24px 0}
+dialog .btns{margin-top:22px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);z-index:5}
+.toast{background:var(--blue-dark);color:#fff;border-radius:16px;padding:14px 20px;display:flex;gap:8px 20px;align-items:center;flex-wrap:wrap}
+.toast button{border:0;background:none;color:var(--sky);font-weight:600;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+
+@media (max-width:1020px){
+  .two,.calpage,.formcols{grid-template-columns:minmax(0,1fr)}
+  .best{grid-template-columns:minmax(0,1fr);padding:32px 28px}
+  .best svg{max-width:360px}
+  .filters{grid-template-columns:1fr 1fr}
+  .top .wrap{padding-top:16px;padding-bottom:12px}
+  nav{margin-left:-14px;width:100%}
+  .mail{grid-template-columns:minmax(0,1fr)}
+  .mail-list{border-right:0;max-height:320px}
+}
+@media (max-width:620px){
+  .wrap{padding:0 16px}
+  main{padding-top:28px}
+  .seg button{padding:6px 10px;font-size:13px}
+  .demo .right{margin-left:0;width:100%;justify-content:space-between}
+  nav a{padding:9px 11px;font-size:15px}
+  .filters,.pair,.calpage .filters{grid-template-columns:minmax(0,1fr)}
+  .book{padding:20px 16px;margin:0 -8px}
+  .big .cal{gap:4px}
+  .big .day{min-height:62px;padding:6px;text-align:center;align-items:center}
+  .big .day small .w{display:none}
+  .logo svg{height:30px}
+  .logo span{font-size:15px;padding-left:12px}
+  .logo{gap:12px}
+  .letter{padding:22px 18px}
+  .visit{padding:18px}
+  .track{grid-template-columns:1fr;gap:0}
+  .track li{padding:0 0 16px 32px}
+  .track li::before{top:8px;bottom:-8px;left:8px;right:auto;width:3px;height:auto}
+  .track li:last-child::before{display:none}
+  .track li:last-child{padding-bottom:0}
+}
+</style>
+</head>
+<body>
+<div class="demo" id="demo"></div>
+<header class="top" id="top"></header>
+<main><div class="wrap" id="main"></div></main>
+<footer><div class="wrap" id="foot"></div></footer>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<script>
+const SHARED=false;
+/* ---------- Dummy data. People, teams and branch details are invented. ---------- */
+const GOALS={
+  service:{en:'Everyday customer service',el:'Καθημερινή εξυπηρέτηση'},
+  teller:{en:'Cash desk',el:'Ταμείο'},
+  advice:{en:'One-to-one advice',el:'Προσωπική συμβουλευτική'},
+  loans:{en:'Home and personal loans',el:'Στεγαστικά και προσωπικά δάνεια'},
+  smallbiz:{en:'Small businesses',el:'Μικρές επιχειρήσεις'},
+  digital:{en:'Helping customers go digital',el:'Υποστήριξη στα ψηφιακά κανάλια'},
+  gold:{en:'Gold customers',el:'Πελάτες Gold'},
+  seniors:{en:'Older customers',el:'Πελάτες μεγαλύτερης ηλικίας'},
+  newcust:{en:'Welcoming new customers',el:'Υποδοχή νέων πελατών'},
+  issues:{en:'Resolving complaints',el:'Επίλυση παραπόνων'},
+  tourism:{en:'Tourism businesses',el:'Τουριστικές επιχειρήσεις'},
+  farming:{en:'Farming customers',el:'Αγροτική πελατεία'}
+};
+const REGIONS={
+  attica:{en:'Attica',el:'Αττική'},north:{en:'Northern Greece',el:'Βόρεια Ελλάδα'},
+  central:{en:'Central and Western Greece',el:'Κεντρική και Δυτική Ελλάδα'},islands:{en:'Crete and islands',el:'Κρήτη και νησιά'}
+};
+const DIVS={
+  digital:{en:'Digital Banking',el:'Ψηφιακή Τραπεζική'},risk:{en:'Risk Management',el:'Διαχείριση Κινδύνων'},
+  hr:{en:'Human Resources',el:'Ανθρώπινο Δυναμικό'},it:{en:'Technology',el:'Τεχνολογία'},
+  marketing:{en:'Marketing',el:'Marketing'},ops:{en:'Operations',el:'Λειτουργίες'},
+  finance:{en:'Finance',el:'Οικονομικές Υπηρεσίες'},products:{en:'Retail Products',el:'Προϊόντα Ιδιωτών'}
+};
+const LENS={
+  '2h':{en:'2 hours',el:'2 ώρες'},half:{en:'Half day',el:'Μισή ημέρα'},
+  '1d':{en:'1 day',el:'1 ημέρα'},'2d':{en:'2 days',el:'2 ημέρες'}
+};
+const LEADERS=[
+  {id:'l1',name:{en:'Nikos Papadakis',el:'Νίκος Παπαδάκης'},role:{en:'Head of Digital Products',el:'Επικεφαλής Ψηφιακών Προϊόντων'},email:'n.papadakis@alpha.example'},
+  {id:'l2',name:{en:'Maria Stathopoulou',el:'Μαρία Σταθοπούλου'},role:{en:'Head of People Development',el:'Επικεφαλής Ανάπτυξης Ανθρώπων'},email:'m.stathopoulou@alpha.example'}
+];
+const EMPLOYEES=[
+  {id:'e1',name:{en:'Eleni Markou',el:'Ελένη Μάρκου'},role:{en:'Digital Product Owner',el:'Υπεύθυνη Ψηφιακού Προϊόντος'},div:'digital',leader:'l1',goals:['digital','seniors','service','newcust'],regions:['attica'],len:'1d',
+   bio:{en:'I work on the mobile app and want to see where customers get stuck before they ever call us.',el:'Δουλεύω στην εφαρμογή για κινητά και θέλω να δω πού δυσκολεύονται οι πελάτες πριν μας καλέσουν.'}},
+  {id:'e2',name:{en:'Giorgos Dimou',el:'Γιώργος Δήμου'},role:{en:'Credit Analyst',el:'Αναλυτής Πιστώσεων'},div:'risk',leader:'l1',goals:['smallbiz','loans','farming'],regions:['central','north'],len:'2d',
+   bio:{en:'I read loan files every day and rarely meet the people behind them.',el:'Διαβάζω φακέλους δανείων κάθε μέρα και σπάνια γνωρίζω τους ανθρώπους πίσω από αυτούς.'}},
+  {id:'e3',name:{en:'Katerina Vlachou',el:'Κατερίνα Βλάχου'},role:{en:'HR Business Partner',el:'HR Business Partner'},div:'hr',leader:'l2',goals:['service','issues','teller'],regions:['attica','islands'],len:'half',
+   bio:{en:'I support branch teams and want to understand their day first-hand.',el:'Υποστηρίζω ομάδες καταστημάτων και θέλω να ζήσω από κοντά την ημέρα τους.'}},
+  {id:'e4',name:{en:'Andreas Lymperis',el:'Ανδρέας Λυμπέρης'},role:{en:'Software Engineer',el:'Μηχανικός Λογισμικού'},div:'it',leader:'l1',goals:['digital','teller','issues'],regions:['attica'],len:'2h',
+   bio:{en:'I build the tools the cash desk uses. Time to watch them in action.',el:'Φτιάχνω τα εργαλεία που χρησιμοποιεί το ταμείο. Ώρα να τα δω στην πράξη.'}}
+];
+const BRANCHES=[
+  {id:'kifisia',name:{en:'Kifisia branch',el:'Κατάστημα Κηφισιάς'},city:{en:'Kifisia, Athens',el:'Κηφισιά, Αθήνα'},region:'attica',color:'#80e5ff',team:14,
+   tags:['digital','seniors','gold','service'],host:{en:'Anna Kalogerou',el:'Άννα Καλογήρου'},peak:{en:'Monday and Friday, 09:00 to 11:00',el:'Δευτέρα και Παρασκευή, 09:00 με 11:00'},
+   quote:{en:'Many of our customers have been with us for thirty years. Come and help someone make their first mobile payment.',el:'Πολλοί πελάτες μας είναι μαζί μας τριάντα χρόνια. Ελάτε να βοηθήσετε κάποιον να κάνει την πρώτη του πληρωμή από κινητό.'},
+   know:{en:'Five minutes on foot from the metro.',el:'Πέντε λεπτά με τα πόδια από το μετρό.'}},
+  {id:'syntagma',name:{en:'Syntagma branch',el:'Κατάστημα Συντάγματος'},city:{en:'Central Athens',el:'Κέντρο Αθήνας'},region:'attica',color:'#ffae9b',team:26,
+   tags:['service','teller','newcust','issues'],host:{en:'Petros Alexiou',el:'Πέτρος Αλεξίου'},peak:{en:'Every day, 10:00 to 13:00',el:'Κάθε μέρα, 10:00 με 13:00'},
+   quote:{en:'No two hours look the same here. You will meet students, tourists and shop owners before lunch.',el:'Εδώ καμία ώρα δεν μοιάζει με την άλλη. Μέχρι το μεσημέρι θα γνωρίσετε φοιτητές, τουρίστες και καταστηματάρχες.'},
+   know:{en:'The busiest branch on the list. Wear comfortable shoes.',el:'Το πιο πολυσύχναστο κατάστημα της λίστας. Φορέστε άνετα παπούτσια.'}},
+  {id:'piraeus',name:{en:'Piraeus branch',el:'Κατάστημα Πειραιά'},city:{en:'Piraeus',el:'Πειραιάς'},region:'attica',color:'#99b2ff',team:19,
+   tags:['smallbiz','teller','issues','service'],host:{en:'Dimitra Kosta',el:'Δήμητρα Κώστα'},peak:{en:'Tuesday and Thursday mornings',el:'Τρίτη και Πέμπτη πρωί'},
+   quote:{en:'Our customers run workshops, cafés and small shipping firms. They want straight answers, fast.',el:'Οι πελάτες μας έχουν εργαστήρια, καφέ και μικρές ναυτιλιακές. Θέλουν ξεκάθαρες απαντήσεις, γρήγορα.'},
+   know:{en:'Close to the port and the metro terminal.',el:'Κοντά στο λιμάνι και στον σταθμό του μετρό.'}},
+  {id:'glyfada',name:{en:'Glyfada branch',el:'Κατάστημα Γλυφάδας'},city:{en:'Glyfada, Athens',el:'Γλυφάδα, Αθήνα'},region:'attica',color:'#ffd066',team:12,
+   tags:['gold','advice','loans','digital'],host:{en:'Stelios Manos',el:'Στέλιος Μάνος'},peak:{en:'Wednesday, all morning',el:'Τετάρτη, όλο το πρωί'},
+   quote:{en:'Sit in on a first-home meeting and you will never look at a loan form the same way.',el:'Παρακολουθήστε ένα ραντεβού για πρώτη κατοικία και δεν θα ξαναδείτε μια αίτηση δανείου με τον ίδιο τρόπο.'},
+   know:{en:'The tram stops outside.',el:'Το τραμ σταματά απ’ έξω.'}},
+  {id:'thessaloniki',name:{en:'Aristotelous branch',el:'Κατάστημα Αριστοτέλους'},city:{en:'Thessaloniki',el:'Θεσσαλονίκη'},region:'north',color:'#89ffff',team:22,
+   tags:['newcust','digital','smallbiz','service'],host:{en:'Ioanna Tsiridou',el:'Ιωάννα Τσιρίδου'},peak:{en:'Monday to Wednesday, 09:30 to 12:00',el:'Δευτέρα με Τετάρτη, 09:30 με 12:00'},
+   quote:{en:'Every autumn we open accounts for hundreds of students. Their questions are the best product feedback you can get.',el:'Κάθε φθινόπωρο ανοίγουμε λογαριασμούς για εκατοντάδες φοιτητές. Οι ερωτήσεις τους είναι το καλύτερο feedback.'},
+   know:{en:'Plan your travel for a full-day visit.',el:'Για ολοήμερη επίσκεψη, προγραμματίστε τη μετακίνησή σας.'}},
+  {id:'larissa',name:{en:'Larissa branch',el:'Κατάστημα Λάρισας'},city:{en:'Larissa',el:'Λάρισα'},region:'central',color:'#cdbca6',team:11,
+   tags:['farming','loans','smallbiz','advice'],host:{en:'Thanasis Gikas',el:'Θανάσης Γκίκας'},peak:{en:'Wednesday, market day',el:'Τετάρτη, ημέρα λαϊκής'},
+   quote:{en:'Spend a day with our farming customers and you will understand why timing matters more than rates.',el:'Περάστε μια μέρα με τους αγρότες πελάτες μας και θα καταλάβετε γιατί ο χρόνος μετρά πιο πολύ από το επιτόκιο.'},
+   know:{en:'Two-day visits include a customer visit outside the branch.',el:'Οι διήμερες επισκέψεις περιλαμβάνουν επίσκεψη σε πελάτη εκτός καταστήματος.'}},
+  {id:'patra',name:{en:'Patra branch',el:'Κατάστημα Πάτρας'},city:{en:'Patra',el:'Πάτρα'},region:'central',color:'#ffc2b4',team:15,
+   tags:['newcust','service','loans','digital'],host:{en:'Eftychia Roumelioti',el:'Ευτυχία Ρουμελιώτη'},peak:{en:'Monday and Tuesday mornings',el:'Δευτέρα και Τρίτη πρωί'},
+   quote:{en:'We are a small, close team. You will be part of it from the first coffee.',el:'Είμαστε μικρή και δεμένη ομάδα. Θα γίνετε μέλος της από τον πρώτο καφέ.'},
+   know:{en:'A short walk from the bus station.',el:'Κοντά στον σταθμό των λεωφορείων.'}},
+  {id:'heraklion',name:{en:'Heraklion branch',el:'Κατάστημα Ηρακλείου'},city:{en:'Heraklion, Crete',el:'Ηράκλειο Κρήτης'},region:'islands',color:'#80e5ff',team:17,
+   tags:['tourism','smallbiz','farming','advice'],host:{en:'Manolis Sfakianos',el:'Μανώλης Σφακιανός'},peak:{en:'Thursday, 09:00 to 12:00',el:'Πέμπτη, 09:00 με 12:00'},
+   quote:{en:'Hotels plan their season in winter. This is when the interesting conversations happen.',el:'Τα ξενοδοχεία σχεδιάζουν τη σεζόν τους τον χειμώνα. Τότε γίνονται οι ενδιαφέρουσες συζητήσεις.'},
+   know:{en:'Best as a two-day visit.',el:'Ιδανικό για διήμερη επίσκεψη.'}},
+  {id:'rhodes',name:{en:'Rhodes branch',el:'Κατάστημα Ρόδου'},city:{en:'Rhodes',el:'Ρόδος'},region:'islands',color:'#99b2ff',team:9,
+   tags:['tourism','service','issues','seniors'],host:{en:'Chrysa Diakou',el:'Χρύσα Διάκου'},peak:{en:'Friday mornings',el:'Παρασκευή πρωί'},
+   quote:{en:'In winter we know every customer by name. Come and see what that changes.',el:'Τον χειμώνα γνωρίζουμε κάθε πελάτη με το όνομά του. Ελάτε να δείτε τι αλλάζει αυτό.'},
+   know:{en:'Check flight times before you choose a slot.',el:'Ελέγξτε τα δρομολόγια πριν επιλέξετε ώρα.'}}
+];
+/* days: weekdays offered (1 = Monday) */
+const POSITIONS=[
+  {id:'p1',branch:'kifisia',tag:'digital',lens:['half','1d'],spaces:2,days:[2,3,4],title:{en:'First steps in mobile banking',el:'Πρώτα βήματα στο mobile banking'},desc:{en:'Stand beside the digital assistant and help customers set up the app.',el:'Σταθείτε δίπλα στον ψηφιακό βοηθό και βοηθήστε πελάτες να ενεργοποιήσουν την εφαρμογή.'}},
+  {id:'p2',branch:'kifisia',tag:'gold',lens:['2h'],spaces:1,days:[1,5],title:{en:'A morning with a Gold adviser',el:'Ένα πρωί με σύμβουλο Gold'},desc:{en:'Join review meetings with customers who have agreed to a guest.',el:'Παρακολουθήστε ραντεβού με πελάτες που έχουν συμφωνήσει.'}},
+  {id:'p3',branch:'syntagma',tag:'service',lens:['2h','half','1d'],spaces:3,days:[1,2,3,4,5],title:{en:'Front of branch, start to finish',el:'Στην υποδοχή, από την αρχή ως το τέλος'},desc:{en:'Greet customers, find out what they need and follow them to the right desk.',el:'Υποδεχθείτε πελάτες, μάθετε τι χρειάζονται και συνοδεύστε τους στο σωστό γραφείο.'}},
+  {id:'p4',branch:'syntagma',tag:'issues',lens:['half'],spaces:1,days:[2,4],title:{en:'When something goes wrong',el:'Όταν κάτι πάει στραβά'},desc:{en:'See how the team handles a complaint from first contact to answer.',el:'Δείτε πώς η ομάδα χειρίζεται ένα παράπονο, από την πρώτη επαφή ως την απάντηση.'}},
+  {id:'p5',branch:'piraeus',tag:'smallbiz',lens:['1d','2d'],spaces:1,days:[1,2,3],title:{en:'Small business banking',el:'Τραπεζική για μικρές επιχειρήσεις'},desc:{en:'Shadow the business adviser through accounts, terminals and credit requests.',el:'Ακολουθήστε τον σύμβουλο επιχειρήσεων σε λογαριασμούς, τερματικά και αιτήματα χρηματοδότησης.'}},
+  {id:'p6',branch:'piraeus',tag:'teller',lens:['2h','half'],spaces:2,days:[2,4,5],title:{en:'Behind the cash desk',el:'Πίσω από το ταμείο'},desc:{en:'Watch how transactions, queues and checks work at the busiest hours.',el:'Δείτε πώς λειτουργούν συναλλαγές, ουρές και έλεγχοι στις ώρες αιχμής.'}},
+  {id:'p7',branch:'glyfada',tag:'loans',lens:['half','1d'],spaces:1,days:[1,3,4],title:{en:'A first home, step by step',el:'Η πρώτη κατοικία, βήμα βήμα'},desc:{en:'Follow a mortgage from the first question to the application.',el:'Παρακολουθήστε ένα στεγαστικό από την πρώτη ερώτηση ως την αίτηση.'}},
+  {id:'p8',branch:'thessaloniki',tag:'newcust',lens:['1d','2d'],spaces:2,days:[2,3,4],title:{en:'Opening day-one accounts',el:'Οι πρώτοι λογαριασμοί'},desc:{en:'Welcome new customers and see every step of opening an account.',el:'Υποδεχθείτε νέους πελάτες και δείτε κάθε βήμα για το άνοιγμα λογαριασμού.'}},
+  {id:'p9',branch:'larissa',tag:'farming',lens:['1d','2d'],spaces:1,days:[2,3,4],title:{en:'Banking for the farming season',el:'Τραπεζική για την αγροτική χρονιά'},desc:{en:'Meet farming customers in the branch and, on two-day visits, at their business.',el:'Γνωρίστε αγρότες πελάτες στο κατάστημα και, στις διήμερες επισκέψεις, στην επιχείρησή τους.'}},
+  {id:'p10',branch:'patra',tag:'newcust',lens:['half','1d'],spaces:2,days:[1,2,5],title:{en:'Students and new customers',el:'Φοιτητές και νέοι πελάτες'},desc:{en:'Help new customers choose an account and set up their card and app.',el:'Βοηθήστε νέους πελάτες να επιλέξουν λογαριασμό και να ενεργοποιήσουν κάρτα και εφαρμογή.'}},
+  {id:'p11',branch:'heraklion',tag:'tourism',lens:['1d','2d'],spaces:1,days:[3,4],title:{en:'Before the tourist season',el:'Πριν από την τουριστική σεζόν'},desc:{en:'Join planning meetings with hotels, restaurants and tour operators.',el:'Συμμετέχετε σε συναντήσεις με ξενοδοχεία, εστιατόρια και τουριστικά γραφεία.'}},
+  {id:'p12',branch:'rhodes',tag:'service',lens:['half','1d'],spaces:1,days:[1,4,5],title:{en:'A branch that knows every name',el:'Ένα κατάστημα που ξέρει κάθε όνομα'},desc:{en:'Spend the day across every desk in a small island team.',el:'Περάστε τη μέρα σε κάθε πόστο μιας μικρής νησιωτικής ομάδας.'}}
+];
+
+/* ---------- Interface text ---------- */
+const APP={en:'Side by Side',el:'Δίπλα δίπλα'};
+const TX={
+ demo:['Demo view','Προβολή demo'],employee:['Employee','Εργαζόμενοι'],leader:['Leader','Προϊστάμενοι'],branch:['Branch','Καταστήματα'],
+ viewas:['Show as','Προβολή ως'],newprofile:['+ New profile','+ Νέο προφίλ'],reset:['Reset demo','Επαναφορά demo'],
+ discover:['Discover','Ανακαλύψτε'],calendar:['Calendar','Ημερολόγιο'],visits:['My visits','Οι επισκέψεις μου'],profile:['My profile','Το προφίλ μου'],
+ inbox:['Emails','Emails'],approvals:['Approvals','Εγκρίσεις'],requests:['Requests','Αιτήματα'],positions:['Positions','Θέσεις'],schedule:['Schedule','Πρόγραμμα'],
+ foot:['Demo with dummy data. People, branch details and emails are invented, and no real emails are sent.','Demo με εικονικά δεδομένα. Τα πρόσωπα, τα στοιχεία των καταστημάτων και τα emails είναι φανταστικά και δεν αποστέλλονται πραγματικά emails.'],
+ dTitle:['Spend a day where the customers are','Περάστε μια μέρα εκεί που βρίσκονται οι πελάτες'],
+ dSub:['Branches are matched to what you said you want to learn in your profile.','Τα καταστήματα ταιριάζουν με όσα δηλώσατε στο προφίλ σας ότι θέλετε να μάθετε.'],
+ best:['Your closest match','Το καλύτερο ταίριασμα'],seedates:['See dates','Δείτε ημερομηνίες'],allb:['All branches','Όλα τα καταστήματα'],
+ search:['Search','Αναζήτηση'],searchph:['Branch, city or topic','Κατάστημα, πόλη ή θέμα'],region:['Region','Περιοχή'],topic:['I want to learn about','Θέλω να μάθω για'],length:['Length','Διάρκεια'],any:['Any','Όλα'],
+ next:['Next: {d}','Επόμενη: {d}'],noslots:['No free dates','Χωρίς ελεύθερες ημερομηνίες'],match:['{n}% match','{n}% ταίριασμα'],
+ nores:['No branches fit these filters','Κανένα κατάστημα δεν ταιριάζει με τα φίλτρα'],noresb:['Try a different topic or clear the filters.','Δοκιμάστε άλλο θέμα ή καθαρίστε τα φίλτρα.'],clear:['Clear filters','Καθαρισμός φίλτρων'],
+ rGoals:['Shares {n} of your {m} learning goals: {g}','Καλύπτει {n} από τους {m} στόχους σας: {g}'],rNoGoals:['Something new: outside your current learning goals','Κάτι νέο: εκτός των σημερινών στόχων σας'],
+ rRegion:['In a region you prefer','Σε περιοχή που προτιμάτε'],rLen:['Offers your preferred length: {l}','Προσφέρει τη διάρκεια που προτιμάτε: {l}'],
+ back:['Back to all branches','Πίσω σε όλα τα καταστήματα'],whyfit:['Why you match','Γιατί ταιριάζετε'],host:['Branch manager','Διευθύντρια/Διευθυντής'],about:['Good to know','Χρήσιμες πληροφορίες'],
+ team:['Team','Ομάδα'],teamn:['{n} people','{n} άτομα'],peak:['Busiest time','Ώρες αιχμής'],tip:['Tip','Συμβουλή'],topics:['What you can learn here','Τι μπορείτε να μάθετε εδώ'],
+ bookh:['Book a visit','Κλείστε επίσκεψη'],pos:['Position','Θέση'],howlong:['How long?','Πόση διάρκεια;'],maxnote:['Visits last up to 2 days.','Οι επισκέψεις διαρκούν έως 2 ημέρες.'],
+ pickd:['Pick a date','Επιλέξτε ημερομηνία'],pick2:['Pick the first of two days in a row.','Επιλέξτε την πρώτη από δύο συνεχόμενες ημέρες.'],pickt:['Pick a time','Επιλέξτε ώρα'],left:['{n} left','{n} διαθέσιμες'],left1:['1 left','1 διαθέσιμη'],clash:['You already have a visit then','Έχετε ήδη επίσκεψη τότε'],full:['Full','Πλήρες'],
+ noteq:['Note for your leader and the branch (optional)','Μήνυμα για προϊστάμενο/η και κατάστημα (προαιρετικό)'],noteph:['What do you hope to see or learn?','Τι θα θέλατε να δείτε ή να μάθετε;'],
+ send:['Send request','Αποστολή αιτήματος'],sendhint:['Choose a date and time to continue.','Επιλέξτε ημερομηνία και ώρα για να συνεχίσετε.'],goesto:['Goes first to {l} for approval, then to the branch.','Πρώτη έγκριση: {l}. Μετά αποφασίζει το κατάστημα.'],
+ noposs:['This branch has no open positions right now.','Το κατάστημα δεν έχει ανοιχτές θέσεις αυτή τη στιγμή.'],nomonth:['No free dates this month.','Δεν υπάρχουν ελεύθερες ημερομηνίες αυτόν τον μήνα.'],
+ prev:['Previous month','Προηγούμενος μήνας'],nextm:['Next month','Επόμενος μήνας'],
+ sentT:['Request sent','Το αίτημα στάλθηκε'],sentB:['An email alert has gone to your leader, {l}. Your slot is held while you wait.','Στάλθηκε ειδοποίηση email για έγκριση: {l}. Η θέση σας κρατιέται όσο περιμένετε.'],
+ contLeader:['Demo: continue as leader','Demo: συνέχεια ως προϊστάμενος/η'],contBranch:['Demo: continue as branch','Demo: συνέχεια ως κατάστημα'],contEmp:['Demo: see the confirmation','Demo: δείτε την επιβεβαίωση'],contEmp2:['Demo: see the employee’s email','Demo: δείτε το email του εργαζομένου'],
+ viewvis:['View my visits','Οι επισκέψεις μου'],close:['Close','Κλείσιμο'],
+ cTitle:['Calendar','Ημερολόγιο'],cSub:['See every free slot across the network, then pick the day that suits you.','Δείτε όλες τις ελεύθερες θέσεις στο δίκτυο και επιλέξτε τη μέρα που σας βολεύει.'],
+ cN:['branches','καταστήματα'],c1:['branch','κατάστημα'],few:['Some free slots','Λίγες ελεύθερες θέσεις'],lots:['Many free slots (4 or more branches)','Πολλές ελεύθερες θέσεις (4 ή περισσότερα καταστήματα)'],none:['Nothing free','Καμία ελεύθερη θέση'],
+ cPick:['Pick a day to see who can host you.','Επιλέξτε ημέρα για να δείτε ποιος μπορεί να σας υποδεχθεί.'],choose:['Choose','Επιλογή'],
+ vTitle:['My visits','Οι επισκέψεις μου'],vNone:['No visits yet','Δεν υπάρχουν επισκέψεις ακόμη'],vNoneB:['Find a branch that matches what you want to learn.','Βρείτε ένα κατάστημα που ταιριάζει με όσα θέλετε να μάθετε.'],find:['Find a branch','Βρείτε κατάστημα'],
+ upcoming:['Upcoming','Προσεχώς'],past:['Past and closed','Παλαιότερες και κλειστές'],
+ sLeader:['Waiting for leader','Αναμονή προϊσταμένου/ης'],sBranch:['Waiting for branch','Αναμονή καταστήματος'],sOk:['Confirmed','Επιβεβαιωμένη'],sDone:['Completed','Ολοκληρώθηκε'],sNo:['Declined','Απορρίφθηκε'],sOff:['Cancelled','Ακυρώθηκε'],
+ t1:['Request sent','Αποστολή αιτήματος'],t2:['Leader approval','Έγκριση προϊσταμένου/ης'],t3:['Branch accepts','Αποδοχή καταστήματος'],t4:['Confirmed','Επιβεβαίωση'],
+ cancel:['Cancel visit','Ακύρωση επίσκεψης'],cancelq:['Cancel this visit?','Ακύρωση της επίσκεψης;'],cancelb:['Everyone involved gets an email and the slot becomes free again.','Όσοι συμμετέχουν θα ενημερωθούν με email και η θέση θα ελευθερωθεί.'],keep:['Keep visit','Διατήρηση'],
+ ics:['Add to calendar','Προσθήκη στο ημερολόγιο'],reason:['Reason','Αιτιολογία'],
+ aTitle:['Approvals','Εγκρίσεις'],aSub:['Requests from your team. After you approve, the branch has the final say.','Αιτήματα από την ομάδα σας. Μετά την έγκρισή σας, το κατάστημα έχει τον τελικό λόγο.'],
+ aNone:['Nothing waiting for you','Δεν υπάρχουν εκκρεμότητες'],aNoneB:['New requests from your team will appear here and in your emails.','Τα νέα αιτήματα της ομάδας σας θα εμφανίζονται εδώ και στα emails σας.'],
+ pending:['Waiting for you','Σε αναμονή'],decided:['Already decided','Έχουν αποφασιστεί'],approve:['Approve','Έγκριση'],decline:['Decline','Απόρριψη'],accept:['Accept visit','Αποδοχή επίσκεψης'],
+ teamfree:['No one else on your team has a visit on these dates.','Κανείς άλλος από την ομάδα σας δεν έχει επίσκεψη αυτές τις ημερομηνίες.'],teambusy:['Also visiting a branch on these dates: {n}','Επίσκεψη σε κατάστημα τις ίδιες ημερομηνίες: {n}'],
+ wants:['Wants to learn about','Θέλει να μάθει για'],noten:['Note','Μήνυμα'],
+ decT:['Decline this request?','Απόρριψη του αιτήματος;'],decB:['The employee gets an email with your reason, and the slot becomes free again.','Ο/Η εργαζόμενος/η θα λάβει email με την αιτιολογία και η θέση θα ελευθερωθεί.'],decQ:['Reason (optional)','Αιτιολογία (προαιρετική)'],decPh:['For example: another date would suit the team better','Για παράδειγμα: μια άλλη ημερομηνία εξυπηρετεί καλύτερα την ομάδα'],
+ okLeader:['Approved. The branch has been emailed.','Εγκρίθηκε. Στάλθηκε email στο κατάστημα.'],okBranch:['Visit confirmed. The employee has been emailed.','Η επίσκεψη επιβεβαιώθηκε. Στάλθηκε email στον/στην εργαζόμενο/η.'],okNo:['Declined. The employee has been emailed.','Απορρίφθηκε. Στάλθηκε email στον/στην εργαζόμενο/η.'],okCancel:['Visit cancelled.','Η επίσκεψη ακυρώθηκε.'],
+ rTitle:['Requests','Αιτήματα'],rSub:['These visits already have leader approval. Accept to send the confirmation.','Οι επισκέψεις έχουν ήδη έγκριση προϊσταμένου/ης. Με την αποδοχή στέλνεται η επιβεβαίωση.'],rNone:['No requests waiting','Δεν υπάρχουν αιτήματα σε αναμονή'],rNoneB:['You will get an email when a leader approves a visit to your branch.','Θα λάβετε email όταν εγκριθεί μια επίσκεψη στο κατάστημά σας.'],
+ pTitle:['Shadowing positions','Θέσεις job shadowing'],pSub:['Open a position, choose the dates you can host and how many people can join.','Ανοίξτε μια θέση, επιλέξτε ημερομηνίες και πόσα άτομα μπορείτε να υποδεχθείτε.'],openp:['Open a position','Νέα θέση'],edit:['Edit','Επεξεργασία'],closep:['Close position','Κλείσιμο θέσης'],reopen:['Reopen','Εκ νέου άνοιγμα'],
+ pOpen:['Open','Ανοιχτή'],pClosed:['Closed','Κλειστή'],pdates:['{n} dates ahead','{n} επόμενες ημερομηνίες'],pspaces:['{n} at a time','{n} άτομα ταυτόχρονα'],pspace1:['1 at a time','1 άτομο κάθε φορά'],pNone:['No positions yet','Δεν υπάρχουν θέσεις ακόμη'],
+ fNew:['Open a position','Νέα θέση'],fEdit:['Edit position','Επεξεργασία θέσης'],fTitle:['Title','Τίτλος'],fTitleph:['For example: A morning at the cash desk','Για παράδειγμα: Ένα πρωί στο ταμείο'],fDesc:['What will the visitor see?','Τι θα δει ο επισκέπτης;'],fTag:['Main topic','Κύριο θέμα'],fLens:['Lengths you can host','Διάρκειες που προσφέρετε'],fSpaces:['Visitors at the same time','Επισκέπτες ταυτόχρονα'],fDates:['Dates you can host','Διαθέσιμες ημερομηνίες'],fDatesh:['Click days to add or remove them. Booked days are locked.','Πατήστε στις ημέρες για προσθήκη ή αφαίρεση. Οι κλεισμένες ημέρες είναι κλειδωμένες.'],fN:['{n} dates selected','{n} επιλεγμένες ημερομηνίες'],
+ save:['Save','Αποθήκευση'],publish:['Open position','Άνοιγμα θέσης'],back2:['Cancel','Ακύρωση'],saved:['Saved.','Αποθηκεύτηκε.'],pSaved:['Position is open. Employees can now book it.','Η θέση άνοιξε. Οι εργαζόμενοι μπορούν να κλείσουν επίσκεψη.'],
+ e1:['Add a title.','Προσθέστε τίτλο.'],e2:['Choose at least one length.','Επιλέξτε τουλάχιστον μία διάρκεια.'],e3:['Choose at least one date.','Επιλέξτε τουλάχιστον μία ημερομηνία.'],e4:['For 2-day visits, choose at least two days in a row.','Για διήμερες επισκέψεις, επιλέξτε τουλάχιστον δύο συνεχόμενες ημέρες.'],e5:['Add your name and job title.','Συμπληρώστε ονοματεπώνυμο και θέση εργασίας.'],e6:['Choose between one and five learning goals.','Επιλέξτε από έναν έως πέντε στόχους.'],
+ hTitle:['Schedule','Πρόγραμμα'],hSub:['Confirmed visitors at your branch.','Επιβεβαιωμένοι επισκέπτες στο κατάστημά σας.'],hNone:['No confirmed visitors yet','Δεν υπάρχουν επιβεβαιωμένοι επισκέπτες'],hNoneB:['Accepted visits will be listed here by date.','Οι αποδεκτές επισκέψεις θα εμφανίζονται εδώ ανά ημερομηνία.'],
+ prT:['My profile','Το προφίλ μου'],prNew:['Create your profile','Δημιουργήστε το προφίλ σας'],prSub:['Your goals and preferences decide which branches we suggest.','Οι στόχοι και οι προτιμήσεις σας καθορίζουν ποια καταστήματα προτείνουμε.'],prAdd:['Create another profile','Δημιουργία άλλου προφίλ'],
+ name:['Full name','Ονοματεπώνυμο'],role:['Job title','Θέση εργασίας'],div:['Division','Διεύθυνση'],yourl:['Your leader','Προϊστάμενος/η'],yourlh:['Receives the approval email for your requests.','Λαμβάνει το email έγκρισης για τα αιτήματά σας.'],
+ bio:['About you','Λίγα λόγια για εσάς'],bioph:['What do you do, and why do you want to visit a branch?','Τι κάνετε και γιατί θέλετε να επισκεφθείτε ένα κατάστημα;'],goals:['What do you want to learn about?','Τι θέλετε να μάθετε;'],goalsh:['Choose up to five.','Επιλέξτε έως πέντε.'],regs:['Where would you like to go?','Πού θα θέλατε να πάτε;'],plen:['Preferred length','Προτιμώμενη διάρκεια'],prSaved:['Profile saved. Your matches are up to date.','Το προφίλ αποθηκεύτηκε. Τα ταιριάσματα ενημερώθηκαν.'],create:['Create profile','Δημιουργία προφίλ'],
+ mTitle:['Emails','Emails'],mSub:['What this person would receive. In this demo no real emails are sent.','Όσα θα λάμβανε αυτό το πρόσωπο. Στο demo δεν αποστέλλονται πραγματικά emails.'],mNone:['No emails yet','Δεν υπάρχουν emails ακόμη'],mPick:['Choose an email to read it.','Επιλέξτε ένα email για ανάγνωση.'],from:['From','Από'],to:['To','Προς'],
+ fEmp:['Employee','Εργαζόμενος/η'],fBranch:['Branch','Κατάστημα'],fPos:['Position','Θέση'],fWhen:['When','Πότε'],fLen:['Length','Διάρκεια'],fHost:['Your host','Υπεύθυνος/η υποδοχής'],
+ m_lr_s:['Approval needed: {e}, {d}','Απαιτείται έγκριση: {e}, {d}'],m_lr_h:['A team member wants to visit a branch','Αίτημα επίσκεψης σε κατάστημα από την ομάδα σας'],m_lr_b:['Please approve or decline this job shadowing request. The slot is held until you decide.','Παρακαλούμε εγκρίνετε ή απορρίψτε το αίτημα job shadowing. Η θέση κρατιέται μέχρι να αποφασίσετε.'],review:['Review request','Δείτε το αίτημα'],
+ m_br_s:['Visit request: {e}, {d}','Αίτημα επίσκεψης: {e}, {d}'],m_br_h:['Someone would like to shadow your team','Νέο αίτημα για job shadowing στην ομάδα σας'],m_br_b:['The leader has approved this visit. Accept it to send the confirmation.','Υπάρχει έγκριση προϊσταμένου/ης. Αποδεχθείτε την επίσκεψη για να σταλεί η επιβεβαίωση.'],
+ m_ep_s:['Leader approved: {b}, {d}','Έγκριση προϊσταμένου/ης: {b}, {d}'],m_ep_h:['One step to go','Απομένει ένα βήμα'],m_ep_b:['Your leader approved your visit. We are now waiting for the branch to accept it.','Η επίσκεψή σας εγκρίθηκε. Περιμένουμε την αποδοχή του καταστήματος.'],
+ m_ec_s:['Confirmed: {b}, {d}','Επιβεβαίωση: {b}, {d}'],m_ec_h:['Your job shadowing visit is confirmed','Η επίσκεψη job shadowing επιβεβαιώθηκε'],m_ec_b:['Your leader and the branch have both said yes. The team is expecting you.','Υπάρχει έγκριση από προϊστάμενο/η και κατάστημα. Η ομάδα σας περιμένει.'],
+ m_ed_s:['Not going ahead: {b}, {d}','Δεν θα πραγματοποιηθεί: {b}, {d}'],m_ed_h:['This visit is not going ahead','Η επίσκεψη δεν θα πραγματοποιηθεί'],m_ed_l:['Your leader could not approve this request.','Το αίτημα δεν εγκρίθηκε από τον/την προϊστάμενο/η.'],m_ed_b:['The branch cannot host you on this date.','Το κατάστημα δεν μπορεί να σας υποδεχθεί αυτή την ημερομηνία.'],another:['Find another slot','Βρείτε άλλη θέση'],
+ m_xx_s:['Cancelled: {e}, {d}','Ακύρωση: {e}, {d}'],m_xx_h:['This visit has been cancelled','Η επίσκεψη ακυρώθηκε'],m_xx_b:['The employee cancelled the visit. You do not need to do anything.','Η επίσκεψη ακυρώθηκε από τον/την εργαζόμενο/η. Δεν χρειάζεται κάποια ενέργεια.'],
+ resetq:['Reset the demo?','Επαναφορά του demo;'],resetb:['All new profiles, positions and bookings are removed and the original dummy data returns.','Όλα τα νέα προφίλ, οι θέσεις και οι κρατήσεις διαγράφονται και επιστρέφουν τα αρχικά δεδομένα.']
+};
+
+/* ---------- Helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L=x=>x==null?'':typeof x==='string'?x:x[S.lang];
+const t=(k,v={})=>TX[k][S.lang==='el'?1:0].replace(/\{(\w+)\}/g,(_,n)=>v[n]??'');
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12)};
+const add=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
+const TODAY=ymd(new Date());
+const loc=()=>S.lang==='el'?'el-GR':'en-GB';
+const fmt=(s,o={weekday:'short',day:'numeric',month:'short'})=>new Intl.DateTimeFormat(loc(),o).format(pd(s));
+const hm=m=>`${pad(Math.floor(m/60))}:${pad(m%60)}`;
+const initials=n=>L(n).split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+
+/* Bank holidays, including those that move with Orthodox Easter */
+const holCache={};
+function holidays(y){
+  if(holCache[y])return holCache[y];
+  const a=y%4,b=y%7,c=y%19,d=(19*c+15)%30,e=(2*a+4*b-d+34)%7,m=Math.floor((d+e+114)/31),day=(d+e+114)%31+1;
+  const e0=add(`${y}-${pad(m)}-${pad(day)}`,13);
+  return holCache[y]=new Set([`${y}-01-01`,`${y}-01-06`,`${y}-03-25`,`${y}-05-01`,`${y}-08-15`,`${y}-10-28`,`${y}-12-25`,`${y}-12-26`,add(e0,-48),add(e0,-2),add(e0,1),add(e0,50)]);
+}
+const isWork=s=>{const w=pd(s).getDay();return w>0&&w<6&&!holidays(+s.slice(0,4)).has(s)};
+const MINDATE=add(TODAY,3);      /* earliest day that can be booked */
+const HORIZON=add(TODAY,84);     /* how far ahead branches can open dates */
+
+/* ---------- State ---------- */
+const KEY='side-by-side-demo-v1';
+let S=null;
+let ui={};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){
+  try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.seeded>=add(TODAY,-14))return x}catch(e){}
+  return null;
+}
+const emp=id=>S.employees.find(x=>x.id===id);
+const lead=id=>LEADERS.find(x=>x.id===id);
+const br=id=>BRANCHES.find(x=>x.id===id);
+const pos=id=>S.positions.find(x=>x.id===id);
+const bk=id=>S.bookings.find(x=>x.id===id);
+const LIVE=['leader','branch','confirmed'];
+const daysOf=(len,date)=>len==='2d'?[date,add(date,1)]:[date];
+const closing=date=>pd(date).getDay()===5?840:870;
+const timesFor=(len,date)=>len==='2h'?[[540,660],[720,840]]:len==='half'?[[480,660],[660,840]]:[[480,closing(date)]];
+
+/* Most visitors present at any moment within a slot */
+function peak(posId,date,s,e){
+  const on=S.bookings.filter(b=>b.pos===posId&&LIVE.includes(b.status)&&daysOf(b.len,b.date).includes(date)&&b.s<e&&b.e>s);
+  let m=0;for(const p of [s,...on.map(b=>Math.max(s,b.s))])m=Math.max(m,on.filter(b=>b.s<=p&&b.e>p).length);
+  return m;
+}
+function slots(p,len,date){
+  if(!p.open||date<MINDATE||!p.lens.includes(len))return[];
+  const ds=daysOf(len,date);
+  if(!ds.every(d=>p.dates.includes(d)))return[];
+  return timesFor(len,date).map(([s,e])=>({s,e,free:Math.max(0,p.spaces-Math.max(...ds.map(d=>peak(p.id,d,s,e))))}));
+}
+const clash=(empId,len,date,s,e)=>S.bookings.some(b=>b.emp===empId&&LIVE.includes(b.status)&&b.s<e&&b.e>s&&daysOf(b.len,b.date).some(d=>daysOf(len,date).includes(d)));
+const hasFree=(p,len,date)=>slots(p,len,date).some(x=>x.free>0);
+const anyFree=(p,date,len)=>(len?[len]:p.lens).some(l=>hasFree(p,l,date));
+function nextFree(ps,len){let best=null;for(const p of ps)for(const d of p.dates){if(best&&d>=best)continue;if(anyFree(p,d,len))best=d}return best}
+const branchPos=(id,openOnly=true)=>S.positions.filter(p=>p.branch===id&&(!openOnly||p.open));
+
+function match(e,b){
+  const tags=[...new Set([...b.tags,...branchPos(b.id).map(p=>p.tag)])];
+  const hit=e.goals.filter(g=>tags.includes(g));
+  const region=e.regions.includes(b.region),len=branchPos(b.id).some(p=>p.lens.includes(e.len));
+  const n=Math.round(10+65*(e.goals.length?hit.length/e.goals.length:0)+(region?13:0)+(len?10:0));
+  return{n,hit,region,len};
+}
+function reasons(e,m){
+  const r=[m.hit.length?t('rGoals',{n:m.hit.length,m:e.goals.length,g:m.hit.map(g=>L(GOALS[g])).join(', ')}):t('rNoGoals')];
+  if(m.region)r.push(t('rRegion'));
+  if(m.len)r.push(t('rLen',{l:L(LENS[e.len])}));
+  return r;
+}
+
+/* ---------- Emails (simulated) ---------- */
+/* Replace the body of this function with a call to the bank's mail service when the app goes live. */
+function sendMail(to,type,bookingId,at){
+  S.mails.unshift({id:'m'+(++S.seq),to,type,b:bookingId,at:at||Date.now(),read:false});
+}
+const APPMAIL='jobshadowing@alpha.example';
+const mailAddr=to=>{const[k,id]=to.split(':');return k==='emp'?{n:emp(id).name,a:emp(id).email}:k==='lead'?{n:lead(id).name,a:lead(id).email}:{n:br(id).name,a:id+'.branch@alpha.example'}};
+const whenText=(b,long)=>{const o=long?{weekday:'long',day:'numeric',month:'long'}:undefined,ds=daysOf(b.len,b.date);return ds.map(d=>fmt(d,o)).join(S.lang==='el'?' και ':' and ')};
+/* two-day visits can end at different times */
+const hoursText=b=>{const ds=daysOf(b.len,b.date);if(b.len!=='2d')return`${hm(b.s)}\u2013${hm(b.e)}`;const[a,c]=ds.map(d=>`${hm(480)}\u2013${hm(closing(d))}`);return a===c?a:`${a}, ${c}`};
+function mailText(m){
+  const b=bk(m.b),p=pos(b.pos),v={e:L(emp(b.emp).name),b:L(br(p.branch).name),d:fmt(b.date)};
+  const k={leader_request:'lr',branch_request:'br',emp_progress:'ep',emp_confirmed:'ec',emp_declined:'ed',cancelled:'xx'}[m.type];
+  const body=k==='ed'?t(b.by==='leader'?'m_ed_l':'m_ed_b'):t(`m_${k}_b`);
+  const cta={lr:[t('review'),'approvals'],br:[t('review'),'requests'],ep:[t('viewvis'),'visits'],ec:[t('viewvis'),'visits'],ed:[t('another'),'discover']}[k];
+  return{subject:t(`m_${k}_s`,v),head:t(`m_${k}_h`),body,cta,k,b,p};
+}
+
+/* ---------- Workflow: employee -> leader -> branch -> confirmed ---------- */
+function createBooking(empId,posId,len,date,s,e,note){
+  const b={id:'b'+(++S.seq),emp:empId,pos:posId,len,date,s,e,note:note||'',status:'leader',by:null,reason:'',from:null};
+  S.bookings.push(b);
+  sendMail('lead:'+emp(empId).leader,'leader_request',b.id);
+  return b;
+}
+function leaderApprove(b){b.status='branch';sendMail('branch:'+pos(b.pos).branch,'branch_request',b.id);sendMail('emp:'+b.emp,'emp_progress',b.id)}
+function branchAccept(b){b.status='confirmed';sendMail('emp:'+b.emp,'emp_confirmed',b.id)}
+function declineBooking(b,by,reason){b.from=b.status;b.status='declined';b.by=by;b.reason=reason;sendMail('emp:'+b.emp,'emp_declined',b.id)}
+function cancelBooking(b){
+  const was=b.status;b.from=was;b.status='cancelled';
+  sendMail('lead:'+emp(b.emp).leader,'cancelled',b.id);
+  if(was!=='leader')sendMail('branch:'+pos(b.pos).branch,'cancelled',b.id);
+}
+
+/* ---------- Demo starting point ---------- */
+function seed(lang){
+  S={v:1,seeded:TODAY,lang:lang||'en',role:'employee',who:{employee:'e1',leader:'l1',branch:'kifisia'},seq:100,mails:[],bookings:[],
+    employees:EMPLOYEES.map(e=>({...e,email:e.name.en.toLowerCase().replace(/^(\w)\w* /,'$1.')+'@alpha.example'})),
+    positions:POSITIONS.map((p,i)=>{
+      const dates=[];
+      for(let d=MINDATE,n=0;d<=HORIZON;d=add(d,1),n++)if(isWork(d)&&p.days.includes(pd(d).getDay())&&(Math.floor(n/7)+i)%4!==3)dates.push(d);
+      const{days,...rest}=p;return{...rest,dates,open:true};
+    })};
+  const H=36e5,mk=(e,p,len,skip,ti,note,upto,ago)=>{
+    const P=pos(p);let ok=P.dates.filter(d=>slots(P,len,d)[ti]?.free>0&&!clash(e,len,d,...timesFor(len,d)[ti]));
+    const d=ok[Math.min(skip,ok.length-1)];if(!d)return;
+    const[s,en]=timesFor(len,d)[ti];const b=createBooking(e,p,len,d,s,en,note);
+    if(upto!=='leader'){leaderApprove(b);if(upto!=='branch')branchAccept(b)}
+    S.mails.filter(m=>m.b===b.id).reverse().forEach((m,i)=>{m.at=Date.now()-ago*H+i*5*H;if(b.status!=='leader'&&m.to.startsWith('lead')||b.status==='confirmed')m.read=true});
+    return b;
+  };
+  mk('e1','p3','half',4,0,{en:'I would like to see how customers are guided to the app.',el:'Θα ήθελα να δω πώς καθοδηγούνται οι πελάτες προς την εφαρμογή.'},'ok',70);
+  mk('e2','p9','2d',1,0,{en:'I review farming loans and have never visited a farm customer.',el:'Αξιολογώ αγροτικά δάνεια και δεν έχω επισκεφθεί ποτέ αγρότη πελάτη.'},'leader',20);
+  mk('e4','p6','2h',2,0,{en:'I would like to watch the new cash desk screens in use.',el:'Θα ήθελα να δω τις νέες οθόνες του ταμείου σε χρήση.'},'leader',4);
+  mk('e3','p1','half',2,0,{en:'I am preparing new training for branch teams.',el:'Ετοιμάζω νέα εκπαίδευση για τις ομάδες των καταστημάτων.'},'branch',28);
+  mk('e4','p1','1d',5,0,'','ok',90);
+  /* one finished visit */
+  let d=add(TODAY,-20);while(!isWork(d))d=add(d,-1);
+  S.bookings.push({id:'b1',emp:'e1',pos:'p6',len:'2h',date:d,s:540,e:660,note:'',status:'confirmed',by:null,reason:'',from:null});
+  S.mails.sort((a,b)=>b.at-a.at);
+  save();
+}
+
+/* ---------- Drawing pieces ---------- */
+/* Two rings: the more goals you share with a branch, the more they overlap. */
+function venn(m,e,b,o={}){
+  const r=50,w=2*r*(.36+.48*m.n/100),d=2*r-w,sw=o.dark?4:5,W=2*r+d+sw*2,H=2*r+sw*2,x1=r+sw,x2=x1+d,y=r+sw,mx=(x1+x2)/2,h=Math.sqrt(r*r-d*d/4);
+  const ring=o.dark?'#fff':'#10038c',lens=o.dark?'#fff':'#10038c',txt=o.dark?'#10038c':'#fff';
+  return `<svg class="venn" viewBox="0 0 ${W.toFixed(1)} ${H}" role="img" aria-label="${esc(t('match',{n:m.n}))}" font-family="Alpha Bank Sans,Segoe UI,Helvetica Neue,Arial,sans-serif">
+  <circle cx="${x2}" cy="${y}" r="${r}" fill="${b.color}"/>
+  <path d="M${mx} ${y-h}A${r} ${r} 0 0 1 ${mx} ${y+h}A${r} ${r} 0 0 1 ${mx} ${y-h}Z" fill="${lens}"/>
+  <circle cx="${x1}" cy="${y}" r="${r}" fill="none" stroke="${ring}" stroke-width="${sw}"/>
+  <text x="${mx}" y="${y+7}" text-anchor="middle" font-size="19" font-weight="600" fill="${txt}">${m.n}%</text></svg>`;
+}
+const LOGO=`<svg role="img" aria-label="Alphabank" width="332" height="60" viewBox="0 0 332 60" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M30.7753 0.541687H29.1466C12.6978 0.541687 0.0820312 12.4249 0.0820312 29.5648C0.0820312 46.6939 12.6978 58.5352 29.1466 58.5352H30.7753C47.2245 58.5352 59.8403 46.6938 59.8403 29.5594C59.8403 12.4249 47.2245 0.541687 30.7753 0.541687ZM29.9609 54.5972C15.2186 54.5972 6.65243 42.8283 6.65243 29.539C6.65243 16.2496 15.2186 4.47969 29.9609 4.47969C44.7033 4.47969 53.2695 16.2498 53.2695 29.539C53.2695 42.8281 44.7037 54.5972 29.9609 54.5972Z" fill="#10038C"/><path d="M265.543 26.3531C264.074 22.9424 260.874 21.0536 256.414 21.0536C248.964 21.0536 243.875 26.6154 243.875 34.8521C243.875 43.0888 248.964 48.6514 256.414 48.6514C260.874 48.6514 264.074 46.7625 265.543 43.3519V47.9165H272.101V21.7885H265.543V26.3531ZM258.25 44.4539C253.791 44.4539 250.958 40.7809 250.958 34.8521C250.958 28.9233 253.791 25.2511 258.25 25.2511C262.709 25.2511 265.543 28.9233 265.543 34.8521C265.543 40.7809 262.71 44.4539 258.25 44.4539Z" fill="#10038C"/><path d="M115.384 11.1896H108.668V47.9166H115.384V11.1896Z" fill="#10038C"/><path d="M83.373 11.1896L68.1055 47.9166H74.3486L78.5989 37.2136H94.9684L99.2179 47.9166H106.878L91.6105 11.1896H83.373ZM80.435 32.5435L86.7836 16.4891L93.1323 32.5435H80.435Z" fill="#10038C"/><path d="M229.641 21.0536C225.339 21.0536 222.191 22.785 220.669 25.9853V11.1896H213.953V47.9166H220.512V43.352C221.981 46.7626 225.181 48.6515 229.641 48.6515C237.091 48.6515 242.18 43.0897 242.18 34.8521C242.18 26.6146 237.091 21.0536 229.641 21.0536ZM227.804 44.4539C223.345 44.4539 220.512 40.781 220.512 34.8521C220.512 28.9233 223.345 25.2512 227.804 25.2512C232.264 25.2512 235.097 28.9233 235.097 34.8521C235.097 40.781 232.264 44.4539 227.804 44.4539Z" fill="#10038C"/><path d="M317.353 33.0161L330.47 21.7885H323.387L311.005 32.4915V11.1896H304.289V47.9166H311.005V35.1672L322.705 47.9166H331.467L317.353 33.0161Z" fill="#10038C"/><path d="M134.54 21.0536C130.08 21.0536 126.88 22.9424 125.411 26.3531V21.7885H118.852V56.6035H125.567V43.719C127.089 46.9193 130.237 48.6514 134.54 48.6514C141.99 48.6514 147.079 43.0896 147.079 34.8521C147.079 26.6146 141.99 21.0536 134.54 21.0536ZM132.703 44.4539C128.191 44.4539 125.411 40.7809 125.411 34.8521C125.411 28.9233 128.191 25.2511 132.703 25.2511C137.163 25.2511 139.996 28.9233 139.996 34.8521C139.996 40.7809 137.163 44.4539 132.703 44.4539Z" fill="#10038C"/><path d="M291.008 21.0536C286.549 21.0536 283.401 22.9424 281.985 26.5098V21.7885H275.426V47.9165H282.142V33.1208C282.142 28.3987 284.765 25.4606 288.805 25.4606C292.373 25.4606 294.577 28.0316 294.577 32.5962V47.9165H301.292V32.1244C301.292 25.1984 297.199 21.0536 291.008 21.0536Z" fill="#10038C"/><path d="M198.981 26.3531C197.512 22.9424 194.312 21.0536 189.852 21.0536C182.402 21.0536 177.312 26.6154 177.312 34.8521C177.312 43.0888 182.402 48.6514 189.852 48.6514C194.312 48.6514 197.512 46.7625 198.981 43.3519V47.9165H205.54V21.7885H198.981V26.3531ZM191.688 44.4539C187.229 44.4539 184.396 40.7809 184.396 34.8521C184.396 28.9233 187.229 25.2511 191.688 25.2511C196.147 25.2511 198.981 28.9233 198.981 34.8521C198.981 40.7809 196.148 44.4539 191.688 44.4539Z" fill="#10038C"/><path d="M165.15 21.0536C160.796 21.0536 157.7 22.8377 156.231 26.2476V11.1896H149.516V47.9166H156.231V33.1208C156.231 28.3987 158.802 25.4607 162.842 25.4607C166.462 25.4607 168.666 28.0317 168.666 32.5963V47.9166H175.381V32.1244C175.381 25.1984 171.341 21.0536 165.15 21.0536Z" fill="#10038C"/><path d="M26.6279 12.3303H20.3784V20.0758H12.6328V26.0853H20.3784V46.7756H26.6279V30.5763L41.3475 45.2959L45.5969 41.0466L30.6356 26.0853H47.3332V20.0758H26.6279V12.3303Z" fill="#10038C"/></svg>`;
+const av=n=>`<span class="av" aria-hidden="true">${esc(initials(n))}</span>`;
+const opts=(o,sel,any)=>(any?`<option value="">${esc(t('any'))}</option>`:'')+Object.entries(o).map(([k,v])=>`<option value="${k}" ${k===sel?'selected':''}>${esc(L(v))}</option>`).join('');
+const empty=(h,b,btn='')=>`<div class="empty"><h3>${esc(t(h))}</h3><p>${esc(t(b))}</p>${btn}</div>`;
+const head=(h,p,extra='')=>`<div class="page-head"><div><h1>${esc(t(h))}</h1>${p?`<p>${esc(t(p))}</p>`:''}</div>${extra}</div>`;
+const arrowSvg=l=>`<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${l?'M11 3 5 9l6 6':'M7 3l6 6-6 6'}"/></svg>`;
+
+/* Month grid, Monday to Friday. cell(date) returns HTML for that date. */
+function month(ym,ctx,cell){
+  const[y,m]=ym.split('-').map(Number),last=new Date(y,m,0).getDate(),first=ymd(new Date(y,m-1,1,12));
+  let html='';const base=pd('2024-01-01');
+  for(let i=0;i<5;i++){const d=new Date(base);d.setDate(1+i);html+=`<div class="dow">${new Intl.DateTimeFormat(loc(),{weekday:'short'}).format(d)}</div>`}
+  const lead=pd(first).getDay();if(lead>=2&&lead<=5)html+='<span></span>'.repeat(lead-1);
+  for(let i=1;i<=last;i++){const s=`${ym}-${pad(i)}`,w=pd(s).getDay();if(w>0&&w<6)html+=cell(s,i)}
+  const name=new Intl.DateTimeFormat(loc(),{month:'long',year:'numeric'}).format(pd(first));
+  return`<div class="cal-head"><button type="button" class="arrow" data-act="month" data-v="${ctx}:-1" aria-label="${esc(t('prev'))}" ${ym<=TODAY.slice(0,7)?'disabled':''}>${arrowSvg(1)}</button><strong aria-live="polite">${esc(name[0].toUpperCase()+name.slice(1))}</strong><button type="button" class="arrow" data-act="month" data-v="${ctx}:1" aria-label="${esc(t('nextm'))}" ${ym>=HORIZON.slice(0,7)?'disabled':''}>${arrowSvg(0)}</button></div><div class="cal">${html}</div>`;
+}
+const longDate=s=>fmt(s,{weekday:'long',day:'numeric',month:'long'});
+
+function statusOf(b){
+  if(b.status==='confirmed')return daysOf(b.len,b.date).at(-1)<TODAY?['off','sDone']:['ok','sOk'];
+  return{leader:['wait','sLeader'],branch:['wait','sBranch'],declined:['no','sNo'],cancelled:['off','sOff']}[b.status];
+}
+const pill=b=>{const[c,k]=statusOf(b);return`<span class="st ${c}">${esc(t(k))}</span>`};
+function track(b){
+  const at={leader:1,branch:2,confirmed:4}[b.status];
+  const stop=b.status==='declined'||b.status==='cancelled'?{leader:1,branch:2,confirmed:3}[b.from]:-1;
+  const n=at??stop;
+  return`<ol class="track">${[1,2,3,4].map(i=>{const x=i-1;const c=x===stop?'fail':x<n?'done':x===at?'now':'';return`<li class="${c}">${esc(t('t'+i))}</li>`}).join('')}</ol>`;
+}
+function facts(b,o={}){
+  const p=pos(b.pos),B=br(p.branch),r=[];
+  if(o.emp)r.push(['fEmp',L(emp(b.emp).name)]);
+  if(o.branch!==false)r.push(['fBranch',`${L(B.name)}, ${L(B.city)}`]);
+  if(o.pos!==false)r.push(['fPos',L(p.title)]);
+  r.push(['fWhen',`${whenText(b,true)}, ${hoursText(b)}`],['fLen',L(LENS[b.len])]);
+  if(o.host)r.push(['fHost',L(B.host)]);
+  return`<dl class="facts">${r.map(([k,v])=>`<dt>${esc(t(k))}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
+}
+const noteBlock=b=>b.note?`<p class="note"><strong>${esc(t('noten'))}:</strong> ${esc(L(b.note))}</p>`:'';
+const reasonBlock=b=>b.reason?`<p class="note"><strong>${esc(t('reason'))}:</strong> ${esc(b.reason)}</p>`:'';
+
+/* ---------- Pages ---------- */
+const PAGES={};
+function filtered(){
+  const e=emp(S.who.employee),f=ui.f,q=(f.q||'').trim().toLowerCase();
+  return BRANCHES.map(b=>({b,m:match(e,b)})).filter(({b})=>{
+    const ps=branchPos(b.id);
+    if(f.region&&b.region!==f.region)return false;
+    if(f.tag&&!b.tags.includes(f.tag)&&!ps.some(p=>p.tag===f.tag))return false;
+    if(f.len&&!ps.some(p=>p.lens.includes(f.len)))return false;
+    if(q){const strip=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+      const hay=[b.name,b.city,...b.tags.map(g=>GOALS[g]),...ps.map(p=>p.title)].map(x=>typeof x==='string'?x:x.en+' '+x.el).join(' ');
+      if(!strip(hay).includes(strip(q)))return false}
+    return true;
+  }).sort((a,b)=>b.m.n-a.m.n);
+}
+function results(){
+  const list=filtered();
+  if(!list.length)return empty('nores','noresb',`<button class="btn ghost" data-act="clear">${esc(t('clear'))}</button>`);
+  const e=emp(S.who.employee);
+  return`<ul class="cards">${list.map(({b,m})=>{const n=nextFree(branchPos(b.id),ui.f.len);
+    return`<li class="card">${venn(m,e,b)}<div><h3>${esc(L(b.name))}</h3><p class="muted">${esc(L(b.city))}</p></div>
+    <div class="tags">${b.tags.map(g=>`<span class="tag ${m.hit.includes(g)?'hit':''}">${esc(L(GOALS[g]))}</span>`).join('')}</div>
+    <div class="foot"><span class="small muted">${n?esc(t('next',{d:fmt(n)})):esc(t('noslots'))}</span><a class="btn ghost" href="#branch-${b.id}" aria-label="${esc(t('seedates')+': '+L(b.name))}">${esc(t('seedates'))}</a></div></li>`}).join('')}</ul>`;
+}
+PAGES.discover=()=>{
+  const e=emp(S.who.employee),f=ui.f;
+  const top=BRANCHES.map(b=>({b,m:match(e,b)})).filter(x=>nextFree(branchPos(x.b.id))).sort((a,b)=>b.m.n-a.m.n)[0];
+  return head('dTitle','dSub')+(top?`<section class="best on-blue"><div><p class="eyebrow">${esc(t('best'))}</p><h2>${esc(L(top.b.name))}</h2><p>${esc(L(top.b.city))}</p>
+    <ul>${reasons(e,top.m).map(r=>`<li>${esc(r)}</li>`).join('')}</ul><a class="btn sky" href="#branch-${top.b.id}">${esc(t('seedates'))}</a></div>${venn(top.m,e,top.b,{dark:1})}</section>`:'')+
+  `<h2>${esc(t('allb'))}</h2><div class="filters">
+   <label class="field"><span>${esc(t('search'))}</span><input type="search" data-inp="q" value="${esc(f.q||'')}" placeholder="${esc(t('searchph'))}"></label>
+   <label class="field"><span>${esc(t('region'))}</span><select data-chg="f:region">${opts(REGIONS,f.region,1)}</select></label>
+   <label class="field"><span>${esc(t('topic'))}</span><select data-chg="f:tag">${opts(GOALS,f.tag,1)}</select></label>
+   <label class="field"><span>${esc(t('length'))}</span><select data-chg="f:len">${opts(LENS,f.len,1)}</select></label></div>
+   <div id="results">${results()}</div>`;
+};
+
+function initBook(bid,pre={}){
+  const ps=branchPos(bid),e=emp(S.who.employee);
+  if(!ps.length)return ui.book={bid};
+  const p=ps.find(x=>x.id===pre.pos)||ps.find(x=>e.goals.includes(x.tag))||ps[0];
+  const len=pre.len||(p.lens.includes(e.len)&&nextFree([p],e.len)?e.len:p.lens.find(l=>nextFree([p],l))||p.lens[0]);
+  const n=pre.date||nextFree([p],len);
+  ui.book={bid,pos:p.id,len,date:pre.date||null,ti:null,note:'',ym:(n||TODAY).slice(0,7)};
+  if(pre.date)autoTime();
+}
+function autoTime(){
+  const k=ui.book,sl=slots(pos(k.pos),k.len,k.date),ok=sl.map((x,i)=>x.free>0&&!clash(S.who.employee,k.len,k.date,x.s,x.e)?i:-1).filter(i=>i>=0);
+  k.ti=ok.length===1?ok[0]:null;
+}
+function bookPanel(b){
+  const k=ui.book,ps=branchPos(b.id),e=emp(S.who.employee);
+  if(!ps.length||!k.pos)return`<div class="book"><h2>${esc(t('bookh'))}</h2><p>${esc(t('noposs'))}</p></div>`;
+  const p=pos(k.pos),second=k.date&&k.len==='2d'?add(k.date,1):null;let any=false;
+  const cal=month(k.ym,'book',(s,i)=>{
+    const ok=hasFree(p,k.len,s);any=any||ok;
+    if(!ok)return s===second?`<div class="day" style="background:var(--blue-10);color:var(--blue);font-weight:600">${i}</div>`:`<div class="day">${i}</div>`;
+    return`<button type="button" class="day ${s===second?'in':''}" data-act="bday" data-v="${s}" aria-pressed="${s===k.date}" aria-label="${esc(longDate(s))}">${i}</button>`});
+  const sl=k.date?slots(p,k.len,k.date):[];
+  return`<section class="book" aria-labelledby="bh"><h2 id="bh">${esc(t('bookh'))}</h2>
+  <fieldset><legend>${esc(t('pos'))}</legend>${ps.map(x=>`<label class="radio"><input type="radio" name="pos" data-chg="bpos" value="${x.id}" ${x.id===p.id?'checked':''}><span><strong>${esc(L(x.title))}</strong><br><span class="small muted">${esc(L(x.desc))}</span></span></label>`).join('')}</fieldset>
+  <fieldset><legend>${esc(t('howlong'))}</legend><small>${esc(t('maxnote'))}</small><div class="chips">${p.lens.map(l=>`<label class="chip"><input type="radio" name="len" data-chg="blen" value="${l}" ${l===k.len?'checked':''}><span>${esc(L(LENS[l]))}</span></label>`).join('')}</div></fieldset>
+  <fieldset><legend>${esc(t('pickd'))}</legend>${k.len==='2d'?`<small>${esc(t('pick2'))}</small>`:''}${cal}${any?'':`<p class="small muted" style="margin-top:10px">${esc(t('nomonth'))}</p>`}</fieldset>
+  ${k.date?`<fieldset><legend>${esc(t('pickt'))}</legend>${sl.map((x,i)=>{const c=clash(e.id,k.len,k.date,x.s,x.e),off=c||x.free<1;
+    const label=k.len==='2d'?hoursText({len:'2d',date:k.date}):`${hm(x.s)}\u2013${hm(x.e)}`;
+    return`<label class="radio"><input type="radio" name="time" data-chg="btime" value="${i}" ${k.ti===i?'checked':''} ${off?'disabled':''}><span ${off?'style="opacity:.75"':''}><strong>${esc(label)}</strong> <span class="small muted">&nbsp; ${esc(c?t('clash'):x.free<1?t('full'):x.free===1?t('left1'):t('left',{n:x.free}))}</span></span></label>`}).join('')}</fieldset>
+  <label class="field"><span>${esc(t('noteq'))}</span><textarea data-inp="note" maxlength="400" placeholder="${esc(t('noteph'))}">${esc(k.note)}</textarea></label>`:''}
+  <div><button class="btn" style="width:100%" data-act="send" ${k.date&&k.ti!=null?'':'disabled'}>${esc(t('send'))}</button><p class="small muted" style="margin-top:10px">${esc(k.date&&k.ti!=null?t('goesto',{l:L(lead(e.leader).name)}):t('sendhint'))}</p></div></section>`;
+}
+PAGES.branch=id=>{
+  const b=br(id);if(!b)return PAGES.discover();
+  if(!ui.book||ui.book.bid!==id||(ui.book.pos&&!pos(ui.book.pos)?.open))initBook(id);
+  const e=emp(S.who.employee),m=match(e,b);
+  return`<a class="back" href="#discover">${esc(t('back'))}</a><div class="two"><div>
+  <div class="b-head">${venn(m,e,b)}<div><h1>${esc(L(b.name))}</h1><p>${esc(L(b.city))}</p></div></div>
+  <div class="block"><p class="quote">${esc(L(b.quote))}</p><div class="host">${av(b.host)}<div><strong>${esc(L(b.host))}</strong><br><span class="small muted">${esc(t('host'))}</span></div></div></div>
+  <div class="block"><h2>${esc(t('whyfit'))}</h2><ul>${reasons(e,m).map(r=>`<li style="padding:3px 0">${esc(r)}</li>`).join('')}</ul></div>
+  <div class="block"><h2>${esc(t('topics'))}</h2><div class="tags">${b.tags.map(g=>`<span class="tag ${m.hit.includes(g)?'hit':''}">${esc(L(GOALS[g]))}</span>`).join('')}</div></div>
+  <div class="block"><h2>${esc(t('about'))}</h2><dl class="facts"><dt>${esc(t('team'))}</dt><dd>${esc(t('teamn',{n:b.team}))}</dd><dt>${esc(t('peak'))}</dt><dd>${esc(L(b.peak))}</dd><dt>${esc(t('tip'))}</dt><dd>${esc(L(b.know))}</dd></dl></div>
+  </div>${bookPanel(b)}</div>`;
+};
+
+PAGES.calendar=()=>{
+  const c=ui.cal,e=emp(S.who.employee);
+  const ps=S.positions.filter(p=>p.open&&(!c.region||br(p.branch).region===c.region));
+  if(!c.ym)c.ym=(nextFree(ps)||TODAY).slice(0,7);
+  const free=s=>ps.filter(p=>anyFree(p,s,c.len));
+  const cal=month(c.ym,'cal',(s,i)=>{const n=new Set(free(s).map(p=>p.branch)).size;
+    if(!n)return`<div class="day"><b>${i}</b></div>`;
+    return`<button type="button" class="day ${n>=4?'lots':''}" data-act="cday" data-v="${s}" aria-pressed="${s===c.date}" aria-label="${esc(`${longDate(s)}, ${n} ${t(n===1?'c1':'cN')}`)}"><b>${i}</b><small>${n} <span class="w">${esc(t(n===1?'c1':'cN'))}</span></small></button>`});
+  const list=c.date?free(c.date).map(p=>({p,m:match(e,br(p.branch))})).sort((a,b)=>b.m.n-a.m.n):[];
+  return head('cTitle','cSub')+`<div class="calpage"><div class="big"><div class="filters">
+  <label class="field"><span>${esc(t('region'))}</span><select data-chg="cal:region">${opts(REGIONS,c.region,1)}</select></label>
+  <label class="field"><span>${esc(t('length'))}</span><select data-chg="cal:len">${opts(LENS,c.len,1)}</select></label></div>${cal}
+  <p class="key"><span><i style="background:var(--sky-20)"></i>${esc(t('few'))}</span><span><i style="background:var(--sky)"></i>${esc(t('lots'))}</span><span><i style="background:var(--soft);border:1px solid var(--line)"></i>${esc(t('none'))}</span></p></div>
+  <section aria-live="polite">${c.date?`<h2 style="margin-bottom:16px">${esc(longDate(c.date))}</h2>${list.length?list.map(({p,m})=>`<div class="row"><div class="line"><div><strong>${esc(L(p.title))}</strong><br>${esc(L(br(p.branch).name))}</div><span class="tag">${m.n}%</span></div>
+    <div class="line" style="margin-top:10px;align-items:center"><span class="small muted">${esc(p.lens.filter(l=>(!c.len||l===c.len)&&hasFree(p,l,c.date)).map(l=>L(LENS[l])).join(', '))}</span><button class="btn ghost" data-act="pickslot" data-v="${p.id}" aria-label="${esc(t('choose')+': '+L(p.title))}">${esc(t('choose'))}</button></div></div>`).join(''):`<p class="muted">${esc(t('none'))}</p>`}`:`<div class="empty"><p>${esc(t('cPick'))}</p></div>`}</section></div>`;
+};
+
+PAGES.visits=()=>{
+  const mine=S.bookings.filter(b=>b.emp===S.who.employee).sort((a,b)=>a.date.localeCompare(b.date));
+  const up=mine.filter(b=>LIVE.includes(b.status)&&daysOf(b.len,b.date).at(-1)>=TODAY),old=mine.filter(b=>!up.includes(b)).reverse();
+  const row=(b,live)=>{const p=pos(b.pos);return`<article class="visit"><div class="visit-top"><div><h3>${esc(L(p.title))}</h3><p class="muted">${esc(L(br(p.branch).name))}</p></div>${pill(b)}</div>${live?track(b):''}${facts(b,{branch:false,pos:false,host:b.status==='confirmed'})}${reasonBlock(b)}
+    ${live?`<div class="btns">${b.status==='confirmed'&&!SHARED?`<button class="btn" data-act="ics" data-v="${b.id}">${esc(t('ics'))}</button>`:''}<button class="btn ghost" data-act="askcancel" data-v="${b.id}">${esc(t('cancel'))}</button></div>`:''}</article>`};
+  return head('vTitle')+(mine.length?'':empty('vNone','vNoneB',`<a class="btn" href="#discover">${esc(t('find'))}</a>`))+
+   (up.length?`<h2 class="sect">${esc(t('upcoming'))}</h2>${up.map(b=>row(b,1)).join('')}`:'')+(old.length?`<h2 class="sect">${esc(t('past'))}</h2>${old.map(b=>row(b,0)).join('')}`:'');
+};
+
+const goalChips=(name,obj,sel,type='checkbox')=>`<div class="chips">${Object.entries(obj).map(([k,v])=>`<label class="chip"><input type="${type}" name="${name}" value="${k}" ${sel.includes(k)?'checked':''}><span>${esc(L(v))}</span></label>`).join('')}</div>`;
+PAGES.profile=arg=>{
+  const isNew=arg==='new',e=isNew?{name:'',role:'',bio:'',div:'digital',leader:'l1',goals:[],regions:[],len:'1d'}:emp(S.who.employee);
+  return head(isNew?'prNew':'prT','prSub',isNew?'':`<a class="btn ghost" href="#profile-new">${esc(t('prAdd'))}</a>`)+
+  `<form class="form" data-form="profile" data-new="${isNew?1:''}" novalidate>
+  <div class="pair"><label class="field"><span>${esc(t('name'))}</span><input type="text" name="name" maxlength="60" autocomplete="off" value="${esc(L(e.name))}"></label>
+  <label class="field"><span>${esc(t('role'))}</span><input type="text" name="role" maxlength="60" autocomplete="off" value="${esc(L(e.role))}"></label></div>
+  <div class="pair"><label class="field"><span>${esc(t('div'))}</span><select name="div">${opts(DIVS,e.div)}</select></label>
+  <label class="field"><span>${esc(t('yourl'))}</span><select name="leader">${LEADERS.map(l=>`<option value="${l.id}" ${l.id===e.leader?'selected':''}>${esc(L(l.name))}, ${esc(L(l.role))}</option>`).join('')}</select><small style="margin:6px 0 0">${esc(t('yourlh'))}</small></label></div>
+  <label class="field"><span>${esc(t('bio'))}</span><textarea name="bio" maxlength="300" placeholder="${esc(t('bioph'))}">${esc(L(e.bio))}</textarea></label>
+  <fieldset><legend>${esc(t('goals'))}</legend><small>${esc(t('goalsh'))}</small>${goalChips('goals',GOALS,e.goals)}</fieldset>
+  <fieldset><legend>${esc(t('regs'))}</legend>${goalChips('regions',REGIONS,e.regions)}</fieldset>
+  <fieldset><legend>${esc(t('plen'))}</legend>${goalChips('len',LENS,[e.len],'radio')}</fieldset>
+  <p class="err" role="alert" data-err></p><div class="btns"><button class="btn" type="submit">${esc(t(isNew?'create':'save'))}</button>${isNew?`<a class="btn ghost" href="#profile">${esc(t('back2'))}</a>`:''}</div></form>`;
+};
+
+function requestCard(b,role){
+  const e=emp(b.emp),ds=daysOf(b.len,b.date);
+  const others=S.bookings.filter(x=>x.id!==b.id&&x.emp!==b.emp&&emp(x.emp).leader===e.leader&&LIVE.includes(x.status)&&daysOf(x.len,x.date).some(d=>ds.includes(d)));
+  return`<article class="visit"><div class="person">${av(e.name)}<div><h3>${esc(L(e.name))}</h3><p class="muted">${esc(L(e.role))}, ${esc(L(DIVS[e.div]))}</p></div></div>
+  ${facts(b,{branch:role==='leader'})}<p><span class="muted">${esc(t('wants'))}:</span> ${esc(e.goals.map(g=>L(GOALS[g])).join(', '))}</p>${noteBlock(b)}
+  ${role==='leader'?`<p class="small ${others.length?'':'muted'}">${esc(others.length?t('teambusy',{n:[...new Set(others.map(x=>L(emp(x.emp).name)))].join(', ')}):t('teamfree'))}</p>`:''}
+  <div class="btns"><button class="btn" data-act="${role==='leader'?'approve':'accept'}" data-v="${b.id}">${esc(t(role==='leader'?'approve':'accept'))}</button><button class="btn ghost" data-act="askdecline" data-v="${b.id}">${esc(t('decline'))}</button></div></article>`;
+}
+const smallRow=(b,extra='')=>`<div class="row"><div class="line"><div><strong>${esc(L(emp(b.emp).name))}</strong><br><span class="muted">${esc(L(pos(b.pos).title))}, ${esc(L(br(pos(b.pos).branch).name))}<br>${esc(whenText(b))}, ${esc(hoursText(b))}</span></div>${pill(b)}</div>${reasonBlock(b)}${extra}</div>`;
+const byDate=(a,b)=>a.date.localeCompare(b.date)||a.s-b.s;
+PAGES.approvals=()=>{
+  const all=S.bookings.filter(b=>emp(b.emp).leader===S.who.leader).sort(byDate),p=all.filter(b=>b.status==='leader'),d=all.filter(b=>b.status!=='leader');
+  return head('aTitle','aSub')+`<h2 class="sect">${esc(t('pending'))}</h2>${p.length?p.map(b=>requestCard(b,'leader')).join(''):empty('aNone','aNoneB')}${d.length?`<h2 class="sect">${esc(t('decided'))}</h2>${d.map(b=>smallRow(b)).join('')}`:''}`;
+};
+const ofBranch=()=>S.bookings.filter(b=>pos(b.pos).branch===S.who.branch).sort(byDate);
+PAGES.requests=()=>{
+  const p=ofBranch().filter(b=>b.status==='branch');
+  return head('rTitle','rSub')+(p.length?p.map(b=>requestCard(b,'branch')).join(''):empty('rNone','rNoneB'));
+};
+PAGES.schedule=()=>{
+  const p=ofBranch().filter(b=>b.status==='confirmed'&&daysOf(b.len,b.date).at(-1)>=TODAY);
+  return head('hTitle','hSub')+(p.length?p.map(b=>smallRow(b,`<button class="linkbtn" data-act="askdecline" data-v="${b.id}">${esc(t('cancel'))}</button>`)).join(''):empty('hNone','hNoneB'));
+};
+PAGES.positions=()=>{
+  const ps=branchPos(S.who.branch,false);
+  return head('pTitle','pSub',`<a class="btn" href="#position-new">${esc(t('openp'))}</a>`)+(ps.length?ps.map(p=>{const n=p.dates.filter(d=>d>=MINDATE).length;
+    return`<article class="visit"><div class="visit-top"><div><h3>${esc(L(p.title))}</h3><p class="muted">${esc(L(p.desc))}</p></div><span class="st ${p.open?'ok':'off'}">${esc(t(p.open?'pOpen':'pClosed'))}</span></div>
+    <div class="tags"><span class="tag hit">${esc(L(GOALS[p.tag]))}</span>${p.lens.map(l=>`<span class="tag">${esc(L(LENS[l]))}</span>`).join('')}<span class="tag">${esc(p.spaces===1?t('pspace1'):t('pspaces',{n:p.spaces}))}</span><span class="tag">${esc(t('pdates',{n}))}</span></div>
+    <div class="btns"><a class="btn ghost" href="#position-${p.id}">${esc(t('edit'))}</a><button class="linkbtn" data-act="toggle" data-v="${p.id}">${esc(t(p.open?'closep':'reopen'))}</button></div></article>`}).join(''):empty('pNone','pSub'));
+};
+function posCal(){
+  const d=ui.draft;
+  const locked=new Set(S.bookings.filter(b=>b.pos===d.id&&LIVE.includes(b.status)).flatMap(b=>daysOf(b.len,b.date)));
+  return month(d.ym,'pos',(s,i)=>{
+    if(s<MINDATE||s>HORIZON||!isWork(s))return`<div class="day">${i}</div>`;
+    return`<button type="button" class="day" data-act="pday" data-v="${s}" aria-pressed="${d.dates.includes(s)}" aria-label="${esc(longDate(s))}" ${locked.has(s)?'disabled':''}>${i}</button>`})+`<p class="small muted" style="margin-top:12px">${esc(t('fN',{n:d.dates.filter(x=>x>=MINDATE).length}))}</p>`;
+}
+PAGES.position=arg=>{
+  const p=arg==='new'?null:pos(arg);
+  if(p&&p.branch!==S.who.branch||(!p&&arg!=='new'))return PAGES.positions();
+  if(!ui.draft||ui.draft.key!==arg)ui.draft={key:arg,id:p?.id,dates:p?[...p.dates]:[],ym:MINDATE.slice(0,7)};
+  return`<a class="back" href="#positions">${esc(t('pTitle'))}</a>`+head(p?'fEdit':'fNew')+`<form data-form="position" novalidate><div class="formcols"><div class="form">
+  <label class="field"><span>${esc(t('fTitle'))}</span><input type="text" name="title" maxlength="80" value="${esc(p?L(p.title):'')}" placeholder="${esc(t('fTitleph'))}"></label>
+  <label class="field"><span>${esc(t('fDesc'))}</span><textarea name="desc" maxlength="300">${esc(p?L(p.desc):'')}</textarea></label>
+  <div class="pair"><label class="field"><span>${esc(t('fTag'))}</span><select name="tag">${opts(GOALS,p?.tag||br(S.who.branch).tags[0])}</select></label>
+  <label class="field"><span>${esc(t('fSpaces'))}</span><select name="spaces">${[1,2,3,4].map(n=>`<option ${n===(p?.spaces||1)?'selected':''}>${n}</option>`).join('')}</select></label></div>
+  <fieldset><legend>${esc(t('fLens'))}</legend><small>${esc(t('maxnote'))}</small>${goalChips('lens',LENS,p?.lens||['half'])}</fieldset></div>
+  <fieldset class="book" style="display:block"><legend class="vh">${esc(t('fDates'))}</legend><strong>${esc(t('fDates'))}</strong><small style="margin:4px 0 16px">${esc(t('fDatesh'))}</small><div id="poscal">${posCal()}</div></fieldset></div>
+  <p class="err" role="alert" data-err style="margin:20px 0 12px"></p><div class="btns"><button class="btn" type="submit">${esc(t(p?'save':'publish'))}</button><a class="btn ghost" href="#positions">${esc(t('back2'))}</a></div></form>`;
+};
+
+const me=()=>({employee:'emp:',leader:'lead:',branch:'branch:'}[S.role]+S.who[S.role]);
+const myMail=()=>S.mails.filter(m=>m.to===me());
+PAGES.inbox=()=>{
+  const ms=myMail();if(!ms.length)return head('mTitle','mSub')+empty('mNone','mSub');
+  const cur=ms.find(m=>m.id===ui.mail);
+  const when=x=>new Intl.DateTimeFormat(loc(),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}).format(x);
+  let letter=`<div class="letter"><p class="muted">${esc(t('mPick'))}</p></div>`;
+  if(cur){const x=mailText(cur),a=mailAddr(cur.to);
+    letter=`<article class="letter"><div class="meta"><h2>${esc(x.subject)}</h2>${esc(t('from'))}: ${esc(L(APP))} &lt;${APPMAIL}&gt;<br>${esc(t('to'))}: ${esc(L(a.n))} &lt;${esc(a.a)}&gt;<br>${esc(when(cur.at))}</div>
+    <div class="body">${LOGO}<h2>${esc(x.head)}</h2><p>${esc(x.body)}</p>${facts(x.b,{emp:S.role!=='employee',host:x.k==='ec'})}${x.k==='ed'?reasonBlock(x.b):''}${['lr','br'].includes(x.k)?noteBlock(x.b):''}
+    <div class="btns" style="margin-top:22px">${x.cta?`<a class="btn" href="#${x.cta[1]}">${esc(x.cta[0])}</a>`:''}${x.k==='ec'&&x.b.status==='confirmed'&&!SHARED?`<button class="btn ghost" data-act="ics" data-v="${x.b.id}">${esc(t('ics'))}</button>`:''}</div></div></article>`}
+  return head('mTitle','mSub')+`<div class="mail"><div class="mail-list">${ms.map(m=>`<button class="${m.read?'':'unread'}" data-act="mail" data-v="${m.id}" aria-pressed="${m===cur}"><strong>${esc(mailText(m).subject)}</strong><span class="small muted">${esc(when(m.at))}</span></button>`).join('')}</div>${letter}</div>`;
+};
+
+/* ---------- Shell ---------- */
+const NAV={employee:['discover','calendar','visits','profile'],leader:['approvals'],branch:['requests','positions','schedule']};
+const SUB={branch:'discover',position:'positions'};
+const HOME={employee:'discover',leader:'approvals',branch:'requests'};
+const route=()=>{const[p,a]=location.hash.slice(1).split('-');return[p,a]};
+const people=()=>({employee:S.employees,leader:LEADERS,branch:BRANCHES}[S.role]);
+function render(keep){
+  let[p,a]=route();
+  const allowed=[...NAV[S.role],...Object.keys(SUB).filter(k=>NAV[S.role].includes(SUB[k])),'inbox'];
+  if(!allowed.includes(p)||!PAGES[p]){p=HOME[S.role];a=undefined;try{history.replaceState(null,'','#'+p)}catch(e){}}
+  document.documentElement.lang=S.lang;document.title=`${L(APP)} | Job shadowing`;
+  const act=document.activeElement,fk=act?.dataset?.act?`[data-act="${act.dataset.act}"][data-v="${CSS.escape(act.dataset.v||'')}"]`:act?.dataset?.chg?`[data-chg="${act.dataset.chg}"]${act.type==='radio'?`[value="${CSS.escape(act.value)}"]`:''}`:null;
+  const cnt={approvals:S.bookings.filter(b=>b.status==='leader'&&emp(b.emp).leader===S.who.leader).length,requests:ofBranch().filter(b=>b.status==='branch').length,inbox:myMail().filter(m=>!m.read).length};
+  $('#demo').innerHTML=`<div class="wrap"><span class="demo-label">${esc(t('demo'))}</span><div class="seg" role="group" aria-label="${esc(t('demo'))}">${['employee','leader','branch'].map(r=>`<button data-act="role" data-v="${r}" aria-pressed="${r===S.role}">${esc(t(r))}</button>`).join('')}</div>
+  <label><span class="vh">${esc(t('viewas'))}</span><select data-chg="who">${people().map(x=>`<option value="${x.id}" ${x.id===S.who[S.role]?'selected':''}>${esc(L(x.name))}</option>`).join('')}${S.role==='employee'?`<option value="+">${esc(t('newprofile'))}</option>`:''}</select></label>
+  <div class="right"><button class="linkbtn" data-act="askreset">${esc(t('reset'))}</button><div class="lang" role="group" aria-label="Language / Γλώσσα"><button data-act="lang" data-v="el" lang="el" aria-label="Ελληνικά" aria-pressed="${S.lang==='el'}">GR</button><button data-act="lang" data-v="en" lang="en" aria-label="English" aria-pressed="${S.lang==='en'}">EN</button></div></div></div>`;
+  const on=SUB[p]||p;
+  $('#top').innerHTML=`<div class="wrap"><a class="logo" href="#${HOME[S.role]}">${LOGO}<span>${esc(L(APP))}</span></a><nav aria-label="Menu">${[...NAV[S.role],'inbox'].map(n=>`<a href="#${n}" ${n===on?'aria-current="page"':''}>${esc(t(n))}${cnt[n]?`<span class="count">${cnt[n]}</span>`:''}</a>`).join('')}</nav></div>`;
+  $('#main').innerHTML=PAGES[p](a);
+  $('#foot').textContent=t('foot');
+  if(keep&&fk)document.querySelector(fk)?.focus({preventScroll:true});
+}
+function go(h){const x='#'+h.replace('/','-');if(location.hash===x){render();scrollTo(0,0)}else location.hash=x}
+function be(role,id,page){S.role=role;S.who[role]=id;save();ui.mail=null;go(page);}
+let toastT;
+function toast(msg,btn){
+  clearTimeout(toastT);
+  $('#toast').innerHTML=`<div class="toast"><span>${esc(msg)}</span>${btn?`<button data-act="${btn.act}" data-v="${btn.v}">${esc(btn.label)}</button>`:''}<button data-act="untoast">${esc(t('close'))}</button></div>`;
+  toastT=setTimeout(()=>$('#toast').innerHTML='',btn?14000:5000);
+}
+function modal(html){const d=$('#dlg');d.innerHTML=html;if(!d.open)d.showModal()}
+const shut=()=>{const d=$('#dlg');if(d.open)d.close()};
+const confirmBox=(h,b,act,v,yes,no,extra='')=>modal(`<h2>${esc(t(h))}</h2><p>${esc(t(b))}</p>${extra}<div class="btns"><button class="btn" data-act="${act}" data-v="${v}">${esc(t(yes))}</button><button class="btn ghost" data-act="shut">${esc(t(no))}</button></div>`);
+
+function ics(b){
+  const p=pos(b.pos),B=br(p.branch),q=x=>x.replace(/[\\;,]/g,'\\$&').replace(/\n/g,'\\n'),z=s=>s.replace(/-/g,'');
+  const stamp=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
+  const ev=daysOf(b.len,b.date).map((d,i)=>{const e=b.len==='2d'?closing(d):b.e;return['BEGIN:VEVENT',`UID:${b.id}-${i}@sidebyside.demo`,`DTSTAMP:${stamp}`,`DTSTART:${z(d)}T${hm(b.s).replace(':','')}00`,`DTEND:${z(d)}T${hm(e).replace(':','')}00`,`SUMMARY:${q('Job shadowing: '+L(B.name))}`,`LOCATION:${q(L(B.name)+', '+L(B.city))}`,`DESCRIPTION:${q(L(p.title))}`,'END:VEVENT'].join('\r\n')});
+  const url=URL.createObjectURL(new Blob([['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Side by Side//Demo//EN',...ev,'END:VCALENDAR'].join('\r\n')+'\r\n'],{type:'text/calendar'}));
+  const a=document.createElement('a');a.href=url;a.download='job-shadowing.ics';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+function shift(ym,n){const[y,m]=ym.split('-').map(Number);return ymd(new Date(y,m-1+n,1,12)).slice(0,7)}
+
+const ACT={
+  role(v){S.role=v;save();ui.mail=null;go(HOME[v])},
+  lang(v){S.lang=v;save();render(true)},
+  askreset(){confirmBox('resetq','resetb','reset','','reset','back2')},
+  reset(){shut();seed(S.lang);fresh();go('discover')},
+  shut,untoast(){$('#toast').innerHTML=''},
+  clear(){ui.f={};render()},
+  month(v){const[c,n]=v.split(':');const o={book:ui.book,cal:ui.cal,pos:ui.draft}[c];o.ym=shift(o.ym,+n);if(c==='pos')$('#poscal').innerHTML=posCal(),$(`[data-v="${v}"]`)?.focus();else render(true)},
+  bday(v){ui.book.date=v;autoTime();render(true)},
+  cday(v){ui.cal.date=v;render(true)},
+  pday(v){const d=ui.draft;d.dates=d.dates.includes(v)?d.dates.filter(x=>x!==v):[...d.dates,v].sort();$('#poscal').innerHTML=posCal();$(`[data-act=pday][data-v="${v}"]`).focus()},
+  pickslot(v){const p=pos(v),c=ui.cal,e=emp(S.who.employee),ls=p.lens.filter(l=>hasFree(p,l,c.date));initBook(p.branch,{pos:v,date:c.date,len:c.len||(ls.includes(e.len)?e.len:ls[0])});go('branch/'+p.branch)},
+  send(){
+    const k=ui.book,p=pos(k.pos),sl=slots(p,k.len,k.date)[k.ti];
+    if(!sl||sl.free<1||clash(S.who.employee,k.len,k.date,sl.s,sl.e))return render();
+    const b=createBooking(S.who.employee,k.pos,k.len,k.date,sl.s,sl.e,k.note.trim());save();ui.book=null;go('visits');
+    modal(`<h2>${esc(t('sentT'))}</h2><p>${esc(t('sentB',{l:L(lead(emp(b.emp).leader).name)}))}</p>${track(b)}<div class="btns"><button class="btn" data-act="hopLeader" data-v="${b.id}">${esc(t('contLeader'))}</button><button class="btn ghost" data-act="shut">${esc(t('viewvis'))}</button></div>`);
+  },
+  hopLeader(v){shut();const l=emp(bk(v).emp).leader;be('leader',l,'inbox');openMail('leader_request',v)},
+  hopBranch(v){ACT.untoast();be('branch',pos(bk(v).pos).branch,'inbox');openMail('branch_request',v)},
+  hopEmp(v){ACT.untoast();const b=bk(v);be('employee',b.emp,'inbox');openMail(b.status==='confirmed'?'emp_confirmed':'emp_declined',v)},
+  approve(v){const b=bk(v);if(b.status!=='leader')return;leaderApprove(b);save();render();toast(t('okLeader'),{act:'hopBranch',v,label:t('contBranch')})},
+  accept(v){const b=bk(v);if(b.status!=='branch')return;branchAccept(b);save();render();toast(t('okBranch'),{act:'hopEmp',v,label:t('contEmp')})},
+  askdecline(v){const c=bk(v).status==='confirmed';confirmBox(c?'cancelq':'decT','decB','decline',v,c?'cancel':'decline',c?'keep':'back2',`<label class="field" style="margin-top:18px"><span>${esc(t('decQ'))}</span><textarea id="why" maxlength="300" placeholder="${esc(t('decPh'))}"></textarea></label>`)},
+  decline(v){const b=bk(v),r=$('#why').value.trim();shut();declineBooking(b,S.role,r);save();render();toast(t('okNo'),{act:'hopEmp',v,label:t('contEmp2')})},
+  askcancel(v){confirmBox('cancelq','cancelb','cancel',v,'cancel','keep')},
+  cancel(v){shut();cancelBooking(bk(v));save();render();toast(t('okCancel'))},
+  toggle(v){const p=pos(v);p.open=!p.open;save();render(true)},
+  mail(v){ui.mail=v;S.mails.find(m=>m.id===v).read=true;save();render(true)},
+  ics(v){ics(bk(v))}
+};
+function openMail(type,b){const m=S.mails.find(x=>x.type===type&&x.b===b);if(m){ui.mail=m.id;m.read=true;save();render()}}
+const CHG={
+  who(v){if(v==='+')return go('profile/new');S.who[S.role]=v;save();fresh();go(HOME[S.role])},
+  bpos(v){const n=ui.book.note;initBook(ui.book.bid,{pos:v});ui.book.note=n;render(true)},
+  blen(v){const k=ui.book;k.len=v;const p=pos(k.pos);if(k.date&&hasFree(p,v,k.date))autoTime();else{k.date=null;k.ti=null;k.ym=(nextFree([p],v)||TODAY).slice(0,7)}render(true)},
+  btime(v){ui.book.ti=+v;render(true)}
+};
+function fresh(){ui={f:{},cal:{},book:null,draft:null,mail:null}}
+
+document.addEventListener('click',e=>{const x=e.target.closest('[data-act]');if(x&&!x.disabled)ACT[x.dataset.act](x.dataset.v)});
+document.addEventListener('change',e=>{
+  const x=e.target;
+  if(x.name==='goals'&&x.checked){const n=x.form.querySelectorAll('[name=goals]:checked').length;if(n>5)x.checked=false}
+  const c=x.dataset.chg;if(!c)return;
+  if(c.includes(':')){const[o,k]=c.split(':');ui[o][k]=x.value;if(o==='f')$('#results').innerHTML=results();else render(true)}
+  else CHG[c](x.value);
+});
+document.addEventListener('input',e=>{const k=e.target.dataset.inp;if(k==='q'){ui.f.q=e.target.value;$('#results').innerHTML=results()}if(k==='note')ui.book.note=e.target.value});
+document.addEventListener('submit',e=>{
+  const f=e.target;if(!f.dataset.form)return;e.preventDefault();
+  const d=new FormData(f),g=k=>String(d.get(k)||'').trim(),err=k=>{f.querySelector('[data-err]').textContent=t(k)};
+  /* Keep the other language of a dummy text when it was not edited */
+  const txt=(old,v)=>old&&typeof old!=='string'&&old[S.lang]===v?old:v;
+  if(f.dataset.form==='profile'){
+    const goals=d.getAll('goals');
+    if(!g('name')||!g('role'))return err('e5');
+    if(!goals.length||goals.length>5)return err('e6');
+    const isNew=!!f.dataset.new,old=isNew?{id:'e'+(++S.seq),email:'new.colleague@alpha.example'}:emp(S.who.employee);
+    const x={...old,name:txt(old.name,g('name')),role:txt(old.role,g('role')),bio:txt(old.bio,g('bio')),div:g('div'),leader:g('leader'),goals,regions:d.getAll('regions'),len:g('len')||'1d'};
+    if(isNew){S.employees.push(x);S.who.employee=x.id}else S.employees[S.employees.indexOf(old)]=x;
+    save();fresh();go('discover');toast(t('prSaved'));
+  }else{
+    const lens=d.getAll('lens'),dates=ui.draft.dates;
+    if(!g('title'))return err('e1');if(!lens.length)return err('e2');if(!dates.some(x=>x>=MINDATE))return err('e3');
+    if(lens.includes('2d')&&!dates.some(x=>x>=MINDATE&&dates.includes(add(x,1))))return err('e4');
+    const old=pos(ui.draft.id)||{id:'p'+(++S.seq),branch:S.who.branch,open:true};
+    const x={...old,title:txt(old.title,g('title')),desc:txt(old.desc,g('desc')),tag:g('tag'),spaces:+g('spaces'),lens:Object.keys(LENS).filter(l=>lens.includes(l)),dates:[...dates]};
+    const i=S.positions.indexOf(old);i<0?S.positions.push(x):S.positions[i]=x;
+    save();ui.draft=null;go('positions');toast(t(i<0?'pSaved':'saved'));
+  }
+});
+addEventListener('hashchange',()=>{if(route()[0]!=='position')ui.draft=null;render();scrollTo(0,0)});
+
+fresh();S=load();if(!S)seed();render();
+</script>
+</body>
+</html>
