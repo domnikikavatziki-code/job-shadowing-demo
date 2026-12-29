@@ -399,7 +399,7 @@ const POSITIONS=[
 ];
 
 /* ---------- Interface text ---------- */
-const APP={en:'Walk in the Customer’s Shoes',el:'Στα παπούτσια του πελάτη'};
+const APP={en:'Walk in the Customer’s Shoes',el:'Walk in the Customer’s Shoes'};
 const TX={
  demo:['Demo view','Προβολή demo'],employee:['Employee','Εργαζόμενοι'],leader:['Leader','Προϊστάμενοι'],branch:['Branch','Καταστήματα'],
  viewas:['Show as','Προβολή ως'],newprofile:['+ New profile','+ Νέο προφίλ'],reset:['Reset demo','Επαναφορά demo'],
@@ -888,7 +888,7 @@ function render(keep){
   <label><span class="vh">${esc(t('viewas'))}</span><select data-chg="who">${people().map(x=>`<option value="${x.id}" ${x.id===S.who[S.role]?'selected':''}>${esc(L(x.name))}</option>`).join('')}${S.role==='employee'?`<option value="+">${esc(t('newprofile'))}</option>`:''}</select></label>
   <div class="right"><button class="linkbtn" data-act="askreset">${esc(t('reset'))}</button><div class="lang" role="group" aria-label="Language / Γλώσσα"><button data-act="lang" data-v="el" lang="el" aria-label="Ελληνικά" aria-pressed="${S.lang==='el'}">GR</button><button data-act="lang" data-v="en" lang="en" aria-label="English" aria-pressed="${S.lang==='en'}">EN</button></div></div></div>`;
   const on=SUB[p]||p;
-  $('#top').innerHTML=`<div class="wrap"><a class="logo" href="#${HOME[S.role]}">${LOGO}<span>${esc(L(APP))}</span></a><nav aria-label="Menu">${[...NAV[S.role],'inbox'].map(n=>`<a href="#${n}" ${n===on?'aria-current="page"':''}>${esc(t(n))}${cnt[n]?`<span class="count">${cnt[n]}</span>`:''}</a>`).join('')}</nav></div>`;
+  $('#top').innerHTML=`<div class="wrap"><a class="logo" href="#${HOME[S.role]}">${LOGO}<span lang="en">${esc(L(APP))}</span></a><nav aria-label="Menu">${[...NAV[S.role],'inbox'].map(n=>`<a href="#${n}" ${n===on?'aria-current="page"':''}>${esc(t(n))}${cnt[n]?`<span class="count">${cnt[n]}</span>`:''}</a>`).join('')}</nav></div>`;
   $('#main').innerHTML=PAGES[p](a);
   $('#foot').textContent=t('foot');
   if(keep&&fk)document.querySelector(fk)?.focus({preventScroll:true});
